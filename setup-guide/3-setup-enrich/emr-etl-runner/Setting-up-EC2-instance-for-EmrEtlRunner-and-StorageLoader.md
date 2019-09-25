@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) > [**Step 1: setup a Collector**](Setting-up-a-Collector) > [**Clojure collector setup**](setting-up-the-clojure-collector) > [[Setting up EC2 instance for EmrEtlRunner and StorageLoader]]
+[**HOME**](Home) » [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) » [**Step 1: setup a Collector**](Setting-up-a-Collector) » [**Clojure collector setup**](setting-up-the-clojure-collector) » [[Setting up EC2 instance for EmrEtlRunner and StorageLoader]]
 
 This tutorial assumes it's your first installation and you probably just want to checkout the platform. Thus many steps describe low-performance and unsecured installation. In real-world scenario you may want to fix that.
 
@@ -26,6 +26,7 @@ We will refer to it as `{{ VPC_ID }}`.
 ```sh
 $ aws ec2 describe-vpcs | jq -r ".Vpcs[0].VpcId"
 ```
+**NOTE**: This step assumes the default VPC will be first in the list. If your environment has multiple VPCs, run the describe command without piping it to `jq` to get the ID of the default VPC. Mixing VPC IDs will result in the creation of an unreachable EC2 instance. 
 
 **2. Create Security Group for SSH access**
 
