@@ -67,7 +67,7 @@ Return to the [setup guide](Setting-up-Snowplow).
 
 [v010]: https://github.com/snowplow/snowplow/wiki/Run-Stream-Enrich-0-10.md
 [v014]: https://github.com/snowplow/snowplow/wiki/Run-Stream-Enrich-0-14.md
-[v014]: https://github.com/snowplow/snowplow/wiki/Run-Stream-Enrich-0-17.md
+[v017]: https://github.com/snowplow/snowplow/wiki/Run-Stream-Enrich-0-17.md
 
 [logging]: http://www.slf4j.org/api/org/slf4j/impl/SimpleLogger.html
 [kcl]: https://github.com/awslabs/amazon-kinesis-client
