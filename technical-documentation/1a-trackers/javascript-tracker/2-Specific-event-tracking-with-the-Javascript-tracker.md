@@ -52,10 +52,10 @@ Snowplow has been built to enable users to track a wide range of events that occ
     - 3.6.2 [`trackAdClick`](#adClick)
     - 3.6.3 [`trackAdConversion`](#adConversion)
     - 3.6.4 [Example: implementing impression tracking with Snowplow and OpenX](#ad-example)
-  - 3.7 [Tracking custom structured events](#custom-structured-events)
-    - 3.7.1 [`trackStructEvent`](#trackStructEvent)
-  - 3.8 [Tracking custom self-describing (unstructured) events](#custom-selfdescribing-events)
-    - 3.8.1 [`trackSelfDescribingEvent`](#trackSelfDescribingEvent)
+  - 3.7 [Tracking custom self-describing events](#custom-selfdescribing-events)
+    - 3.7.1 [`trackSelfDescribingEvent`](#trackSelfDescribingEvent)
+  - 3.8 [Tracking custom structured events](#custom-structured-events)
+    - 3.8.1 [`trackStructEvent`](#trackStructEvent)
   - 3.9 [Link click tracking](#link-click-tracking)
     - 3.9.1 [`enableLinkClickTracking`](#enableLinkClickTracking)
     - 3.9.2 [`refreshLinkClickTracking`](#refreshLinkClickTracking)
@@ -684,56 +684,9 @@ Once you have appended this code to all of your active ad zones, Snowplow should
 
 [Back to top](#top)
 
-<a name="custom-structured-events" />
-
-### 3.7 Tracking custom structured events
-
-There are likely to be a large number of AJAX events that can occur on your site, for which a specific tracking method is part of Snowplow. Examples include:
-
-* Playing a video
-* Adding an item to basket
-* Submitting a lead form
-
-Our philosophy in creating Snowplow is that users should capture "every" consumer interaction and work out later how to use this data. This is different from traditional web analytics and business intelligence, that argues that you should first work out what you need, and only then start capturing the data.
-
-As part of a Snowplow implementation, therefore, we recommend that you identify every type of AJAX interaction that a user might have with your site: each one of these is an event that will not be captured as part of the standard page view tracking. All of them are candidates to track using `trackStructEvent`, if none of the other event-specific methods outlined above are appropriate.
-
-<a name="trackStructEvent" />
-
-#### 3.7.1 `trackStructEvent`
-
-There are five parameters can be associated with each structured event. Of them, only the first two are required:
-
-|   **Name** | **Required?** | **Description**                                                                                                                                                                      |
-|-----------:|:--------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `Category` | Yes           | The name you supply for the group of objects you want to track e.g. 'media', 'ecomm'                                                                                                 |
-|   `Action` | Yes           | A string which defines the type of user interaction for the web object e.g. 'play-video', 'add-to-basket'                                                                            |
-|    `Label` | No            | An optional string which identifies the specific object being actioned e.g. ID of the video being played, or the SKU or the product added-to-basket                                  |
-| `Property` | No            | An optional string describing the object or the action performed on it. This might be the quantity of an item added to basket                                                        |
-|    `Value` | No            | An optional float to quantify or further describe the user action. This might be the price of an item added-to-basket, or the starting time of the video where play was just pressed |
-
-The async specification for the `trackStructEvent` method is:
-
-```javascript
-snowplow_name_here('trackStructEvent', 'category','action','label','property','value');
-```
-
-An example of tracking a user listening to a music mix:
-
-```javascript
-snowplow_name_here('trackStructEvent', 'Mixes', 'Play', 'MrC/fabric-0503-mix', '', '0.0');
-```
-
-Note that in the above example no value is set for the `event property`.
-
-`trackStructEvent` can also be passed an array of custom contexts as an additional final parameter. See [Contexts](#custom-contexts) for more information.
-
-[Back to top](#top)
-[Back to JavaScript technical documentation contents][contents]
-
 <a name="custom-selfdescribing-events" />
 
-### 3.8 Tracking custom self-describing (unstructured) events
+### 3.7 Tracking custom self-describing (unstructured) events
 
 *Note that this is only available on version 2.7.0 and above of the JS tracker.*
 
@@ -746,7 +699,7 @@ Snowplow uses the schema to validate that the JSON containing the event properti
 
 <a name="trackSelfDescribingEvent" />
 
-#### 3.8.1 `trackSelfDescribingEvent`
+#### 3.7.1 `trackSelfDescribingEvent`
 
 To track a self-describing event, you make use the `trackSelfDescribingEvent` method:
 
@@ -782,6 +735,55 @@ The `data` field should be flat, not nested.
 
 [Back to top](#top)
 [Back to JavaScript technical documentation contents][contents]
+
+<a name="custom-structured-events" />
+
+### 3.8 Tracking custom structured events
+
+There are likely to be a large number of AJAX events that can occur on your site, for which a specific tracking method is part of Snowplow. Examples include:
+
+* Playing a video
+* Adding an item to basket
+* Submitting a lead form
+
+Our philosophy in creating Snowplow is that users should capture "every" consumer interaction and work out later how to use this data. This is different from traditional web analytics and business intelligence, that argues that you should first work out what you need, and only then start capturing the data.
+
+As part of a Snowplow implementation, therefore, we recommend that you identify every type of AJAX interaction that a user might have with your site: each one of these is an event that will not be captured as part of the standard page view tracking. All of them are candidates to track using `trackStructEvent`, if none of the other event-specific methods outlined above are appropriate.
+
+<a name="trackStructEvent" />
+
+#### 3.8.1 `trackStructEvent`
+
+There are five parameters can be associated with each structured event. Of them, only the first two are required:
+
+|   **Name** | **Required?** | **Description**                                                                                                                                                                      |
+|-----------:|:--------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Category` | Yes           | The name you supply for the group of objects you want to track e.g. 'media', 'ecomm'                                                                                                 |
+|   `Action` | Yes           | A string which defines the type of user interaction for the web object e.g. 'play-video', 'add-to-basket'                                                                            |
+|    `Label` | No            | An optional string which identifies the specific object being actioned e.g. ID of the video being played, or the SKU or the product added-to-basket                                  |
+| `Property` | No            | An optional string describing the object or the action performed on it. This might be the quantity of an item added to basket                                                        |
+|    `Value` | No            | An optional float to quantify or further describe the user action. This might be the price of an item added-to-basket, or the starting time of the video where play was just pressed |
+
+The async specification for the `trackStructEvent` method is:
+
+```javascript
+snowplow_name_here('trackStructEvent', 'category','action','label','property','value');
+```
+
+An example of tracking a user listening to a music mix:
+
+```javascript
+snowplow_name_here('trackStructEvent', 'Mixes', 'Play', 'MrC/fabric-0503-mix', '', '0.0');
+```
+
+Note that in the above example no value is set for the `event property`.
+
+`trackStructEvent` can also be passed an array of custom contexts as an additional final parameter. See [Contexts](#custom-contexts) for more information.
+
+[Back to top](#top)
+[Back to JavaScript technical documentation contents][contents]
+
+
 
 <a name="link-click-tracking" />
 
