@@ -6,6 +6,8 @@ You can also use [Snowplow Version Matrix](Snowplow-version-matrix) as a guidanc
 
 For easier navigation, please, follow the links below.
 
+
+- [Snowplow 118 Morgantina](#r118) (**r118**) 2019-10-31
 - [Snowplow 116 Madara Rider](#r116) (**r116**) 2019-09-12
 - [Snowplow 115 Sigiriya](#r115) (**r115**) 2019-07-17
 - [Snowplow 114 Polonnaruwa](#r114) (**r114**) 2019-05-16
@@ -78,6 +80,35 @@ For easier navigation, please, follow the links below.
 - [Snowplow 0.9.2](#v0.9.2) (**v0.9.2**) 2014-04-30
 - [Snowplow 0.9.1](#v0.9.1) (**v0.9.1**) 2014-04-11
 - [Snowplow 0.9.0](#v0.9.0) (**v0.9.0**) 2014-02-04
+
+<a name="r118" />
+
+## Snowplow 118 Morgantina
+
+[[/images/warning.png]] | This upgrade guide is to upgrade from R116.
+---|:---
+
+Although there has been a lot of refactoring in this release (mainly bad rows), the configuration almost didn't change.
+
+Only the config of the referer parser enrichment needs to be updated to become:
+
+```json
+{
+  "schema": "iglu:com.snowplowanalytics.snowplow/referer_parser/jsonschema/2-0-0",
+  "data": {
+    "vendor": "com.snowplowanalytics.snowplow",
+    "name": "referer_parser",
+    "enabled": true,
+    "parameters": {
+      "database": "referer-tests.json",
+      "internalDomains": [
+        "www.subdomain1.snowplowanalytics.com"
+      ],
+      "uri": "http://snowplow-hosted-assets.s3.amazonaws.com/third-party/referer-parser"
+    }
+  }
+}
+```
 
 <a name="r116" />
 
