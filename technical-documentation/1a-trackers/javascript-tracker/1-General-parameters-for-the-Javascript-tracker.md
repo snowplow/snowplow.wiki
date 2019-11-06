@@ -2,7 +2,7 @@
 
 [**HOME**](Home) » [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) » [**Trackers**](trackers) » [**JavaScript Tracker**](Javascript-Tracker) » General parameters
 
-*This page refers to version 2.11.0 of the Snowplow JavaScript Tracker.*
+*This page refers to version 2.12.0 of the Snowplow JavaScript Tracker.*
 
 *Click [here][general-parameters-v1] for the corresponding documentation for version 1.*
 
@@ -25,6 +25,8 @@
 *Click [here][general-parameters-v2.9] for the corresponding documentation for version 2.9.0.*
 
 *Click [here][general-parameters-v2.10] for the corresponding documentation for version 2.10.0.*
+
+*Click [here][general-parameters-v2.11] for the corresponding documentation for version 2.11.0.*
 
 <a name="general" />
 
@@ -69,6 +71,7 @@
     - 2.2.19 [Automatically discover and set the root domain](#discoverRootDomain)
     - 2.2.20 [Configuring the cookies lifetime](#visitorCookieDuration)
     - 2.2.21 [Tracking prerendered pages](#prerenderedTracking)
+    - 2.2.22 [Limiting Local Storage queue size](#localStorageQueueSize)
   - 2.3 [Other parameters](#other-methods)
     - 2.3.1 [Setting the user ID](#user-id)
       - 2.3.1.1 [`setUserId`](#set-user-id)
@@ -589,6 +592,12 @@ To explicitly enable tracking for prerendered pages you can use `setCountPreRend
 ```javascript
 snowplow_name_here("setCountPreRendered", true);
 ```
+
+<a name="localStorageQueueSize" />
+
+#### 2.2.22 Limiting Local Storage queue size
+
+Because most browsers limit Local Storage to around 5mb per site, you may want to limit the number of events the tracker will queue in local storage if they fail to send. The default is a max queue size of 1000, but you may wish to reduce this if your web application also makes use local storage. To do so, you should set the optional `maxLocalStorageQueueSize` field of the argmap is set to your desired value (e.g. 500).
 
 
 [Back to top](#top)
