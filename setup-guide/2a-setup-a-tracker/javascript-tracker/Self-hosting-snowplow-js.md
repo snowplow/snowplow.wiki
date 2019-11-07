@@ -8,7 +8,7 @@ We recommend self-hosting the Snowplow tracking JavaScript, `snowplow.js` as it 
 2. As [Douglas Crockford][crockford] put it about third-party JavaScripts: _"it is extremely unwise to load code from servers you do not control."_
 3. Renaming `sp.js` will ensure that Snowplow continues to function in the presence of ad/content blockers, which typically block `sp.js` (see e.g. [EasyPrivacy][easyprivacy])
 
-Below is a guide for hosting our minified `sp.js` asset on Amazon Cloudfront. This is our recommended strategy for self hosting however there are other options available to self hosting `sp.js`, you may choose to bundle it into your application directly or host with a different  provider as two examples.
+Below is a guide for hosting the Snowplow Analytics minified `sp.js` asset on Amazon Cloudfront. This is our recommended strategy for self hosting however there are other options available to self hosting `sp.js`, you may choose to bundle it into your application directly or host with a different  provider as two examples.
 
 ## Contents
 
