@@ -2,6 +2,8 @@
 
 ---
 
+**Note:** Before beginning this tutorial, you will first need to host the Snowplow JavaScript tracker file `sp.js`. You can find instructions on how to host `sp.js` yourself [here](self-hosting-snowplow-js). 
+
 Before you integrate Snowplow's JavaScript Tracker, you need to decide whether you'll integrate it with a tag management system, or implement the Snowplow tags directly onto your site.
 
 We strongly advise new Snowplow users who are not using a Tag Management solution to implement one before implementing Snowplow, and integrate Snowplow using it. We have documented [how to setup Google Tag Manager](../wiki/Integrating-Javascript-tags-with-Google-Tag-Manager) and [how to setup QuBit's OpenTag](../wiki/Integrating-Javascript-tags-with-QuBit-OpenTag), as well as how to integrate Snowplow using both these solutions, as part of this setup guide.
@@ -14,10 +16,9 @@ Select a setup option below based on your choice of Tag Management solution:
 
 Once you have integrated tags on our site (either directly or via a tag manager) you should [test that the tags are firing correctly](../wiki/Testing-the-Javascript-tracker-is-firing).
 
-Once your tags are integrated and tested, there are three additional steps you may want to take:
+Once your tags are integrated and tested, there is an additional steps you may want to take:
 
-1. [Hosting Snowplow.js yourself](self-hosting-snowplow-js) (optional but recommended). We provide a hosted version of Snowplow.js that any of our users are welcome to use. However, if you would like to host Snowplow.js yourself, instructions to do so can be found [here](self-hosting-snowplow-js).
-2. [Setting up campaign tracking](tracking-your-marketing-campaigns) (optional but recommended). Snowplow identifiers the campaigns that drove users to your website using parameters appended to the landing page the ads push users into. (Exactly the same way that Google Analytics identifies traffic from campaigns). Instructions on how to track campaigns can be found [here](tracking-your-marketing-campaigns).
+1. [Setting up campaign tracking](tracking-your-marketing-campaigns) (optional but recommended). Snowplow identifiers the campaigns that drove users to your website using parameters appended to the landing page the ads push users into. (Exactly the same way that Google Analytics identifies traffic from campaigns). Instructions on how to track campaigns can be found [here](tracking-your-marketing-campaigns).
 
 Finished setting up your tracker? Then proceed to setting up [EmrEtlRunner](Setting-up-EmrEtlRunner).
 
