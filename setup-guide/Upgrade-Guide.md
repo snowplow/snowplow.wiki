@@ -110,14 +110,14 @@ Only the config of the referer parser enrichment needs to be updated to become:
 }
 ```
 
-Following an upgrade of the library used to parse the configuration of Scala Stream Collector ([pureconfig](https://github.com/pureconfig/pureconfig)), if you are using it with `PubSub`, the configuration line
+Following an upgrade of the library used to parse the configuration of Scala Stream Collector ([pureconfig](https://github.com/pureconfig/pureconfig)), when using it with `PubSub`, the configuration lines
 
 ```hocon
 sink {
   enabled = googlepubsub
 ```
 
-needs to become
+need to become
 
 ```hocon
 sink {
