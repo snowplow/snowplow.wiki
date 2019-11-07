@@ -8,7 +8,7 @@ We recommend self-hosting the Snowplow tracking JavaScript, `snowplow.js` as it 
 2. As [Douglas Crockford][crockford] put it about third-party JavaScripts: _"it is extremely unwise to load code from servers you do not control."_
 3. Renaming `sp.js` will ensure that Snowplow continues to function in the presence of ad/content blockers, which typically block `sp.js` (see e.g. [EasyPrivacy][easyprivacy])
 
-The alternative to self-hosting `snowplow.js` is to use the version hosted by **Snowplow Analytics**, which is okay if your page volumes are not too high. (Details of all the assets including `sp.js` that we house on behalf of the community can be found [here](hosted-assets)). But if you want to self-host `snowplow.js`, please read on...
+Below is a guide for hosting our minified `sp.js` asset on Amazon Cloudfront. This is our recommended strategy for self hosting however there are other options available to self hosting `sp.js`, you may choose to bundle it into your application directly or host with a different  provider as two examples.
 
 ## Contents
 
@@ -48,7 +48,7 @@ A couple of notes on this:
 
 ### 2. Upload the JavaScript
 
-You want to upload the **minified** version of the Snowplow JavaScript, which is called `sp.js`. You can obtain the latest version of the JavaScript from the [[hosted assets]] section or review the [Snowplow Github repo](https://github.com/snowplow/snowplow).
+You want to upload the **minified** version of the Snowplow JavaScript, which is called `sp.js`. You can obtain the latest version of the JavaScript from the [Snowplow Github repo](https://github.com/snowplow/snowplow-javascript-tracker/releases).
 
 Now you're ready to upload the JavaScript file into S3. Within the S3 pane, hit **Upload** and browse to your file:
 
