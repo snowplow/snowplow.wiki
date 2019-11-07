@@ -10,6 +10,8 @@ We recommend self-hosting the Snowplow tracking JavaScript, `snowplow.js` as it 
 
 Below is a guide for hosting the Snowplow Analytics minified `sp.js` asset on Amazon Cloudfront. This is our recommended strategy for self hosting however there are other options available to self hosting `sp.js`, you may choose to bundle it into your application directly or host with a different  provider as two examples.
 
+The latest minified version of the Snowplow JavaScript Tracker, called sp.js, is available from the [Snowplow Github repo](https://github.com/snowplow/snowplow-javascript-tracker/releases).
+
 ## Contents
 
 1. [Pre-requisites](#prerequisites)
