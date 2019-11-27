@@ -8,6 +8,7 @@ For easier navigation, please, follow the links below.
 
 
 - [Snowplow 118 Morgantina](#r118) (**r118**) 2019-10-31
+- [Snowplow 117 Biskupin](#r117) (**r117**) 2019-11-27
 - [Snowplow 116 Madara Rider](#r116) (**r116**) 2019-09-12
 - [Snowplow 115 Sigiriya](#r115) (**r115**) 2019-07-17
 - [Snowplow 114 Polonnaruwa](#r114) (**r114**) 2019-05-16
@@ -123,6 +124,126 @@ need to become
 sink {
   enabled = google-pub-sub
 ```
+
+<a name="r117" />
+
+## Snowplow 117 Biskupin
+
+[[/images/warning.png]] | This upgrade guide is to upgrade from R116.
+---|:---
+
+
+### TLS port binding and certificate
+
+A new version of the Scala Stream Collector can be found on [our Docker Hub repository](https://hub.docker.com/r/snowplow/scala-stream-collector-kinesis/tags) under `0.17.0` tag.
+
+For example to start up an ssl-enabled, auto-upgrade server, following config can be used, collector configuration should contain:
+```json
+ssl {
+  enable = true
+  redirect = true
+  port = 443
+}
+```
+However, this configuration will use environment-defined JVM-attached certificates. In order to override the default behaviour and use a custom certificate, the low-level section can be defined as (akka config section):
+```json
+ssl-config {
+  keyManager = {
+    stores = [
+      {type = "PKCS12", classpath = false, path = ${CERT_FILE}, password = "pass" }
+    ]
+  }
+}
+```
+
+### IPv6 anonymization
+
+A new version of the Snowplow Common Enrich can be found on [Maven repository](https://mvnrepository.com/artifact/com.snowplowanalytics/snowplow-common-enrich_2.11/0.38.0)
+
+The schema for the configuration of the enrichment has been updated to version `1-0-1`:
+
+```json
+{
+	"schema": "iglu:com.snowplowanalytics.snowplow/anon_ip/jsonschema/1-0-1",
+	"data": {
+		"name": "anon_ip",
+		"vendor": "com.snowplowanalytics.snowplow",
+		"enabled": true,
+		"parameters": {
+			"anonOctets": 1,
+			"anonSegments": 1
+		}
+	}
+}
+```
+
+### Additional event fingerprint hashing methods
+
+A new version of the Snowplow Common Enrich can be found on [Maven repository](https://mvnrepository.com/artifact/com.snowplowanalytics/snowplow-common-enrich_2.11/0.38.0)
+
+
+The schema for the configuration of the enrichment has been updated to version `1-0-1`:
+
+```json
+{
+  "schema": "iglu:com.snowplowanalytics.snowplow/event_fingerprint_config/jsonschema/1-0-1",
+  "data": {
+    "name": "event_fingerprint_config",
+    "vendor": "com.snowplowanalytics.snowplow",
+    "enabled": true,
+    "parameters": {
+      "excludeParameters": ["cv", "eid", "nuid", "stm"],
+      "hashAlgorithm": "SHA1"
+    }
+  }
+}
+```
+
+### Support to the spot market for core instances
+
+A new version of the EmrEtl Runner can be found on [our Bintray repository](https://bintray.com/snowplow/snowplow-generic/snowplow) under `r117-biskupin` version.
+
+In order to enable spot instances, add a `core_instance_bid` setting to your `config.yml` file. This setting specifies a bid for an hour of EC2 spot instance in USD.
+
+```yaml
+aws:
+  emr:
+    jobflow:
+      core_instance_bid: 0.3
+```
+
+### Beam Enrich 
+
+A new version of the Beam Enrich can be found on [our Docker Hub repository](https://hub.docker.com/r/snowplow/beam-enrich/tags) under `0.4.0` tag.
+
+It contains the newest Snowplow Common Enrich.
+
+### Stream Enrich 
+
+A new version of the Stream Enrich can be found on [our Docker Hub repository](https://hub.docker.com/r/snowplow/stream-enrich-kinesis/tags) under `0.22.0` tag.
+
+It contains the newest Snowplow Common Enrich.
+
+### Spark Enrich
+
+A new version of the Spark Enrich can be used by setting it in your EmrEtlRunner configuration:
+
+```yaml
+enrich:
+  version:
+    spark_enrich: 1.19.0
+```
+
+or directly make use of the new Spark Enrich available at:
+
+[s3://snowplow-hosted-assets/3-enrich/spark-enrich/snowplow-spark-enrich-1.18.0.jar](d2io1hx8u877l0.cloudfront.net/3-enrich/spark-enrich/snowplow-spark-enrich-1.19.0.jar).
+
+It contains the newest Snowplow Common Enrich.
+
+### Read more
+
+* [R117 Blog Post](https://snowplowanalytics.com/blog/2019/09/12/snowplow-r117-biskupin/)
+* [R117 Release Notes](https://github.com/snowplow/snowplow/releases/tag/r117-biskupin)
 
 <a name="r116" />
 

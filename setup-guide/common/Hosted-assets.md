@@ -12,11 +12,11 @@ We are steadily moving over to [Bintray][bintray] for hosting binaries and artif
 
 To make operating Snowplow easier, the EmrEtlRunner app are now available as prebuilt executables in a single zipfile here:
 
-    http://dl.bintray.com/snowplow/snowplow-generic/snowplow_emr_r116_madara_rider.zip
+    http://dl.bintray.com/snowplow/snowplow-generic/snowplow_emr_r117_biskupin.zip
 
 Right-click on this [Download link][emr-download] to save it down locally.
 
-**Note**: The link above refers to the latest version at the time of writing (R116). If you know there is a newer version you can locate and download it from the [generic page](http://dl.bintray.com/snowplow/snowplow-generic/). Search for the pattern `snowplow_emr_`. The higher the number version the newer it is.
+**Note**: The link above refers to the latest version at the time of writing (R117). If you know there is a newer version you can locate and download it from the [generic page](http://dl.bintray.com/snowplow/snowplow-generic/). Search for the pattern `snowplow_emr_`. The higher the number version the newer it is.
 
 ## 1. Trackers
 
@@ -44,7 +44,7 @@ Right-click on this [Download link][cc-download] to save it down locally via Clo
 
 The Scala Stream Collectors are available on Bintray here:
 
-    https://bintray.com/snowplow/snowplow-generic/snowplow-scala-stream-collector/0.16.0#files
+    https://bintray.com/snowplow/snowplow-generic/snowplow-scala-stream-collector/0.17.0#files
 
 Choose an artifact according to the supported targeted platform (Kinesis, Google Pub/Sub, Kafka or NSQ).
 
@@ -61,7 +61,7 @@ You can also find the images on Docker Hub:
 The Spark Enrich process uses a single jarfile containing the Spark job. This is made available in a
 public Amazon S3 bucket, for Snowplowers who are running their Spark Enrich process on Amazon EMR:
 
-    s3://snowplow-hosted-assets/3-enrich/spark-enrich/snowplow-spark-enrich-1.18.0.jar
+    s3://snowplow-hosted-assets/3-enrich/spark-enrich/snowplow-spark-enrich-1.19.0.jar
 
 Right-click on this [Download link][spark-enrich-download] to save it down locally via CloudFront CDN.
 
@@ -69,7 +69,7 @@ Right-click on this [Download link][spark-enrich-download] to save it down local
 
 The Stream Enrich app is available on Bintray here:
 
-    https://bintray.com/snowplow/snowplow-generic/snowplow-stream-enrich/0.21.0#files
+    https://bintray.com/snowplow/snowplow-generic/snowplow-stream-enrich/0.22.0#files
 
 Choose an artifact according to the supported targeted platform:
 
@@ -77,11 +77,19 @@ Choose an artifact according to the supported targeted platform:
 - Kafka
 - NSQ
 
+You can also find the images on Docker Hub:
+- [Kinesis](https://hub.docker.com/r/snowplow/stream-enrich-kinesis)
+- [Kafka](https://hub.docker.com/r/snowplow/stream-enrich-kafka)
+- [NSQ](https://hub.docker.com/r/snowplow/stream-enrich-nsq)
+
+
 ### 3.3 Beam Enrich resources
 
 Beam Enrich can be found on Bintray:
-- as [a ZIP archive](https://bintray.com/snowplow/snowplow-generic/snowplow-beam-enrich/0.3.0#files)
+- as [a ZIP archive](https://bintray.com/snowplow/snowplow-generic/snowplow-beam-enrich/0.4.0#files)
 - as [a Docker image](https://bintray.com/snowplow/registry/snowplow%3Abeam-enrich)
+
+You can also find the image on Docker Hub: [beam-enrich](https://hub.docker.com/r/snowplow/beam-enrich)
 
 ### 3.4 Scala Hadoop Event Recovery resources
 
@@ -204,7 +212,7 @@ Please see the [[Artifact repositories]] wiki page for more information.
 
 [snowplow-repo]: https://github.com/snowplow/snowplow
 [cc-download]: http://d2io1hx8u877l0.cloudfront.net/2-collectors/clojure-collector/clojure-collector-2.1.2-standalone.war
-[spark-enrich-download]: http://d2io1hx8u877l0.cloudfront.net/3-enrich/spark-enrich/snowplow-spark-enrich-1.17.0.jar
+[spark-enrich-download]: http://d2io1hx8u877l0.cloudfront.net/3-enrich/spark-enrich/snowplow-spark-enrich-1.19.0.jar
 [rdb-download]: http://d2io1hx8u877l0.cloudfront.net/4-storage/rdb-shredder/snowplow-rdb-shredder-0.13.0.jar
 [hadoop-event-recovery-download]: http://d2io1hx8u877l0.cloudfront.net/3-enrich/hadoop-event-recovery/snowplow-hadoop-event-recovery-0.2.0.jar
 [glc-download]: http://d2io1hx8u877l0.cloudfront.net/third-party/maxmind/GeoLite2-City.mmdb
@@ -216,4 +224,4 @@ Please see the [[Artifact repositories]] wiki page for more information.
 [esl-dl-http]: http://dl.bintray.com/snowplow/snowplow-generic/snowplow_elasticsearch_loader_http_0.10.1.zip
 [esl-dl-tcp]: http://dl.bintray.com/snowplow/snowplow-generic/snowplow_elasticsearch_loader_tcp_0.10.1.zip
 [esl-dl-tcp-2x]: http://dl.bintray.com/snowplow/snowplow-generic/snowplow_elasticsearch_loader_tcp_2x_0.10.1.zip
-[emr-download]: http://dl.bintray.com/snowplow/snowplow-generic/snowplow_emr_r116_madara_rider.zip
+[emr-download]: http://dl.bintray.com/snowplow/snowplow-generic/snowplow_emr_r117_biskupin.zip

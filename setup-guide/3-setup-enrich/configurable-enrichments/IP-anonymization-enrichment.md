@@ -2,20 +2,27 @@
 
 [**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) > [Step 3: Setting up Enrich](Setting-up-enrich) > [Configurable enrichments](Configurable-enrichments) > IP anonymization enrichment
 
+You can find documentation for version 1-0-0 of the enrichment in
+[the dedicated wiki page](IP-anonymization-enrichment-1-0-0.md).
+
 ### Compatibility
 
-JSON Schema   [iglu:com.snowplowanalytics.snowplow/anon_ip/jsonschema/1-0-0][schema]  
+JSON Schema   [iglu:com.snowplowanalytics.snowplow/anon_ip/jsonschema/1-0-1][schema]  
 Compatibility 0.9.6+  
 
 ### Overview
 
 The IP anonymization enrichment lets you anonymize the IP addresses found in the `user_ipaddress` field by replacing a certain number of octets with "x"s. For example, anonymizing one octet would change the address `255.255.255.255` to `255.255.255.x`, and anonymizing three octets would change it to `255.x.x.x`.
 
+Version `1-0-1` adds support for anonymization of IPv6 addresses. `anonSegments` parameter is added to enrichment configuration. It describes how many segments should be anonymized.
+
+The IPv6 anonymization changes are backwards compatible. The `anonOctets` param will be read and used also for IPv6 in case of missing `anonSegments`. To fully use IPv6 anonymization it's better to use the new schema (version `1-0-1`, which has `anonSegments` param). The new code can be used with `1-0-0` schema version also.
+
 ### Example
 
 ```json
 {
-	"schema": "iglu:com.snowplowanalytics.snowplow/anon_ip/jsonschema/1-0-0",
+	"schema": "iglu:com.snowplowanalytics.snowplow/anon_ip/jsonschema/1-0-1",
 
 	"data": {
 
@@ -23,7 +30,8 @@ The IP anonymization enrichment lets you anonymize the IP addresses found in the
 		"vendor": "com.snowplowanalytics.snowplow",
 		"enabled": true,
 		"parameters": {
-			"anonOctets": 2
+			"anonOctets": 2,
+			"anonSegments": 1
 		}
 	}
 }

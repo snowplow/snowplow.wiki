@@ -1,7 +1,8 @@
 [HOME](Home) » [SNOWPLOW SETUP GUIDE](Setting-up-Snowplow) » [Step 1: setup a Collector](Setting-up-a-Collector) » [[Setting up the Scala Stream Collector]] » [[Install the Scala Stream Collector]] » Configure the Scala Stream Collector
 
-**This documentation refers to version 0.16.0 of the Scala Stream Collector**
+**This documentation refers to version 0.17.0 of the Scala Stream Collector**
 
+**[Version 0.16.0][v0.16]**
 **[Version 0.15.0 & 0.14.0 & 0.13.0 & 0.12.0][v0.15]**
 **[Version 0.11.0][v0.11]**
 **[Version 0.10.0][v0.10]**
@@ -130,9 +131,55 @@ paths {
 }
 ```
 
+### 7. TLS port binding and certificate
+
+As an additional security measure it is now possible to terminate TLS/SSL connection directly within `scala-stream-collector` using a battle-tested [Lightbend SSL Config](https://lightbend.github.io/ssl-config/index.html).
+We have introduced several new configuration parameters in order to accommodate different workflows and configurations.
+There are two configuration sections that can be overriden in order to achieve the expected workflow: `collector.ssl` and `ssl-config`.
+
+The former is a high-level section that allows:
+- `collector.ssl.enable` - turn on ssl termination
+- `collector.ssl.redirect` - whether automatic upgrade from http to https should be performed
+- `collector.ssl.port` - port on which TLS/SSL server should be started
+
+The latter allows for low-level TLS/SSL configuration exposed by [Lightbend SSL Config](https://lightbend.github.io/ssl-config/index.html).
+​
+For example to start up an ssl-enabled, auto-upgrade server, following config can be used:
+```json
+ssl {
+  enable = true
+  redirect = true
+  port = 443
+}
+```
+However, this configuration will use environment-defined JVM-attached certificates. In order to override the default behaviour and use a custom certificate, the low-level section can be defined as:
+```json
+ssl-config {
+  keyManager = {
+    stores = [
+      {type = "PKCS12", classpath = false, path = ${CERT_FILE}, password = "pass" }
+    ]
+  }
+}
+```
+​
+### 8. Default redirect endpoint disabling
+
+Another simple, but important security improvement is a possibility to disable the default event submission redirect. This allows users to disable the default endpoint in favour of custom user-defined url. 
+For example, following configuration will only allow redirects for custom-defined `/com.acme/redirect-me` endpoint, whereas the default `/r/tp2` will not be available.
+```json
+enableDefaultRedirect = false
+paths {
+  "/com.acme/redirect-me" = "/r/tp2"
+}
+```
+Note, that for backwards-compatibility, the endpoint is still exposed by default.
+
+
 » Next: [[Run the Scala Stream collector]]
 
 [v0.10]: https://github.com/snowplow/snowplow/wiki/Configure-the-Scala-Stream-Collector-v0.10
 [v0.11]: https://github.com/snowplow/snowplow/wiki/Configure-the-Scala-Stream-Collector-v0.11
 [v0.15]: https://github.com/snowplow/snowplow/wiki/Configure-the-Scala-Stream-Collector-v0.15
+[v0.16]: https://github.com/snowplow/snowplow/wiki/Configure-the-Scala-Stream-Collector-v0.16
 [app-conf]: https://raw.githubusercontent.com/snowplow/snowplow/master/2-collectors/scala-stream-collector/examples/config.hocon.sample
