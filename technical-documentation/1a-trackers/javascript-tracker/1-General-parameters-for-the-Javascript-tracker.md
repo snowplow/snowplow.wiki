@@ -240,9 +240,7 @@ Most browsers have a Do Not Track option which allows users to express a prefere
 
 #### 2.2.7 Opt-out cookie
 
-It is possible to set an opt-out cookie in order not to track anything similarly
-to Do Not Track through `setOptOutCookie(cookieName)`. If this cookie is set,
-cookies won't be stored and events won't be fired.
+It is possible to set an opt-out cookie in order not to track anything similarly to Do Not Track through `window.snowplow_name_here('setOptOutCookie', 'opt-out');` where ‘opt-out’ is the name of your opt-out cookie. If this cookie is set, cookies won't be stored and events won't be fired.
 
 <a name="user-fingerprint" />
 
