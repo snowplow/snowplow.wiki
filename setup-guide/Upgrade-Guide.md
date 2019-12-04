@@ -242,7 +242,7 @@ It contains the newest Snowplow Common Enrich.
 
 ### Read more
 
-* [R117 Blog Post](https://snowplowanalytics.com/blog/2019/09/12/snowplow-r117-biskupin/)
+* [R117 Blog Post](https://snowplowanalytics.com/blog/2019/12/03/snowplow-r117-biskupin/)
 * [R117 Release Notes](https://github.com/snowplow/snowplow/releases/tag/r117-biskupin)
 
 <a name="r116" />
