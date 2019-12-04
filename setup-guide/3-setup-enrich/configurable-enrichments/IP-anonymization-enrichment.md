@@ -1,14 +1,14 @@
 <a name="top" />
 
-[**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) > [Step 3: Setting up Enrich](Setting-up-enrich) > [Configurable enrichments](Configurable-enrichments) > IP anonymization enrichment
+[**HOME**](Home) » [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) » [Step 3: Setting up Enrich](Setting-up-enrich) » [Configurable enrichments](Configurable-enrichments) » IP anonymization enrichment
 
-You can find documentation for version 1-0-0 of the enrichment in
-[the dedicated wiki page](IP-anonymization-enrichment-1-0-0.md).
+You can find documentation for version `1-0-0` of the enrichment in
+[the dedicated wiki page](IP-anonymization-enrichment-1-0-0).
 
 ### Compatibility
 
 JSON Schema   [iglu:com.snowplowanalytics.snowplow/anon_ip/jsonschema/1-0-1][schema]  
-Compatibility 0.9.6+  
+Compatibility r117+  
 
 ### Overview
 
@@ -51,4 +51,4 @@ This enrichment algorithm is straightforward. The value of `anonOctets` set in [
 
 The masked (anonymized) value of the IP address will be recorded in `user_ipaddress` field of `atomic.events` table.
 
-[schema]: http://iglucentral.com/schemas/com.snowplowanalytics.snowplow/anon_ip/jsonschema/1-0-0
+[schema]: http://iglucentral.com/schemas/com.snowplowanalytics.snowplow/anon_ip/jsonschema/1-0-1
