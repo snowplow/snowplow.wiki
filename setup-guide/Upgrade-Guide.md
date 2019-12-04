@@ -8,7 +8,7 @@ For easier navigation, please, follow the links below.
 
 
 - [Snowplow 118 Morgantina](#r118) (**r118**) 2019-10-31
-- [Snowplow 117 Biskupin](#r117) (**r117**) 2019-11-27
+- [Snowplow 117 Biskupin](#r117) (**r117**) 2019-12-03
 - [Snowplow 116 Madara Rider](#r116) (**r116**) 2019-09-12
 - [Snowplow 115 Sigiriya](#r115) (**r115**) 2019-07-17
 - [Snowplow 114 Polonnaruwa](#r114) (**r114**) 2019-05-16
@@ -138,7 +138,7 @@ sink {
 A new version of the Scala Stream Collector can be found on [our Docker Hub repository](https://hub.docker.com/r/snowplow/scala-stream-collector-kinesis/tags) under `0.17.0` tag.
 
 For example to start up an ssl-enabled, auto-upgrade server, following config can be used, collector configuration should contain:
-```json
+```
 ssl {
   enable = true
   redirect = true
@@ -146,7 +146,7 @@ ssl {
 }
 ```
 However, this configuration will use environment-defined JVM-attached certificates. In order to override the default behaviour and use a custom certificate, the low-level section can be defined as (akka config section):
-```json
+```
 ssl-config {
   keyManager = {
     stores = [
