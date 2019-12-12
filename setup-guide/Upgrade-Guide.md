@@ -105,7 +105,7 @@ Only the config of the referer parser enrichment needs to be updated to become:
       "internalDomains": [
         "www.subdomain1.snowplowanalytics.com"
       ],
-      "uri": "s3://snowplow-hosted-assets/third-party/referer-parser/referer-tests.json"
+      "uri": "s3://snowplow-hosted-assets/third-party/referer-parser"
     }
   }
 }
