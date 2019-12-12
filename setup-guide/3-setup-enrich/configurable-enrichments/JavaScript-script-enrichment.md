@@ -36,7 +36,7 @@ Note that you can also include other top-level functions and variables in your J
 Here is an example:
 
 ```javascript
-const SECRET_APP_ID = "Joshua";
+const SECRET_APP_ID = 'Joshua';
 
 /**
  * Performs two roles:
@@ -50,8 +50,9 @@ const SECRET_APP_ID = "Joshua";
  */
 function process(event) {
     var appId = event.getApp_id();
+    var platform = event.getPlatform();
 
-    if (platform == "server" && appId != SECRET_APP_ID) {
+    if (platform == 'server' && appId != SECRET_APP_ID) {
         throw "Server-side event has invalid app_id: " + appId;
     }
 
@@ -68,7 +69,8 @@ function process(event) {
 Please note:
 
 * You must use a Java-style getter to retrieve the `app_id` from the event ([more information][rhino-experiments])
-* We have to convert the uppercased `appId` back to a JavaScript String (from a Java String) before we return it ([more information][string-gotcha])
+* The Java-style getters will return JavaScript String Objects, so beware of type and value checking them against string primitives with `===`. e.g. `event.getApp_id() != 'Joshua'` will be true but `event.getApp_id() !== 'Joshua'` will be false.
+* We have to convert the uppercased `appId` back to a JavaScript String Object before we return it ([more information][string-gotcha])
 
 #### JSON configuration file
 
