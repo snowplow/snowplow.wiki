@@ -63,7 +63,7 @@ The [Snowplow Unity Tracker](https://github.com/snowplow/snowplow-unity-tracker)
 
 <a name="demo-app" />
 
-### 1.1 Snowplow Pong Demo
+### 1.1 Snowplow Icebreaker Demo
 
 To see the Tracker in action you can download our demonstration game Snowplow Icebreaker from [Github][snowplow-demo-dl] and loading the SnowplowTracker.Demo folder into Unity 2018.4.  You will need to set a valid collector endpoint on the Main Menu Page to see the events being generated.
 
