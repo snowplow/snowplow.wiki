@@ -2,12 +2,12 @@
 
 [**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) > [**Trackers**](trackers) > [**Unity Tracker**](Unity-Tracker)
 
-This page refers to version 0.1.0 of the Snowplow Unity Tracker.
+This page refers to version 0.4.0 of the Snowplow Unity Tracker.
 
 ## Contents
 
 - 1 [Overview](#overview)
-  - 1.1 [Snowplow Pong Demo](#demo-app)
+  - 1.1 [Snowplow Icebreaker Demo](#demo-app)
 - 2 [Initialization](#init)
   - 2.1 [Importing the library](#importing)
   - 2.2 [Creating a tracker](#create-tracker)
@@ -65,7 +65,7 @@ The [Snowplow Unity Tracker](https://github.com/snowplow/snowplow-unity-tracker)
 
 ### 1.1 Snowplow Pong Demo
 
-To see the Tracker in action you can download our demonstration game Snowplow Pong from [here][snowplow-pong-dl].  You will need to set a valid collector endpoint on the Settings Page to see the events being generated.
+To see the Tracker in action you can download our demonstration game Snowplow Icebreaker from [Github][snowplow-demo-dl] and loading the SnowplowTracker.Demo folder into Unity 2018.4.  You will need to set a valid collector endpoint on the Main Menu Page to see the events being generated.
 
 [Back to top](#top)
 
@@ -1022,12 +1022,12 @@ Log.SetLogLevel({0,1,2 or 3});
 
 ### 8.2 ConcurrentQueue
 
-Due to the .NET 2.0 limitation we have had to implement our own ThreadSafe queue which can be found in the following package:
+Due to the .NET 2.0 limitations in earlier versions of the Snowplow Unity Tracker we have had to implement our own ThreadSafe queue which can be found in the following package:
 
 * `SnowplowTracker.Collections`
 
 [Back to top](#top)
 
-[snowplow-pong-dl]: http://
+[snowplow-demo-dl]: https://github.com/snowplow/snowplow-unity-tracker
 [base64]: https://en.wikipedia.org/wiki/Base64
 [self-describing-jsons]: http://snowplowanalytics.com/blog/2014/05/15/introducing-self-describing-jsons/
