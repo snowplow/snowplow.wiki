@@ -31,7 +31,7 @@ Ready? Let's get started.
 
 ### 2.1 Tracker compatibility
 
-The Snowplow Unity Tracker has been built and tested using Unity 2018.4 on Windows, Linux, OSX and iOS.
+The Snowplow Unity Tracker has been built and tested using Unity 2018.4 on Windows, Linux, OSX, iOS and Android.
 It is built using .NET Standard 2.0 and requires at least Unity 2018.1.
 
 It is not currently compatible with the WebPlayer as of yet.
