@@ -31,7 +31,8 @@ Ready? Let's get started.
 
 ### 2.1 Tracker compatibility
 
-The Snowplow Unity Tracker has been built and tested using Unity5+ on Windows, Linux, OSX and iOS.
+The Snowplow Unity Tracker has been built and tested using Unity 2018.4 on Windows, Linux, OSX and iOS.
+It is built using .NET Standard 2.0 and requires at least Unity 2018.1.
 
 It is not currently compatible with the WebPlayer as of yet.
 
@@ -57,13 +58,13 @@ All the other dependencies are required for proper Tracker function.
 
 ### 3.1 Download
 
-The Unity Tracker package is published to Snowplow's [bintray repository][bintray-snplow].  Once downloaded simply add the `SnowplowTracker.unitypackage` to your project.  This should insert all of the required dll files into your `Assets/Plugins/` folder.
+The Unity Tracker package is published to the Unity Trackers [Github releases][github-releases].  Once downloaded simply add the `SnowplowTracker.unitypackage` to your project.  This should insert all of the required dll files into your `Assets/Plugins/` folder.
 
 Done? Now read the [Unity Tracker API](Unity-Tracker) to start tracking events.
 
 [unity]: https://unity3d.com/
-[deps-folder]: https://github.com/snowplow/snowplow-unity-tracker/tree/master/Resources/Assets/Plugins
+[deps-folder]: https://github.com/snowplow/snowplow-unity-tracker/tree/master/Resources
 [unity-http-home]: https://github.com/snowplow/snowplow-unity-tracker/tree/master/UnityHTTP
 [unity-http]: https://github.com/andyburke/UnityHTTP/tree/master/src
 [unity-json-home]: https://github.com/snowplow/snowplow-unity-tracker/tree/master/UnityJSON
-[bintray-snplow]: http://dl.bintray.com/snowplow/snowplow-generic/snowplow_unity_tracker_0.1.0.zip
+[github-releases]: https://github.com/snowplow/snowplow-unity-tracker/releases
