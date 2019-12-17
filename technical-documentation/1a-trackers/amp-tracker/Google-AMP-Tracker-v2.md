@@ -10,23 +10,19 @@
   - 2.1 [collectorHost](#collectorHost)
   - 2.2 [appId](#appId)
   - 2.2 [userId](#userid)
-  - 2.3 [customContexts](#customcontexts)
+  - 2.3 [customContexts](#customContexts)
 - 3 [Tracking events](#events)
   - 3.1 [Page view](#pageView)
   - 3.2 [Structured event](#structEvent)
-  - 3.3 [Page pings](#page-pings)
-  - 3.4 [Custom events](#custom-events)
+  - 3.3 [Page pings](#pagePings)
+  - 3.4 [Custom events](#customEvents)
 - 4 [Analytics](#analytics)
-  - 4.1 [Standard fields](#standard-fields)
-  - 4.2 [Page view and ping aggregation](#page-view-and-ping-aggregation)
-  - 4.3 [User Identification](#user-identification)
-    - 4.3.1 [JS-tracker page to AMP page](#js-tracker-page-to-amp-page)
-    - 4.3.2 [AMP page to JS-tracker page](#amp-page-to-js-tracker-page)
-- 5. [Reporting Issues and Contributing](#reporting-issues-and-contributing)
-
-
-## 4. Analytics
-
+  - 4.1 [Standard fields](#standardFields)
+  - 4.2 [Page view and ping aggregation](#ppAggregation)
+  - 4.3 [User Identification](#userIdentification)
+    - 4.3.1 [JS-tracker page to AMP page](#jsToAmp)
+    - 4.3.2 [AMP page to JS-tracker page](#AmpToJs)
+- 5. [Reporting Issues and Contributing](#IssuesAndContributing)
 
 <a name="overview" />
 
@@ -53,11 +49,15 @@ Snowplow is natively integrated into the project, so pages optimized with AMP HT
 
 [Back to top](#top)
 
-<a name="vars" />
+<a name="redshiftUsers">
 
 ### 1.1 Redshift Users
 
 The v2 AMP tracker attaches two custom contexts to all events by defaul. Redshift users using RDB 0.16 or earlier must create the `amp_id_1` and `amp_web_page_1` tables before use. [SQL definitions can be found in Iglu central][Iglu-central-sql]
+
+[Back to top](#top)
+
+<a name="vars" />
 
 ## 2. Standard variables
 
@@ -111,7 +111,7 @@ Notes:
 
 [Back to top](#top)
 
-<a name="events" />
+<a name="userid" />
 
 ### 2.3 `userId`
 
@@ -122,6 +122,10 @@ Specify the optional `"userId"` var to set the uid/user_id [Snowplow tracker pro
   "userId": "someUserId",
   ...
 ```
+
+[Back to top](#top)
+
+<a name="customContexts" />
 
 ### 2.4 `customContexts`
 
@@ -160,6 +164,10 @@ Custom contexts may either be set globally for all events (as a top-level var, s
 ```
 
 These approaches may not currently be mixed, however.
+
+[Back to top](#top)
+
+<a name="events">
 
 ## 3. Tracking events
 
@@ -248,7 +256,7 @@ You can set key-value pairs for the following event fields in the vars attribute
 
 [Back to top](#top)
 
-<a name="analytics" />
+<a name="pagePings" />
 
 ### 3.3 Page pings
 
@@ -288,6 +296,10 @@ Enable the page view tracking like so:
 
 All events are sent with an [AMP web page][amp-wp-schema] context, for aggregation of pings by page view id.
 
+[Back to top](#top)
+
+<a name="customEvents">
+
 ### 3.4 Custom events
 
 Custom events may be sent via the AMP tracker by passing the schema vendor, and version, and an escaped JSON of the desired data, as follows:
@@ -319,9 +331,17 @@ Custom events may be sent via the AMP tracker by passing the schema vendor, and 
 </amp-analytics>
 ```
 
+[Back to top](#top)
+
+<a name="analytics">
+
 ## 4. Analytics
 
 v2 of the tracker brings with it significant improvements in our ability to model and gain insights.
+
+[Back to top](#top)
+
+<a name="standardFields">
 
 ### 4.1 Standard fields
 
@@ -332,6 +352,10 @@ All events sent via this tracker will have:
 
 If you want to analyze events sent via this tracker, you may prefer to query for `v_tracker LIKE 'amp-%'` to future-proof your query against future releases of this tracker (which may change the version number).
 
+[Back to top](#top)
+
+<a name="ppAggregation">
+
 ### 4.2 Page view and ping aggregation
 
 By default, the [AMP web page context][amp-wp-schema] is attached to every event. This will contain the AMP-defined [PAGE_VIEW_ID_64][pvid-definition], which is a unique page view ID, similar to the Snowplow page view ID.
@@ -340,6 +364,10 @@ Users can aggregate page views, page pings and other events on-page by this ID t
 
 Note that page pings and the page view ID itself are not defined by Snowplow's logic, but by what's made available by AMP - therefore applying the same logic to this data as that produced by the Javascript tracker is liable to produce different results.
 
+[Back to top](#top)
+
+<a name="userIdentification">
+
 ### 4.3 User Identification
 
 By default, the [AMP ID][amp-id-schema] context is attached to every event. This contains the [AMP Client ID][amp-client-id], the `user_id` (if set via the `userId` var), and the domain_userid (if passed to an AMP page via cross-domain linking - more detail below).
@@ -347,6 +375,10 @@ By default, the [AMP ID][amp-id-schema] context is attached to every event. This
 This provides a map between the main relevant identifiers, which can be used to model user journeys across platforms. Users can choose to instrument further user identification methods using custom contexts.
 
 The tracker is designed to handle user journeys as follows:
+
+[Back to top](#top)
+
+<a name="jsToAmp">
 
 #### 4.3.1 JS-tracker page to AMP page
 
@@ -365,6 +397,11 @@ The AMP tracker uses a combination of cookies and the AMP linker to attempt to r
 ```
 
 Data models should be designed for an 'at least once' identification structure - in other words, configuring the cross-domain linker correcttly will ensure at least one event contains both AMP ID and domain User ID. Models should aim to map this across all events. Of course, this method of identification depends on the user traveling directly from a JS-tracked page to an AMP page at least once.
+
+[Back to top](#top)
+
+
+<a name="AmpToJs">
 
 #### 4.3.2 AMP page to JS-tracker page
 
@@ -385,6 +422,8 @@ This will add a querystring parameter 'linker=' to the destination url, which co
 The structure of this param is explained in [the AMP documentation][amp-linker-docs] - models can extract the base64-encoded AMP Client ID, decode it, and map it to the domain userid (or any other user value) from the Javascript tracker.
 
 [Back to top](#top)
+
+<a name="IssuesAndContributing">
 
 ## 5. Reporting Issues and Contributing
 
