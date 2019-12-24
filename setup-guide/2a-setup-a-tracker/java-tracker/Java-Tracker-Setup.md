@@ -121,6 +121,8 @@ repositories {
 }
 ```
 
+Alternatively, our Maven repository is linked to Bintray jcenter so you can use the built in `jcenter()` repository.
+
 Then add into the same file:
 
 ```groovy
