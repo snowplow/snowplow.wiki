@@ -2,8 +2,9 @@
 
 [**HOME**](Home) » [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) » [**Trackers**](trackers) » Android/Java Tracker
 
-This page refers to version 0.8.0+ of the Snowplow Java Tracker.
+This page refers to version 0.9.0+ of the Snowplow Java Tracker.
 
+* [Java v0.8.*][java-0.8]
 * [Java v0.7.*][java-0.7]
 * [Java v0.5.* and Android v0.1.*][java-0.5]
 * [Java v0.4.*][java-0.4]
@@ -991,12 +992,11 @@ You build an `OkHttpClientAdapter` like so:
 
 ```java
 // Make a new client
-OkHttpClient client = new OkHttpClient();
-
-// Optionally configure the client
-client.setConnectTimeout(5, TimeUnit.SECONDS);
-client.setReadTimeout(5, TimeUnit.SECONDS);
-client.setWriteTimeout(5, TimeUnit.SECONDS);
+OkHttpClient client = new OkHttpClient.Builder()
+      .connectTimeout(5, TimeUnit.SECONDS)
+      .readTimeout(5, TimeUnit.SECONDS)
+      .writeTimeout(5, TimeUnit.SECONDS)
+      .build();
 
 // Build the adapter
 HttpClientAdapter adapter = OkHttpClientAdapter.builder()
