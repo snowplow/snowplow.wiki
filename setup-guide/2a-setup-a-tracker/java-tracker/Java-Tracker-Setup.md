@@ -2,10 +2,11 @@
 
 [**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) > [**Step 2: setup a Tracker**](Setting-up-a-Tracker) > [**Java tracker**](Java-tracker-setup)
 
-This page refers to version 0.8.0+ of the Snowplow Java Tracker.
+This page refers to version 0.9.0+ of the Snowplow Java Tracker.
 
 Documentation for older version of this tracker is available:
 
+* [Java 0.8][java-0.8]
 * [Java 0.7][java-0.7]
 
 ## Contents
@@ -40,7 +41,7 @@ Ready? Let's get started.
 
 ### 2.1 Tracker compatibility
 
-The Snowplow Java Tracker has been built and tested using JDK7 (JRE 1.7), so should work within any Java application built using JDK7 upwards.
+The Snowplow Java Tracker has been built and tested using JDK7 (JRE 1.8), so should work within any Java application built using JDK8 upwards.
 
 [Back to top](#top)
 
@@ -60,11 +61,11 @@ To minimize jar bloat, we have tried to keep external dependencies to a minimum.
 
 ### 3.1 Hosting
 
-The Tracker is published to Snowplow's [hosted Maven repository][maven-snplow], which should make it easy to add it as a dependency into your own Java app.
+The Tracker is published to Snowplow's [hosted Bintray Maven repository][maven-snplow], which should make it easy to add it as a dependency into your own Java app.
 
-The current version of the Snowplow Java Tracker is 0.8.2.
+The current version of the Snowplow Java Tracker is 0.9.0.
 
-You can also manually insert the Tracker by downloading the jar directly: [snowplow-java-tracker-0.8.2.jar](http://maven.snplow.com/releases/com/snowplowanalytics/snowplow-java-tracker/0.8.2/snowplow-java-tracker-0.8.2.jar)
+You can also manually insert the Tracker by downloading the jar directly: [snowplow-java-tracker-0.9.0.jar](https://bintray.com/snowplow/snowplow-maven/download_file?file_path=com%2Fsnowplowanalytics%2Fsnowplow-java-tracker%2F0.9.0%2Fsnowplow-java-tracker-0.9.0.jar)
 
 <a name="maven" />
 
@@ -80,8 +81,8 @@ If you are using Maven for building your Java application, then add the followin
       <repositories>
         <repository>
           <id>com.snowplowanalytics</id>
-          <name>SnowPlow Analytics</name>
-          <url>http://maven.snplow.com/releases</url>
+          <name>Snowplow Analytics</name>
+          <url>https://bintray.com/snowplow/snowplow-maven</url>
           <releases>
             <enabled>true</enabled>
           </releases>
@@ -101,7 +102,7 @@ Then add into your project's `pom.xml`:
 <dependency>
     <groupId>com.snowplowanalytics</groupId>
     <artifactId>snowplow-java-tracker</artifactId>
-    <version>0.8.2</version>
+    <version>0.9.0</version>
 </dependency>
 ```
 
@@ -115,7 +116,7 @@ If you are using Gradle in your own Java application, then add our Maven reposit
 repositories {
     ...
     maven {
-        url "http://maven.snplow.com/releases"
+        url "https://bintray.com/snowplow/snowplow-maven"
     }
 }
 ```
@@ -126,7 +127,7 @@ Then add into the same file:
 dependencies {
     ...
     // Snowplow Java Tracker
-    compile 'com.snowplowanalytics:snowplow-java-tracker:0.8.2'
+    compile 'com.snowplowanalytics:snowplow-java-tracker:0.9.0'
 }
 ```
 
@@ -138,16 +139,16 @@ The Snowplow Java Tracker is also usable from Scala. Add this to your SBT config
 
 ```scala
 // Resolvers
-val snowplowRepo = "SnowPlow Repo" at "http://maven.snplow.com/releases/"
+val snowplowRepo = "Snowplow Repo" at "https://bintray.com/snowplow/snowplow-maven"
 
 // Dependency
-val snowplowTracker = "com.snowplowanalytics"  % "snowplow-java-tracker"  % "0.8.2"
+val snowplowTracker = "com.snowplowanalytics"  % "snowplow-java-tracker"  % "0.9.0"
 ```
 
 Done? Now read the [Java Tracker API](Java-Tracker) to start tracking events.
 
 [java]: http://www.java.com/en/
 [java-0.7]: https://github.com/snowplow/snowplow/wiki/Java-Tracker-Setup-0.7
-
+[java-0.8]: https://github.com/snowplow/snowplow/wiki/Java-Tracker-Setup-0.8
 [gradle-build]: https://github.com/snowplow/snowplow-java-tracker/blob/master/build.gradle
-[maven-snplow]: http://maven.snplow.com
+[maven-snplow]: https://bintray.com/snowplow/snowplow-maven
