@@ -36,9 +36,10 @@ This page refers to version 0.9.0+ of the Snowplow Java Tracker.
   - 4.1 [Common](#common)
     - 4.1.1 [Self-describing JSON](#self-describing-json)
     - 4.1.2 [Custom contexts](#custom-contexts)
-    - 4.1.3 [Timestamp override](#timestamp-override)
+    - 4.1.3 [Device Created Timestamp override](#timestamp-override)
     - 4.1.4 [Subject override](#subject-override)
     - 4.1.5 [Event ID override](#event-id-override)
+    - 4.1.6 [True Timestamp](#true-timestamp)
   - 4.2 [`track(ScreenView event)`](#screen-view)
   - 4.3 [`track(PageView event)`](#page-view)
   - 4.4 [`track(EcommerceTransaction event)`](#ecommerce-transaction)
@@ -551,14 +552,14 @@ Note that even if there is only one custom context attached to the event, it sti
 
 <a name="timestamp-override" />
 
-### 4.1.3 Optional Timestamp override
+### 4.1.3 Optional Device Sent Timestamp override
 
-In all the trackers, we offer a way to override the timestamp if you want the event to show as tracked at a specific time. If you don't, we create a timestamp while the event is being tracked.
+In all the trackers, we offer a way to override the device sent timestamp if you want the event to show as tracked at a specific time. If you don't, we create a timestamp while the event is being tracked.
 
 Here is an example:
 
 ```java
-t1.track(PageView.builder().( ... ).timestamp(1423583655000).build());
+t1.track(PageView.builder().( ... ).deviceCreatedTimestamp(1423583655000).build());
 ```
 
 [Back to top](#top)
@@ -592,6 +593,16 @@ t1.track(PageView.builder().( ... ).eventId("custom-event-id").build());
 ```
 
 [Back to top](#top)
+
+### 4.1.6 True Timestamp
+
+You can set the True Timestamp of the event when sending an event.
+
+Here is an example:
+
+```java
+t1.track(PageView.builder().( ... ).trueTimestamp(1423583655000).build());
+```
 
 <a name="screen-view" />
 
