@@ -1170,6 +1170,7 @@ Logging in the Tracker is done using SLF4J. The majority of the logging set as `
 
 [jsonschema]: http://snowplowanalytics.com/blog/2014/05/13/introducing-schemaver-for-semantic-versioning-of-schemas/
 [self-describing-jsons]: http://snowplowanalytics.com/blog/2014/05/15/introducing-self-describing-jsons/
+[java-0.8]: https://github.com/snowplow/snowplow/wiki/Java-Tracker-v0.8
 [java-0.7]: https://github.com/snowplow/snowplow/wiki/Android-and-Java-Tracker
 [java-0.5]: https://github.com/snowplow/snowplow/wiki/Android-v0.1-and-Java-Tracker-v0.5
 [java-0.4]: https://github.com/snowplow/snowplow/wiki/Java-Tracker-v0.4
