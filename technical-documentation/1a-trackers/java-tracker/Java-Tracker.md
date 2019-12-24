@@ -594,6 +594,8 @@ t1.track(PageView.builder().( ... ).eventId("custom-event-id").build());
 
 [Back to top](#top)
 
+<a name="true-timestamp" />
+
 ### 4.1.6 True Timestamp
 
 You can set the True Timestamp of the event when sending an event.
