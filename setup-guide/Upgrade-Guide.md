@@ -7,7 +7,7 @@ You can also use [Snowplow Version Matrix](Snowplow-version-matrix) as a guidanc
 For easier navigation, please, follow the links below.
 
 
-- [Snowplow 118 Morgantina](#r118) (**r118**) 2019-10-31
+- [Snowplow 118 Morgantina](#r118) (**r118**) 2019-12-24
 - [Snowplow 117 Biskupin](#r117) (**r117**) 2019-12-03
 - [Snowplow 116 Madara Rider](#r116) (**r116**) 2019-09-12
 - [Snowplow 115 Sigiriya](#r115) (**r115**) 2019-07-17
@@ -139,10 +139,6 @@ In order to insert the new format of bad rows into ElasticSearch, [this line](ht
 <a name="r117" />
 
 ## Snowplow 117 Biskupin
-
-[[/images/warning.png]] | This upgrade guide is to upgrade from R116.
----|:---
-
 
 ### TLS port binding and certificate
 
