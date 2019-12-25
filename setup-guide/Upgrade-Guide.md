@@ -86,12 +86,19 @@ For easier navigation, please, follow the links below.
 
 ## Snowplow 118 Morgantina
 
-[[/images/warning.png]] | This upgrade guide is to upgrade from R116.
----|:---
+### Assets
 
-Although there has been a lot of refactoring in this release (mainly bad rows), the configuration almost didn't change.
+The latest version of Beam Enrich can be found on [Docker Hub](https://hub.docker.com/r/snowplow/beam-enrich/tags) with tag `1.0.0`.
 
-Only the config of the referer parser enrichment needs to be updated to become:
+The latest version of Stream Enrich can be found on [Docker Hub](https://hub.docker.com/r/snowplow/stream-enrich-kinesis/tags) with tag `1.0.0`.
+
+The latest version of Spark Enrich can be found [here](http://d2io1hx8u877l0.cloudfront.net/3-enrich/spark-enrich/snowplow-spark-enrich-2.0.0.jar).
+
+### Configuration
+
+Although there has been a lot of refactoring in this release, the configuration almost didn't change.
+
+For the enrichments, only the config of the referer parser enrichment needs to be updated to become:
 
 ```json
 {
@@ -111,7 +118,9 @@ Only the config of the referer parser enrichment needs to be updated to become:
 }
 ```
 
-Following an upgrade of the library used to parse the configuration of Scala Stream Collector ([pureconfig](https://github.com/pureconfig/pureconfig)), when using it with `PubSub`, the configuration lines
+For GCP the uri to use is `gs://referer-parser-for-ben`.
+
+Following an upgrade of the [library](https://github.com/pureconfig/pureconfig) used to parse the configuration of Scala Stream Collector, when using it with `PubSub`, the configuration lines
 
 ```hocon
 sink {
@@ -124,6 +133,8 @@ need to become
 sink {
   enabled = google-pub-sub
 ```
+
+In order to insert the new format of bad rows into ElasticSearch, [this line](https://github.com/snowplow/snowplow-elasticsearch-loader/blob/develop/examples/config.hocon.sample#L43) needs to be set to `plain-json` (waiting for ES loader update).
 
 <a name="r117" />
 
