@@ -118,7 +118,7 @@ For the enrichments, only the config of the referer parser enrichment needs to b
 }
 ```
 
-For GCP the uri to use is `gs://referer-parser-for-ben`.
+For GCP the uri to use is `gs://sp-referer-parser/third-party/referer-parser`.
 
 Following an upgrade of the [library](https://github.com/pureconfig/pureconfig) used to parse the configuration of Scala Stream Collector, when using it with `PubSub`, the configuration lines
 
