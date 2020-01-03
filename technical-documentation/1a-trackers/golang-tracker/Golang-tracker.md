@@ -70,12 +70,20 @@ Import the Golang Tracker library like so:
 
 ```golang
 import "gopkg.in/snowplow/snowplow-golang-tracker.v2/tracker"
+
+OR
+
+import "github.com/snowplow/snowplow-golang-tracker/v2/tracker" # When using modules
 ```
 
 You will need to refer to the package as `tracker`.  If you wish to use something shorter (or if `tracker` is already taken):
 
 ```golang
 import sp "gopkg.in/snowplow/snowplow-golang-tracker.v2/tracker"
+
+OR
+
+import sp "github.com/snowplow/snowplow-golang-tracker/v2/tracker" # When using modules
 ```
 
 The package can now be referred to as `sp` rather than `tracker`.
@@ -89,7 +97,7 @@ That's it - you are now ready to initialize a tracker instance.
 The simplest tracker initialization only requires you to provide the URI of the collector to which the tracker will log events:
 
 ```golang
-import sp "gopkg.in/snowplow/snowplow-golang-tracker.v2/tracker"
+import sp "github.com/snowplow/snowplow-golang-tracker/v2/tracker"
 
 emitter := sp.InitEmitter(sp.RequireCollectorUri("com.acme"))
 tracker := sp.InitTracker(sp.RequireEmitter(emitter))
