@@ -140,7 +140,7 @@ multiple ETL batches to detect duplicates. We don't need to store the whole even
 `event_id` and the `event_fingerprint` metadata. We also need to store these in a database that
 allows fast random access - we chose Amazon DynamoDB, a fully managed NoSQL database service.
 
-Cross-batch natural deduplication implemented in both RDB Shredder and Snowflake Transformer on top [Snowploe Events Manifest][events-manifest] Scala library.
+Cross-batch natural deduplication implemented in both RDB Shredder and Snowflake Transformer on top [Snowplow Events Manifest][events-manifest] Scala library.
 
 ##### DynamoDB table design
 
