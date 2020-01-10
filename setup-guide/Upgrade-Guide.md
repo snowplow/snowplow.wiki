@@ -92,8 +92,6 @@ The latest version of Beam Enrich can be found on [Docker Hub](https://hub.docke
 
 The latest version of Stream Enrich can be found on [Docker Hub](https://hub.docker.com/r/snowplow/stream-enrich-kinesis/tags) with tag `1.0.0`.
 
-The latest version of Spark Enrich can be found [here](http://d2io1hx8u877l0.cloudfront.net/3-enrich/spark-enrich/snowplow-spark-enrich-2.0.0.jar).
-
 ### Configuration
 
 Although there has been a lot of refactoring in this release, the configuration almost didn't change.
