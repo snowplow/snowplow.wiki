@@ -77,6 +77,7 @@
   - 4.3 [Extracting the Google Analytics cookie ID](3-Advanced-usage-of-the-JavaScript-Tracker#ga)
 - 5 [Modifying Snowplow JS](Modifying-snowplow-js)
 - 6 [For developers](4-For-developers)
+- 7 [Cookies and Local Storage information](Javascript-Tracker-Cookies-and-Local-Storage)
 
 
 <a name="overview" />
@@ -92,7 +93,8 @@ The JavaScript Tracker supports both synchronous and asynchronous tags. We recom
 2. [General parameters](1-General-parameters-for-the-Javascript-tracker#wiki-general)  
 3. [Tracking specific events](2-Specific-event-tracking-with-the-Javascript-tracker#wiki-tracking-specific-events)  
 4. [Advanced usage](3-Advanced-usage-of-the-JavaScript-Tracker)  
-5. [Modifying Snowplow JS](Modifying-snowplow-js)
-
+5. [Modifying Snowplow JS](Modifying-snowplow-js) 
+6. [For developers](4-For-developers)
+7. [Cookies and Local Storage information](Javascript-Tracker-Cookies-and-Local-Storage)
 
 [Back to top](#top)  
