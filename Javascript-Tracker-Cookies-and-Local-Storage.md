@@ -9,6 +9,8 @@ Cookies are only stored if `stateStorageStrategy` is set to `cookie`, `cookieAnd
 | _sp_ses     | 30 minutes or `sessionCookieTimeout` set on tracker initialisation | Used to identify if the user is in an active session on a site or if this is a new session for a user (i.e. cookie doesn't exist or has expired) |
 | sp          | 1 year or `collector.cookie.expiration` set in collector config   | Stores a server-side collector generated unique identifier for a user that is sent with all subsequent tracking event events. Can be used as a first party cookie is the collector is on the same domain as the site. Can be disabled by setting `collector.cookie.enabled` to false (See [here](https://github.com/snowplow/snowplow/wiki/Configure-the-Scala-Stream-Collector#3-setting-the-domain-name) for more information). |
 
+`_sp_id` is stored in the format: `{domainUserId}.{createdTime}.{visitCount}.{nowTime}.{lastVisitTime}.{sessionId}`
+
 # Local Storage
 Local Storage will only be used if `stateStorageStrategy` is set to `localStorage`, `cookieAndLocalStorage` (default) or if the deprecated tracker initialisation argument `configUseLocaStorage` is set to `true` (default). Both cookies listed above can be stored in local storage rather than as cookies by setting `stateStorageStrategy` to `localStorage`. Local storage can be disabled by setting `stateStorageStrategy` to `cookie` or `none`.
 
