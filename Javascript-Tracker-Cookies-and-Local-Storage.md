@@ -19,6 +19,17 @@ Local Storage will only be used if `stateStorageStrategy` is set to `localStorag
 | snowplowOutQueue_snowplow_{namespace}_post2         | Used to store a cache of unsent events. This is used to reduce the chance of events to be lost due to page navigation and events not being set to the collector before the navigation event occurs. Where GET requests are used, this key will end in `_get` rather than `_post2`. |
 | snowplowOutQueue_snowplow_{namespace}_post2.expires | Used to match the concept of cookie expiry within Local Storage. This ensures a consistent behaviour between cookie and local storage. Where GET requests are used, this key will end in `_get` rather than `_post2`. |
 
+## Mapping Values to Tracker Protocol
+The values stored in the cookies listed above are mapped into the [tracker protocol](https://github.com/snowplow/snowplow/wiki/snowplow-tracker-protocol) when events are sent to a Snowplow Collector. 
+
+The below table shows which parameters the cookie values map to:
+| Request Parameter | Event Parameter   | Cookie Value        |
+| ----------------- | ----------------- | ------------------- |
+| duid              | domain_userid     | _sp_id.domainUserId |
+| nuid              | network_userid    | sp                  |
+| vid               | domain_sessionidx | _sp_id.visitCount   |
+| sid               | domain_sessionid  | _sp_id.sessionId    | 
+
 ## Allowing users to Opt Out
 The JavaScript tracker offers two methods that allow the users to opt out of using cookies (and local storage in the case of _sp_id and _sp_ses).
 - [Respecting Do Not Track](https://github.com/snowplow/snowplow/wiki/1-General-parameters-for-the-Javascript-tracker#226-respecting-do-not-track)
