@@ -23,6 +23,7 @@ Local Storage will only be used if `stateStorageStrategy` is set to `localStorag
 The values stored in the cookies listed above are mapped into the [tracker protocol](https://github.com/snowplow/snowplow/wiki/snowplow-tracker-protocol) when events are sent to a Snowplow Collector. 
 
 The below table shows which parameters the cookie values map to:
+
 | Request Parameter | Event Parameter   | Cookie Value        |
 | ----------------- | ----------------- | ------------------- |
 | duid              | domain_userid     | _sp_id.domainUserId |
