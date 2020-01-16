@@ -13,27 +13,14 @@ The Snowplow collector receives data from Snowplow trackers and logs that data t
 
 ## 1. Choose a Collector 
 
-There are currently three collectors available:
+There are currently three collectors available. However, we strongly urge new users to setup our fully featured, production and supported Scala Stream collector:
 
 | **Collector**                                  | **Description**                                     | **Status**       |
 |:-----------------------------------------------|:----------------------------------------------------|:-----------------|
-| [Cloudfront Collector][cloudfront-collector]  | A simple, robust and scalable collector powered by AWS Cloudfront | Production-ready |
-| [Clojure Collector][clojure-collector]        | A Clojure-based collector that enables user tracking across domains. Powered by Amazon Elastic Beanstalk | Production-ready |
 | [Scala Stream Collector][scala-stream-collector]        | A Scala-based collector that enables user tracking across domains. Powered by Amazon Kinesis | Production-ready |
+| [Cloudfront Collector][cloudfront-collector]  | A simple, robust and scalable collector powered by AWS Cloudfront | [Deprecated](https://discourse.snowplowanalytics.com/t/deprecation-notice-clojure-collector-and-spark-enrich/3443) |
+| [Clojure Collector][clojure-collector]        | A Clojure-based collector that enables user tracking across domains. Powered by Amazon Elastic Beanstalk | [Deprecated](https://discourse.snowplowanalytics.com/t/deprecation-notice-clojure-collector-and-spark-enrich/3443) |
 
-### Do you want to track data from mobile apps, application servers and/or 3rd party webhooks?
-
-If so we recommend setting up the [Clojure collector][clojure-collector] or [Scala Stream Collector][scala-stream-collector] as these support POST requests as well as GET requests.
-
-### Are you setting up Snowplow to track users across a single domain, or multiple domains?
-
-If you are tracking users across multiple domains, we recommending setting up the [Clojure collector][clojure-collector] or [Scala Stream Collector][scala-stream-collector]. This sets `user_id`s server side, so you can reliably track user journeys across multiple domains. (In contrast, the [Cloudfront collector][cloudfront-collector] sets them client side, so users get assigned different `user_id`s on different domains.)
-
-If you are tracking users across a single domain and don't require a mobile app or server-side tracking, we recommend setting up the [Cloudfront collector][cloudfront-collector]. 
-
-### Do you want to experiment with real-time event analytics?
-
-Then check out the [Scala Stream Collector][scala-stream-collector].
 
 <a name="setup" />
 
