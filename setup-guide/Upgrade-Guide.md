@@ -88,11 +88,11 @@ For easier navigation, please, follow the links below.
 
 ### Assets
 
-The release candidate of Beam Enrich can be found on [Docker Hub](https://hub.docker.com/r/snowplow/beam-enrich/tags) with tag `1.0.0-rc5`.
+The release candidate of Beam Enrich can be found on [Docker Hub](https://hub.docker.com/r/snowplow/beam-enrich/tags) with tag `1.0.0`.
 
-The release candidate of Stream Enrich can be found on [Docker Hub](https://hub.docker.com/r/snowplow/stream-enrich-kinesis/tags) with tag `1.0.0-rc5`.
+The release candidate of Stream Enrich can be found on [Docker Hub](https://hub.docker.com/r/snowplow/stream-enrich-kinesis/tags) with tag `1.0.0`.
 
-The release candidate of Scala Stream Collector can be found on [Docker Hub](https://hub.docker.com/r/snowplow/scala-stream-collector-kinesis/tags) with tag `1.0.0-rc4`.
+The release candidate of Scala Stream Collector can be found on [Docker Hub](https://hub.docker.com/r/snowplow/scala-stream-collector-kinesis/tags) with tag `1.0.0`.
 
 ### Configuration
 
