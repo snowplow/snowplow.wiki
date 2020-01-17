@@ -2,8 +2,6 @@
 
 [**HOME**](Home) » [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) » [Step 3: Setting up Enrich](Setting-up-enrich) » [Configurable enrichments](Configurable-enrichments) » IP lookups enrichment
 
-You can find documentation for version 1-0-0 of the enrichment in
-[the dedicated wiki page](IP-lookups-enrichment-1-0-0).
 
 ### Compatibility
 
@@ -13,18 +11,25 @@ Data provider [MaxMind][maxmind]
 
 ### Overview
 
-This enrichment uses MaxMind databases to look up useful data based on a user's IP address.
+MaxMind offers five different databases with information on different IP addresses which can be used with Snowplow, one free:
 
-There are five possible fields you can add to the "parameters" section of the enrichment
-configuration JSON: "geo", "isp", "domain", and "connectionType". Each of these corresponds to
-looking up information one of five MaxMind databases, and so needs to have two inner fields:
+* [GeoLite2 Free Database](https://dev.maxmind.com/geoip/geoip2/geolite2/), which contains geographic information (e.g. country) by IP address
+
+and four paid for databases:
+
+* [GeoIP2 City](https://www.maxmind.com/en/geoip2-city?rld=snowplow), which also contains geographic information, but that with a lot more precision and coverage than that found in the GeoLite2 Free Database
+* [GeoIP2 ISP](https://www.maxmind.com/en/geoip2-isp-database?rld=snowplow), which contains information about the ISP serving that IP
+* [GeoIP2 Domain](https://www.maxmind.com/en/geoip2-domain-name-database?rld=snowplow), which contains information about the domain at that IP address
+* [GeoIP2 Connection Type](https://www.maxmind.com/en/geoip2-connection-type-database?rld=snowplow), which contains information about the connection type at that IP address.
+
+You need to decide which of the different Maxmind databases listed above you wish to enrich your data with, and then setup the enrichment configuration accordingly. You need to download the relevant databases (as .MMDB files) from Maxmind, upload them to Amazon S3, and then set the parameters in the enrichment configuration to identify which database should be used to perform each enrichment as described below.
+
+There are four possible fields you can add to the "parameters" section of the enrichment
+configuration JSON: "geo", "isp", "domain", and "connectionType" to dictate which database:
 
 * The `database` field contains the name of the database file.
-* The `uri` field contains the URI of the bucket in which the database file is found. Can have either http: (for publically available MaxMind files) or s3: (for commercial MaxMind files) as the scheme. Must *not* end with a trailing slash.
+* The `uri` field contains the URI of the bucket in which the database file is found. Can have either `http:`  or `s3:` as the scheme. Must *not* end with a trailing slash.
 
-The below table describes the five types of lookup. This version of the enrichment only works with
-the new binary formats (.MMDB) which you should have access to with any subscription to
-[MaxMind][maxmind].
 
 | **Field name**   | **MaxMind Database name**     | **Lookup description**                             | **Accepted database filenames**                   | **Fields populated** |
 |-----------------:|:------------------------------|:---------------------------------------------------|:--------------------------------------------------|:---------------------|
@@ -47,7 +52,7 @@ For each of these services you wish to use, add a corresponding field to the enr
 
 ### Examples
 
-Here is a maximalist example configuration JSON, which performs all five types of lookup using the MaxMind commercial files:
+Here is a maximalist example configuration JSON, which performs all four types of lookup using the MaxMind commercial files:
 
 ```json
 {
@@ -80,7 +85,7 @@ Here is a maximalist example configuration JSON, which performs all five types o
 }
 ```
 
-Here is a simpler example configuration with the free files:
+Here is a simpler example configuration with just the free file:
 
 ```json
 {
@@ -94,14 +99,12 @@ Here is a simpler example configuration with the free files:
 		"parameters": {
 			"geo": {
 				"database": "GeoLite2-City.mmdb",
-				"uri": "http://snowplow-hosted-assets.s3.amazonaws.com/third-party/maxmind"
+				"uri": "s3://my-private-bucket/third-party/maxmind"
 			}
 		}
 	}
 }
 ```
-
-This example uses the free GeoLite2-City database hosted by Snowplow.
 
 ### Data sources
 
