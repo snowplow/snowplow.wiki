@@ -22,7 +22,7 @@ and four paid for databases:
 * [GeoIP2 Domain](https://www.maxmind.com/en/geoip2-domain-name-database?rld=snowplow), which contains information about the domain at that IP address
 * [GeoIP2 Connection Type](https://www.maxmind.com/en/geoip2-connection-type-database?rld=snowplow), which contains information about the connection type at that IP address.
 
-You need to decide which of the different Maxmind databases listed above you wish to enrich your data with, and then setup the enrichment configuration accordingly. You need to download the relevant databases (as .MMDB files) from Maxmind, upload them to Amazon S3, and then set the parameters in the enrichment configuration to identify which database should be used to perform each enrichment as described below.
+You need to decide which of the different Maxmind databases listed above you wish to enrich your data with, and then setup the enrichment configuration accordingly. You need to download the relevant databases (as .MMDB files) from Maxmind, upload them to Amazon S3 (if running Snowplow on AWS) or Cloud Storage (if running Snowplow on GCS), and then set the parameters in the enrichment configuration to identify which database should be used to perform each enrichment as described below.
 
 There are four possible fields you can add to the "parameters" section of the enrichment
 configuration JSON: "geo", "isp", "domain", and "connectionType" to dictate which database:
@@ -52,7 +52,7 @@ For each of these services you wish to use, add a corresponding field to the enr
 
 ### Examples
 
-Here is a maximalist example configuration JSON, which performs all four types of lookup using the MaxMind commercial files:
+Here is a maximalist example configuration JSON, which performs all four types of lookup using the MaxMind commercial files, on AWS:
 
 ```json
 {
@@ -85,7 +85,39 @@ Here is a maximalist example configuration JSON, which performs all four types o
 }
 ```
 
-Here is a simpler example configuration with just the free file:
+Here is another example of a maximalist setup on GCP:
+
+```
+{
+  "schema": "iglu:com.snowplowanalytics.snowplow/ip_lookups/jsonschema/2-0-0",
+  "data": {
+    "name": "ip_lookups",
+    "vendor": "com.snowplowanalytics.snowplow",
+    "enabled": true,
+    "parameters": {
+      "geo": {
+        "database": "GeoIP2-City.mmdb",
+        "uri": "gs://my-private-bucket/third-party/maxmind"
+      },
+      "isp": {
+        "database": "GeoIP2-ISP.mmdb",
+        "uri": "gs://my-private-bucket/third-party/maxmind"
+      },
+      "domain": {
+        "database": "GeoIP2-Domain.mmdb",
+        "uri": "gs://my-private-bucket/third-party/maxmind"
+      },
+      "connectionType": {
+        "database": "GeoIP2-Connection-Type.mmdb",
+        "uri": "gs://my-private-bucket/third-party/maxmind"
+      }
+    }
+  }
+}
+```
+
+
+Here is a simpler example configuration with just the free file, on AWS:
 
 ```json
 {
