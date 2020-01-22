@@ -98,6 +98,8 @@ The release candidate of Scala Stream Collector can be found on [Docker Hub](htt
 
 Although there has been a lot of refactoring in this release, the configuration almost didn't change.
 
+#### Enrich
+
 For the enrichments, only the config of the referer parser enrichment needs to be updated to become:
 
 ```json
@@ -120,6 +122,10 @@ For the enrichments, only the config of the referer parser enrichment needs to b
 
 For GCP the uri to use is `gs://sp-referer-parser/third-party/referer-parser`.
 
+#### Scala Stream Collector
+
+The environment variable `AWS_CBOR_DISABLE` or the JAVA option `-Dcom.amazonaws.sdk.disableCbor` now needs to be set when running the Docker image of the collector.
+
 Following an upgrade of the [library](https://github.com/pureconfig/pureconfig) used to parse the configuration of Scala Stream Collector, when using it with `PubSub`, the configuration lines
 
 ```hocon
@@ -134,6 +140,7 @@ sink {
   enabled = google-pub-sub
 ```
 
+#### ES loader
 In order to insert the new format of bad rows into ElasticSearch, [this line](https://github.com/snowplow/snowplow-elasticsearch-loader/blob/develop/examples/config.hocon.sample#L43) needs to be set to `plain-json` (waiting for ES loader update).
 
 <a name="r117" />
