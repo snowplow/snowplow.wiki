@@ -10,7 +10,7 @@
 ### 1. Overview
 
 Relational Database Shredder (RDB Shredder for short) is a Spark job allowing you to split (shred)
-Snowplow enriched events, produced by Spark Enrich into separate enrities. RDB Shredder makes use of
+Snowplow enriched events, produced by Spark Enrich into separate entities. RDB Shredder makes use of
 the [scala-common-enrich][sce] project to load enriched events.
 
 You will typically run the RDB Shredder jar as part of an EMR jobflow, started by [EmrEtlRunner](EmrEtlRunner). 
