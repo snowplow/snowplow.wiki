@@ -28,7 +28,7 @@ There are four possible fields you can add to the "parameters" section of the en
 configuration JSON: "geo", "isp", "domain", and "connectionType" to dictate which database:
 
 * The `database` field contains the name of the database file.
-* The `uri` field contains the URI of the bucket in which the database file is found. Can have either `http:`  or `s3:` as the scheme. Must *not* end with a trailing slash.
+* The `uri` field contains the URI of the bucket in which the database file is found. Can have either `http:`, `s3:` or `gs:` as the scheme. Must *not* end with a trailing slash.
 
 
 | **Field name**   | **MaxMind Database name**     | **Lookup description**                             | **Accepted database filenames**                   | **Fields populated** |
