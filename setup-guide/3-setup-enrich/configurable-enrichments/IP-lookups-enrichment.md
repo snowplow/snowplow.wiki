@@ -33,7 +33,7 @@ configuration JSON: "geo", "isp", "domain", and "connectionType" to dictate whic
 
 | **Field name**   | **MaxMind Database name**     | **Lookup description**                             | **Accepted database filenames**                   | **Fields populated** |
 |-----------------:|:------------------------------|:---------------------------------------------------|:--------------------------------------------------|:---------------------|
-| `"geo"`          | [GeoIP2 City][geoip2-city] or [GeoLite2 City][geolite2-city] | Information related to geographic location         | `"GeoLite2-City.mmdb"` or `"GeoIP2-City.mmdb"`           | `geo_country`, `geo_region`, `geo_city`, `geo_zipcode`, `geo_latitude`, `geo_longitude`, and `geo_region_name` |
+| `"geo"`          | [GeoIP2 City][geoip2-city] or [GeoLite2 City][geolite2-city] | Information related to geographic location         | `"GeoLite2-City.mmdb"` or `"GeoIP2-City.mmdb"`           | `geo_country`, `geo_region`, `geo_city`, `geo_zipcode`, `geo_latitude`, `geo_longitude`, `geo_region_name`, `geo_timezone` |
 | `"isp"`          | [GeoIP2 ISP][geoip2-isp]                   | Internet Service Provider                          | `"GeoIP2-ISP.mmdb"`                                  | `ip_isp`          |
 | `"domain"`       | [GeoIP2 Domain][geoip2-domain]                | Second level domain name associated with IP address | `"GeoIP2-Domain.mmdb"`                               | `ip_domain`       |
 | `"connectionType"`     | [GeoIP2 Connection Type][geoip2-connection-type]              | Estimated connection type                         | `"GeoIP2-Connection-Type.mmdb"` | `ip_netspeed`     |
