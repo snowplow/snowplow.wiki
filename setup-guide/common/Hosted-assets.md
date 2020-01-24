@@ -101,15 +101,6 @@ Right-click on this [Download link][hadoop-event-recovery-download] to save it d
 
 ### 3.5 Shared resources
 
-#### 3.5.1 MaxMind GeoLiteCity
-
-The [ip lookups enrichment](IP-lookups-enrichment) makes use of the free [GeoLite City database][geolite] from [MaxMind, Inc][maxmind], also stored in this public Amazon S3 bucket:
-
-    s3://snowplow-hosted-assets/third-party/maxmind/GeoLite2-City.mmdb
-
-This file is updated every month by the Snowplow Analytics team.
-See [this table](#7.-S3-hosted-asset-bucket-per-region) for your bucket.
-
 #### 3.5.1 User-Agent parser database
 
 [The UA parser enrichment](ua-parser-enrichment) makes use of the [uap-core database](https://github.com/ua-parser/uap-core/), also stored in this public Amazon S3 bucket:
