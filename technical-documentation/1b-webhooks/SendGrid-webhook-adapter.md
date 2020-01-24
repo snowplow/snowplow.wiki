@@ -97,7 +97,7 @@ All resources for this webhook's events:
 [click-json-paths]: https://github.com/snowplow/iglu-central/blob/master/jsonpaths/com.sendgrid/click_2.json
 [click-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/click_2.sql
 
-[spam_report-json-schema]: https://github.com/snowplow/iglu-central/tree/master/schemas/com.sendgrid/spam_report/jsonschema/2-0-0
+[spam_report-json-schema]: https://github.com/snowplow/iglu-central/tree/master/schemas/com.sendgrid/spamreport/jsonschema/2-0-0
 [spam_report-json-paths]: https://github.com/snowplow/iglu-central/blob/master/jsonpaths/com.sendgrid/spamreport_2.json
 [spam_report-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/spamreport_2.sql
 
