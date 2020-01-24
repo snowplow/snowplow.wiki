@@ -103,7 +103,7 @@ Examples:
 You can control the values of those attributes in the `Set-Cookie` response header by specifying them in `collector.cookie`:
 
 ```hocon
-secure = false    # set to true if you want to enforce secure connections
+secure = true    # set to true if you want to enforce secure connections
 httpOnly = false  # set to true if you want to make the cookie inaccessible to non-HTTP requests
 sameSite = "None" # or "Lax", or "Strict"
 ```
