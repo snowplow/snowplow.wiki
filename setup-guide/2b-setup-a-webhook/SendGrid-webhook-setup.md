@@ -36,7 +36,7 @@ For the technical implementation, see [[SendGrid webhook adapter]].
 
 ### 1.1 Compatibility
 
-* [Snowplow 75 Long-Legged Buzzard][snowplow-release] + (`POST`-capable collectors for event processing, will require `GET` for initial webhook validation)
+* The support of the latest version of Sendgrid webhook has been introduced in [Snowplow R114 Polonnaruwa][snowplow-release]
 * [SendGrid webhook API][sendgrid-webhooks]
 
 <a name="setup" />
@@ -89,17 +89,17 @@ If you are running the Snowplow batch flow with Amazon Redshift, then you should
 
 You can find the table definitions here:
 
-* [com_sendgrid_processed_1.sql][processed-sql]
-* [com_sendgrid_dropped_1.sql][dropped-sql]
-* [com_sendgrid_delivered_1.sql][delivered-sql]
-* [com_sendgrid_deferred_1.sql][deferred-sql]
-* [com_sendgrgid_bounce_1.sql][bounce-sql]
-* [com_sendgrid_open_1.sql][open-sql]
-* [com_sendgrid_click_1.sql][click-sql]
-* [com_sendgrid_spamreport_1.sql][spam_report-sql]
-* [com_sendgrid_unsubscribe_1.sql][unsubscribe-sql]
-* [com_sendgrid_group_unsubscribe_1.sql][group_unsubscribe-sql]
-* [com_sendgrid_group_resubscribe_1.sql][group_resubscribe-sql]
+* [com_sendgrid_processed_2.sql][processed-sql]
+* [com_sendgrid_dropped_2.sql][dropped-sql]
+* [com_sendgrid_delivered_2.sql][delivered-sql]
+* [com_sendgrid_deferred_2.sql][deferred-sql]
+* [com_sendgrgid_bounce_2.sql][bounce-sql]
+* [com_sendgrid_open_2.sql][open-sql]
+* [com_sendgrid_click_2.sql][click-sql]
+* [com_sendgrid_spamreport_2.sql][spam_report-sql]
+* [com_sendgrid_unsubscribe_2.sql][unsubscribe-sql]
+* [com_sendgrid_group_unsubscribe_2.sql][group_unsubscribe-sql]
+* [com_sendgrid_group_resubscribe_2.sql][group_resubscribe-sql]
 
 Make sure to deploy this table into the same schema as your `events` table.
 
@@ -111,16 +111,16 @@ That's it - with these tables deployed, your SendGrid events should automaticall
 
 
 [sendgrid-adapter]: https://github.com/snowplow/snowplow/blob/master/3-enrich/scala-common-enrich/src/main/scala/com.snowplowanalytics.snowplow.enrich/common/adapters/registry/SendgridAdapter.scala
-[snowplow-release]: https://github.com/snowplow/snowplow/releases/tag/r75-long-legged-buzzard
+[snowplow-release]: https://github.com/snowplow/snowplow/releases/tag/r114-polonnaruwa
 
-[processed-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/processed_1.sql
-[dropped-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/dropped_1.sql
-[delivered-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/delivered_1.sql
-[deferred-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/deferred_1.sql
-[bounce-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/bounce_1.sql
-[open-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/open_1.sql
-[click-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/click_1.sql
-[spam_report-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/spamreport_1.sql
-[unsubscribe-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/unsubscribe_1.sql
-[group_unsubscribe-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/group_unsubscribe_1.sql
-[group_resubscribe-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/group_resubscribe_1.sql
+[processed-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/processed_2.sql
+[dropped-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/dropped_2.sql
+[delivered-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/delivered_2.sql
+[deferred-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/deferred_2.sql
+[bounce-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/bounce_2.sql
+[open-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/open_2.sql
+[click-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/click_2.sql
+[spam_report-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/spamreport_2.sql
+[unsubscribe-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/unsubscribe_2.sql
+[group_unsubscribe-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/group_unsubscribe_2.sql
+[group_resubscribe-sql]: https://github.com/snowplow/iglu-central/blob/master/sql/com.sendgrid/group_resubscribe_2.sql
