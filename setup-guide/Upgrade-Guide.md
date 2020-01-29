@@ -110,7 +110,7 @@ For the enrichments, only the config of the referer parser enrichment needs to b
     "name": "referer_parser",
     "enabled": true,
     "parameters": {
-      "database": "referer-tests.json",
+      "database": "referers-latest.json",
       "internalDomains": [
         "www.subdomain1.snowplowanalytics.com"
       ],
