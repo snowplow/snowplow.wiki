@@ -217,7 +217,7 @@ The schema for the configuration of the enrichment has been updated to version `
 
 A new version of the EmrEtl Runner can be found on [our Bintray repository](https://bintray.com/snowplow/snowplow-generic/snowplow) under `r117-biskupin` version.
 
-In order to enable spot instances, add a `core_instance_bid` setting to your `config.yml` file. This setting specifies a bid for an hour of EC2 spot instance in USD.
+In order to enable spot instances, add a `core_instance_bid` setting to your [`config.yml`](https://github.com/snowplow/snowplow/blob/r117-biskupin/3-enrich/emr-etl-runner/config/config.yml.sample) file. This setting specifies a bid for an hour of EC2 spot instance in USD.
 
 ```yaml
 aws:
