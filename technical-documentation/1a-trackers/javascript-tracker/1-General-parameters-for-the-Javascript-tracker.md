@@ -597,9 +597,6 @@ snowplow_name_here("setCountPreRendered", true);
 
 Because most browsers limit Local Storage to around 5mb per site, you may want to limit the number of events the tracker will queue in local storage if they fail to send. The default is a max queue size of 1000, but you may wish to reduce this if your web application also makes use local storage. To do so, you should set the optional `maxLocalStorageQueueSize` field of the argmap is set to your desired value (e.g. 500).
 
-[Back to top](#top)
-[Back to JavaScript technical documentation contents][contents]
-
 <a name="resetPagePing" />
 
 #### 2.2.23 Reset Page Ping on Page View
@@ -607,6 +604,7 @@ Because most browsers limit Local Storage to around 5mb per site, you may want t
 By default the tracker will reset the Page Ping timers, which were configured when `enableActivityTracking` is called, as well as reset the attached Page View contexts on all future Page Pings when a new `trackPageView` event occurs. This is enabled by default as of 2.13.0 and is particularly useful for Single Page Applications (SPA), if you previously relied on this behaviour, you can disable this functionality by specifying `resetActivityTrackingOnPageView: false` in the argmap on tracker initialisation.
 
 [Back to top](#top)
+
 [Back to JavaScript technical documentation contents][contents]
 
 <a name="other-methods" />
