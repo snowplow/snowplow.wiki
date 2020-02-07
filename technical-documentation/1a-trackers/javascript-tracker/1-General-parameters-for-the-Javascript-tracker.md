@@ -28,6 +28,8 @@
 
 *Click [here][general-parameters-v2.11] for the corresponding documentation for version 2.11.0.*
 
+*Click [here][general-parameters-v2.12] for the corresponding documentation for version 2.12.0.*
+
 <a name="general" />
 
 ## 2 General parameters
@@ -53,7 +55,6 @@
       - 2.2.15.2 [performanceTiming context](#performanceTiming)
       - 2.2.15.3 [gaCookies context](#gaCookies)
       - 2.2.15.4 [geolocation context](#geolocation)
-      - 2.2.15.5 [augurIdentityLite context](#augurIdentityLite)
       - 2.2.15.6 [optimizelyExperiments context](#optimizelyExperiments)
       - 2.2.15.7 [optimizelyStates context](#optimizelyStates)
       - 2.2.15.8 [optimizelyVariations context](#optimizelyVariations)
@@ -72,6 +73,7 @@
     - 2.2.20 [Configuring the cookies lifetime](#visitorCookieDuration)
     - 2.2.21 [Tracking prerendered pages](#prerenderedTracking)
     - 2.2.22 [Limiting Local Storage queue size](#localStorageQueueSize)
+    - 2.2.23 [Reset Page Ping on Page View](#resetPagePing)
   - 2.3 [Other parameters](#other-methods)
     - 2.3.1 [Setting the user ID](#user-id)
       - 2.3.1.1 [`setUserId`](#set-user-id)
@@ -143,37 +145,41 @@ Tracker initialization is indicated with the `"newTracker"` string and takes thr
 Here is a simple example of how to initialise a tracker:
 
 ```javascript
-snowplow_name_here("newTracker", "cf", "d3rkrsqld9gmqf.cloudfront.net", {
+snowplow_name_here("newTracker", "sp", "<<collector_url_here>>", {
   appId: "cfe23a",
-  platform: "mob"
+  platform: "web",
+  contexts: {
+    webPage: true,
+    performanceTiming: true
+  }
 });
 ```
 
-The tracker will be named "cf" and will send events to d3rkrsqld9gmqf.cloudfront.net, the cloudfront collector specified. The final argument is called the argmap. Here it is just used to set the app ID and platform for the tracker. Each event the tracker sends will have an app ID field set to "cfe23a" and a platform field set to "mob".
+The tracker will be named "sp" and will send events to the a collector url you specify by replacing `<<collector_url_here>>`. The final argument is called the argmap. Here it is just used to set the app ID and platform for the tracker and a couple of common contexts for each event. Each event the tracker sends will have an app ID field set to "cfe23a" and a platform field set to "web".
 
 Here is a longer example in which every tracker configuration parameter is set:
 
 ```javascript
-snowplow_name_here("newTracker", "cf", "d3rkrsqld9gmqf.cloudfront.net", {
+snowplow_name_here("newTracker", "sp", "<<collector_url_here>>", {
   appId: "cfe23a",
-  platform: "mob"
+  platform: "web"
   cookieDomain: null,
   discoverRootDomain: true,
-  cookieName: "_sp534_",
-  encodeBase64: false,
+  cookieName: "_sp_",
+  encodeBase64: true,
   respectDoNotTrack: false,
-  userFingerprint: true,
-  userFingerprintSeed: 6385926734,
-  pageUnloadTimer: 0,
-  forceSecureTracker: true,
+  pageUnloadTimer: 500,
+  forceSecureTracker: false,
   eventMethod: "post",
-  bufferSize: 5,
-  maxPostBytes: 45000,
+  bufferSize: 1,
+  maxPostBytes: 40000,
   crossDomainLinker: function (linkElement) {
     return (linkElement.href === "http://acme.de" || linkElement.id === "crossDomainLink");
   },
-  cookieLifetime: 86400 * 31,
-  stateStorageStrategy: "cookie",
+  cookieLifetime: 63072000,
+  stateStorageStrategy: "cookieAndLocalStorage",
+  maxLocalStorageQueueSize: 1000,
+  resetActivityTrackingOnPageView: true,
   contexts: {
     webPage: true,
     performanceTiming: true,
@@ -246,13 +252,13 @@ It is possible to set an opt-out cookie in order not to track anything similarly
 
 #### 2.2.8 User fingerprinting
 
-By default, the tracker generates a user fingerprint based on various browser features. This fingerprint is likely to be unique and so can be used to track anonymous users. You can turn user fingerprinting off by setting the `userFingerprint` field of the argmap to `false`.
+User Fingerprinting has been removed as of 2.13.0.
 
 <a name="user-fingerprint-seed" />
 
 #### 2.2.9 Setting the user fingerprint seed
 
-The `userFingerprintSeed` field of the the argmap lets you choose the hash seed used to generate the user fingerprint. If this is not specified, the default is 123412414.
+User Fingerprinting has been removed as of 2.13.0.
 
 <a name="page-unload-timer" />
 
@@ -344,14 +350,6 @@ If this context is enabled, the JavaScript Tracker will look for Google Analytic
 If this context is enabled, the JavaScript Tracker will attempt to create a context from the visitor's geolocation information. If the visitor has not already given or denied the website permission to use their geolocation information, a prompt will appear. If they give permission, then all events from that moment on will include their geolocation information.
 
 For more information on the geolocation API, see [the specification][geolocation-spec].
-
-<a name="augurIdentityLite" />
-
-##### 2.2.15.5 augurIdentityLite context
-
-If this context is enabled the JavaScript Tracker will use the `window['augur']` object to create a context JSON.
-
-To see what will be captured please see the JsonSchema file [io.augur.snowplow/identity_lite/jsonschema/1-0-0](https://raw.githubusercontent.com/snowplow/iglu-central/master/schemas/io.augur.snowplow/identity_lite/jsonschema/1-0-0).
 
 <a name="optimizelyExperiments" />
 
@@ -599,6 +597,14 @@ snowplow_name_here("setCountPreRendered", true);
 
 Because most browsers limit Local Storage to around 5mb per site, you may want to limit the number of events the tracker will queue in local storage if they fail to send. The default is a max queue size of 1000, but you may wish to reduce this if your web application also makes use local storage. To do so, you should set the optional `maxLocalStorageQueueSize` field of the argmap is set to your desired value (e.g. 500).
 
+[Back to top](#top)
+[Back to JavaScript technical documentation contents][contents]
+
+<a name="resetPagePing" />
+
+#### 2.2.23 Reset Page Ping on Page View
+
+By default the tracker will reset the Page Ping timers, which were configured when `enableActivityTracking` is called, as well as reset the attached Page View contexts on all future Page Pings when a new `trackPageView` event occurs. This is enabled by default as of 2.13.0 and is particularly useful for Single Page Applications (SPA), if you previously relied on this behaviour, you can disable this functionality by specifying `resetActivityTrackingOnPageView: false` in the argmap on tracker initialisation.
 
 [Back to top](#top)
 [Back to JavaScript technical documentation contents][contents]
