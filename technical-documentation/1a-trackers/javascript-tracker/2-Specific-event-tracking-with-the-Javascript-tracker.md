@@ -28,6 +28,8 @@
 
 *Click [here][specific-events-v2.11] for the corresponding documentation for version 2.11.0.*
 
+*Click [here][specific-events-v2.12] for the corresponding documentation for version 2.12.0.*
+
 <a name="tracking-specific-events" />
 
 ## 3 Tracking specific events
@@ -38,7 +40,8 @@ Snowplow has been built to enable users to track a wide range of events that occ
     - 3.1.1 [`trackPageView`](#trackPageView)
   - 3.2 [Track engagement with a web page over time: page pings](#pagepings)
     - 3.2.1 [`enableActivityTracking`](#enableActivityTracking)
-    - 3.2.2 [`updatePageActivity`](#updatePageActivity)
+    - 3.2.2 [`enableActivityTrackingCallback`](#enableActivityTrackingCallback)
+    - 3.2.3 [`updatePageActivity`](#updatePageActivity)
   - 3.3 [Ecommerce tracking](#ecommerce)
     - 3.3.1 [`addTrans`](#addTrans)
     - 3.3.2 [`addItem`](#addItem)
@@ -197,7 +200,7 @@ Page pings are enabled by:
 snowplow_name_here('enableActivityTracking', minimumVisitLength, heartBeat);
 ```
 
-where `minimumVisitLength` is the time period from page load before the first page ping occurs, in seconds. Heartbeat is the number of seconds between each page ping, once they have started. So, if you executed:
+where `minimumVisitLength` is the time period from page load before the first page ping occurs, in seconds. `heartbeat` is the number of seconds between each page ping, once they have started. So, if you executed:
 
 ```javascript
 snowplow_name_here('enableActivityTracking', 30, 10);
@@ -214,9 +217,66 @@ Notes:
 * Activity tracking will be disabled if either `minimumVisitLength` or
 `heartBeat` is not integer. This is to prevent relentless callbacks.
 
+<a name="enableActivityTrackingCallback" />
+
+#### 3.2.2 `enableActivityTrackingCallback`
+
+You can now perform edge analytics in the browser to reduce the number of events sent to you collector whilst still tracking user activity. The Snowplow JavaScript Tracker enabled this by allowing a callback to be specified in place of a page ping being sent. This is enabled by:
+
+```javascript
+snowplow_name_here('enableActivityTrackingCallback', minimumVisitLength, heartBeat, callback);
+```
+
+where `minimumVisitLength` is the time period from page load before the first page ping occurs, in seconds. `heartbeat` is the number of seconds between each page ping, once they have started. The `callback` should be a function which will receive an event object containing the page ping activity information, including pageivew_id, and any Page View contexts. 
+
+A full example of how this might be used to aggregate page ping information and then send an event on page unload is below:
+
+```javascript
+window.snowplow('newTracker', 'sp', '<<collectorUrl>>', {
+    appId: 'my-app-id',
+    eventMethod: 'beacon',
+    contexts: {
+        webPage: true
+    }
+});
+var aggregatedEvent = {
+    pageViewId: null,
+    minXOffset: 0,
+    maxXOffset: 0,
+    minYOffset: 0,
+    maxYOffset: 0,
+    numEvents: 0
+};
+window.snowplow('enableActivityTrackingCallback', 10, 10, function (event) {
+    aggregatedEvent = {
+        pageViewId: event.pageViewId,
+        minXOffset: aggregatedEvent.minXOffset < event.minXOffset ? aggregatedEvent.minXOffset : event.minXOffset,
+        maxYOffset: aggregatedEvent.maxYOffset > event.maxYOffset ? aggregatedEvent.maxYOffset : event.maxYOffset,
+        minYOffset: aggregatedEvent.minYOffset < event.minYOffset ? aggregatedEvent.minYOffset : event.minYOffset,
+        maxYOffset: aggregatedEvent.maxYOffset > event.maxYOffset ? aggregatedEvent.maxYOffset : event.maxYOffset,
+        numEvents: aggregatedEvent.numEvents + 1
+    };
+});
+window.addEventListener('unload', function() {
+    window.snowplow('trackSelfDescribingEvent', {
+        schema: 'iglu:com.acme_company/page_unload/jsonschema/1-0-0',
+        data: {
+            minXOffset: aggregatedEvent.minXOffset,
+            maxXOffset: aggregatedEvent.maxXOffset,
+            minYOffset: aggregatedEvent.minYOffset,
+            maxYOffset: aggregatedEvent.maxYOffset,
+            activeSeconds: aggregatedEvent.numEvents * 10
+        }
+    });
+});
+window.snowplow('trackPageView');
+```
+
+Note: For this technique of sending on page unload to work reliably, we recommend initialising the Snowplow tracker with `eventMethod: 'beacon'` and/or `stateStorageStrategy: 'cookieAndLocalStorage'` (if navigating to a page that also contains the JS Tracker). Using the page unload technique will not work for Single Page Applications (SPA), you would need to send the aggregated event to the Snowplow collector on navigation within your application.
+
 <a name="updatePageActivity" />
 
-#### 3.2.2 `updatePageActivity`
+#### 3.2.3 `updatePageActivity`
 
 You can also trigger a page ping manually with:
 
