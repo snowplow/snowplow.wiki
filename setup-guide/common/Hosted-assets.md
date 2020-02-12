@@ -22,13 +22,13 @@ Right-click on this [Download link][emr-download] to save it down locally.
 
 ### 1.1 JavaScript Tracker resources
 
-**NOTE**: As of version 2.11.0, the Snowplow Analytics team is no longer hosting the JavaScript tracker on Cloudfront. We recommend you follow our guide to [Self hosting snowplow js](https://github.com/snowplow/snowplow/wiki/self-hosting-snowplow-js) and host the latest version of sp.js available from [GitHub](https://github.com/snowplow/snowplow-javascript-tracker/releases)
+**NOTE**: As of version 2.11.0, Snowplow Analytics is no longer hosting the JavaScript tracker on Cloudfront. We recommend you follow our guide to [Self hosting snowplow js](https://github.com/snowplow/snowplow/wiki/self-hosting-snowplow-js) and host the latest version of sp.js available from [GitHub](https://github.com/snowplow/snowplow-javascript-tracker/releases)
 
 Up until version 2.10.2, the minified JavaScript tracker is hosted on CloudFront against its full semantic version:
 
-    http(s)://d1fc8wv8zag5ca.cloudfront.net/2.12.0/sp.js
+    http(s)://d1fc8wv8zag5ca.cloudfront.net/2.10.2/sp.js
 
-**Note**: The above URL references JavaScript tracker v2.12.0 (d1fc8wv8zag5ca.cloudfront.net/**2.12.0**/sp.js). To ensure you are using the latest version, please, check what it currently is at [GitHub](https://github.com/snowplow/snowplow-javascript-tracker/releases) and amend accordingly.
+**Note**: The above URL references JavaScript tracker v2.10.2 (d1fc8wv8zag5ca.cloudfront.net/**2.10.2**/sp.js). This is the latest version that is hosted on Cloudfront, newer versions are available in [GitHub Releases](https://github.com/snowplow/snowplow-javascript-tracker/releases) and amend accordingly.
 
 ## 2. Collectors
 
