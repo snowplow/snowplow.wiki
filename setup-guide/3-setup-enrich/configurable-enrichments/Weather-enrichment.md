@@ -2,6 +2,14 @@
 
 [**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) > [Step 3: Setting up Enrich](Setting-up-enrich) > [Configurable enrichments](Configurable-enrichments) > Weather enrichment
 
+### Notice
+
+This enrichment was originally built to work with the Snowplow batch technology. As such, it uses the OpenWeather historical API to fetch data about weather conditions in the past. We are not sure how well it performs when used on a real-time pipeline.
+
+As we are [moving all our technology to real-time](https://discourse.snowplowanalytics.com/t/rfc-making-the-snowplow-pipeline-real-time-end-to-end-and-deprecating-support-for-batch-processing-modules/3018) we do plan to update this enrichment in due course.
+
+In the meantime please use with caution.
+
 ### Compatibility
 
 JSON Schema   [iglu:com.snowplowanalytics.snowplow.enrichments/weather_enrichment_config/jsonschema/1-0-0][schema]
