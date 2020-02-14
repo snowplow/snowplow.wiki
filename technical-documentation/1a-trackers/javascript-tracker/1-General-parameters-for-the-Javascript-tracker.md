@@ -308,7 +308,7 @@ would set the session cookie lifespan to an hour.
 
 Three strategies are made available to store the Tracker's state: cookies, local
 storage or no storage at all. You can set the strategy with the help of the
-`stateStorageStrategy` parameter in the argmap to "cookie" (the default),
+`stateStorageStrategy` parameter in the argmap to "cookieAndLocalStorage" (the default), "cookie",
 "localStorage" or "none" respectively.
 
 When choosing local storage, the Tracker will additionally store events in
