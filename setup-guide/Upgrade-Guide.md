@@ -114,7 +114,7 @@ For the enrichments, only the config of the referer parser enrichment needs to b
       "internalDomains": [
         "www.subdomain1.snowplowanalytics.com"
       ],
-      "uri": "s3://snowplow-hosted-assets/third-party/referer-parser"
+      "uri": "https://s3-eu-west-1.amazonaws.com/snowplow-hosted-assets/third-party/referer-parser/"
     }
   }
 }
