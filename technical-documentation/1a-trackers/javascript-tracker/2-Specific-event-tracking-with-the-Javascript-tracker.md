@@ -2,7 +2,7 @@
 
 [**HOME**](Home) » [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) » [**Trackers**](trackers) » [**JavaScript Tracker**](Javascript-Tracker) » Specific event tracking
 
-*This page refers to version 2.13.0 of the Snowplow JavaScript Tracker.*
+*This page refers to version 2.14.0 of the Snowplow JavaScript Tracker.*
 
 *Click [here][specific-events-v1] for the corresponding documentation for version 1.*
 
@@ -29,6 +29,8 @@
 *Click [here][specific-events-v2.11] for the corresponding documentation for version 2.11.0.*
 
 *Click [here][specific-events-v2.12] for the corresponding documentation for version 2.12.0.*
+
+*Click [here][specific-events-v2.13] for the corresponding documentation for version 2.13.0.*
 
 <a name="tracking-specific-events" />
 
@@ -1959,6 +1961,7 @@ Errors can be enabled with the tracker method `tracker.setDebug(true)`.
 [specific-events-v2.10]: https://github.com/snowplow/snowplow/wiki/2-Specific-event-tracking-with-the-Javascript-tracker-v2.10
 [specific-events-v2.11]: https://github.com/snowplow/snowplow/wiki/2-Specific-event-tracking-with-the-Javascript-tracker-v2.11
 [specific-events-v2.12]: https://github.com/snowplow/snowplow/wiki/2-Specific-event-tracking-with-the-Javascript-tracker-v2.12
+[specific-events-v2.13]: https://github.com/snowplow/snowplow/wiki/2-Specific-event-tracking-with-the-Javascript-tracker-v2.13
 [multiple-trackers]: https://github.com/snowplow/snowplow/wiki/1-General-parameters-for-the-Javascript-tracker#24-managing-multiple-trackers
 [json-schema]: http://json-schema.org/
 [self-describing-jsons]: http://snowplowanalytics.com/blog/2014/05/15/introducing-self-describing-jsons/
