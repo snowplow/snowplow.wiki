@@ -937,3 +937,4 @@ snowplow_name_here("preservePageViewId")
 [geolocation-spec]: http://dev.w3.org/geo/api/spec-source.html
 [optimizely-export]: https://developers.optimizely.com/classic/events/export/index.html
 [model-datetime]: https://github.com/snowplow/snowplow/wiki/canonical-event-model#212-date--time-fields
+[local-storage]: https://github.com/snowplow/snowplow/wiki/Javascript-Tracker-Cookies-and-Local-Storage
