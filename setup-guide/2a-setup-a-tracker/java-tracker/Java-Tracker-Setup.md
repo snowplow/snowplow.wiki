@@ -82,7 +82,7 @@ If you are using Maven for building your Java application, then add the followin
         <repository>
           <id>com.snowplowanalytics</id>
           <name>Snowplow Analytics</name>
-          <url>https://bintray.com/snowplow/snowplow-maven</url>
+          <url>https://dl.bintray.com/snowplow/snowplow-maven/</url>
           <releases>
             <enabled>true</enabled>
           </releases>
