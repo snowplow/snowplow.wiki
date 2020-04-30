@@ -6,7 +6,7 @@ You can also use [Snowplow Version Matrix](Snowplow-version-matrix) as a guidanc
 
 For easier navigation, please, follow the links below.
 
-
+- [Snowplow 119 Tycho Magnetic Anomaly Two](#r119) (**r119**) 2020-04-30
 - [Snowplow 118 Morgantina](#r118) (**r118**) 2019-12-24
 - [Snowplow 117 Biskupin](#r117) (**r117**) 2019-12-03
 - [Snowplow 116 Madara Rider](#r116) (**r116**) 2019-09-12
@@ -81,6 +81,45 @@ For easier navigation, please, follow the links below.
 - [Snowplow 0.9.2](#v0.9.2) (**v0.9.2**) 2014-04-30
 - [Snowplow 0.9.1](#v0.9.1) (**v0.9.1**) 2014-04-11
 - [Snowplow 0.9.0](#v0.9.0) (**v0.9.0**) 2014-02-04
+
+<a name="r119" />
+
+## Snowplow 119 Tycho Magnetic Anomaly Two
+
+- [Github release notes](https://github.com/snowplow/snowplow/releases/tag/r119-tycho-magnetic-anomaly-two)
+- [Blog post](https://thumbs.dreamstime.com/b/coming-soon-sale-poster-vector-eps-image-34818795.jpg)
+
+### Scala Common Enrich
+
+Version 1.1.0 is available on [Maven Central](https://search.maven.org/artifact/com.snowplowanalytics/snowplow-common-enrich_2.12/1.1.0/jar).
+
+### Stream Enrich
+
+Docker images with version 1.1.0 can be found on Docker Hub:
+- [snowplow/stream-enrich-kinesis:1.1.0](https://hub.docker.com/layers/snowplow/stream-enrich-kinesis/1.1.0/images/sha256-22e858d12f46b66a12070077f1b660725916c3fa1446e474064426e25d65f0e7?context=explore)
+- [snowplow/stream-enrich-kafka:1.1.0](https://hub.docker.com/layers/snowplow/stream-enrich-kafka/1.1.0/images/sha256-34ab58734c9c5b9c7a2e3176bcbf66a67e2e4fad2891a98139185e422bd6a127?context=explore)
+- [snowplow/stream-enrich-nsq:1.1.0](https://hub.docker.com/layers/snowplow/stream-enrich-nsq/1.1.0/images/sha256-f9e22d00d8065860ae87a1a297cc467b2a9de112ef7c3d68df1d6bc1d03a9c18?context=explore)
+
+An example configuration can be found [here](https://github.com/snowplow/snowplow/blob/r119-tycho-magnetic-anomaly-two/3-enrich/stream-enrich/examples/config.hocon.sample). Nothing new after [R118 changes](https://github.com/snowplow/snowplow/wiki/Upgrade-Guide#enrich).
+
+### Scala Stream Collector
+
+Docker images with version 1.0.1 can be found on Docker Hub:
+- [snowplow/scala-stream-collector-kinesis:1.0.1](https://hub.docker.com/layers/snowplow/scala-stream-collector-kinesis/1.0.1/images/sha256-3839e0be14e6095f19cef08e034012789e548243ef225a9809d74d65fdab06b1?context=explore)
+- [snowplow/scala-stream-collector-pubsub:1.0.1](https://hub.docker.com/layers/snowplow/scala-stream-collector-pubsub/1.0.1/images/sha256-644dee3bb98f38bbf11c0f42368cc90185d9cf6e6cb3c05d3f6dc8f388c39c0a?context=explore)
+- [snowplow/scala-stream-collector-kafka:1.0.1](https://hub.docker.com/layers/snowplow/scala-stream-collector-kafka/1.0.1/images/sha256-1b0bdfb01db7886d2fd517bbb95973002187373d41b26133969478021b641a1b?context=explore)
+- [snowplow/scala-stream-collector-nsq:1.0.1](https://hub.docker.com/layers/snowplow/scala-stream-collector-nsq/1.0.1/images/sha256-c5df16768916bbd0c3a1274001afae5b0492a25f7b129b3a479e51b0944aa6a7?context=explore)
+- [snowplow/scala-stream-collector-stdout:1.0.1](https://hub.docker.com/layers/snowplow/scala-stream-collector-stdout/1.0.1/images/sha256-888b2e88b5d7cbe5d4acbf58ebe6ac6dedcb26ad8be5330f7b8b27da4aaff317?context=explore)
+
+An example configuration can be found [here](https://github.com/snowplow/snowplow/blob/r119-tycho-magnetic-anomaly-two/2-collectors/scala-stream-collector/examples/config.hocon.sample). Contrary to [R118 changes](https://github.com/snowplow/snowplow/wiki/Upgrade-Guide#scala-stream-collector), it's not necessary to disable CBOR any more (fixed in [ed4a017285](https://github.com/snowplow/snowplow/commit/ed4a01728598561c96f19432d0854ebf11d91502)). 
+
+### Beam Enrich
+
+Version 1.2.0 will be available soon on [Docker Hub](https://hub.docker.com/r/snowplow/beam-enrich/tags).
+
+### EmrEtlRunner
+
+Version 0.37.0 is available on our [Bintray](http://snowplow.bintray.com/snowplow-generic/snowplow_emr_r119_tycho_magnetic_anomaly_two.zip).
 
 <a name="r118" />
 
