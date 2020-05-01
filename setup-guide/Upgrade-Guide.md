@@ -84,7 +84,7 @@ For easier navigation, please, follow the links below.
 
 <a name="r119" />
 
-## Snowplow 119 Tycho Magnetic Anomaly Two
+## Snowplow 119 Tycho Magnetic Anomaly Two - Upgrade from R117
 
 - [Github release notes](https://github.com/snowplow/snowplow/releases/tag/r119-tycho-magnetic-anomaly-two)
 - [Blog post](https://thumbs.dreamstime.com/b/coming-soon-sale-poster-vector-eps-image-34818795.jpg)
@@ -102,6 +102,28 @@ Docker images with version 1.1.0 can be found on Docker Hub:
 
 An example configuration can be found [here](https://github.com/snowplow/snowplow/blob/r119-tycho-magnetic-anomaly-two/3-enrich/stream-enrich/examples/config.hocon.sample). Nothing new after [R118 changes](https://github.com/snowplow/snowplow/wiki/Upgrade-Guide#enrich).
 
+For the enrichments, only the config of the referer parser enrichment needs to be updated to become:
+
+```json
+{
+  "schema": "iglu:com.snowplowanalytics.snowplow/referer_parser/jsonschema/2-0-0",
+  "data": {
+    "vendor": "com.snowplowanalytics.snowplow",
+    "name": "referer_parser",
+    "enabled": true,
+    "parameters": {
+      "database": "referers-latest.json",
+      "internalDomains": [
+        "www.subdomain1.snowplowanalytics.com"
+      ],
+      "uri": "https://s3-eu-west-1.amazonaws.com/snowplow-hosted-assets/third-party/referer-parser/"
+    }
+  }
+}
+```
+
+For GCP the URI to use is `gs://sp-referer-parser/third-party/referer-parser`.
+
 ### Scala Stream Collector
 
 Docker images with version 1.0.1 can be found on Docker Hub:
@@ -112,6 +134,20 @@ Docker images with version 1.0.1 can be found on Docker Hub:
 - [snowplow/scala-stream-collector-stdout:1.0.1](https://hub.docker.com/layers/snowplow/scala-stream-collector-stdout/1.0.1/images/sha256-888b2e88b5d7cbe5d4acbf58ebe6ac6dedcb26ad8be5330f7b8b27da4aaff317?context=explore)
 
 An example configuration can be found [here](https://github.com/snowplow/snowplow/blob/r119-tycho-magnetic-anomaly-two/2-collectors/scala-stream-collector/examples/config.hocon.sample). Contrary to [R118 changes](https://github.com/snowplow/snowplow/wiki/Upgrade-Guide#scala-stream-collector), it's not necessary to disable CBOR any more (fixed in [ed4a017285](https://github.com/snowplow/snowplow/commit/ed4a01728598561c96f19432d0854ebf11d91502)). 
+
+When using it with `PubSub`, the configuration lines
+
+```hocon
+sink {
+  enabled = googlepubsub
+```
+
+need to become
+
+```hocon
+sink {
+  enabled = google-pub-sub
+```
 
 ### Beam Enrich
 
