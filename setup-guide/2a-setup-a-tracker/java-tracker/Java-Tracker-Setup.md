@@ -116,7 +116,7 @@ If you are using Gradle in your own Java application, then add our Maven reposit
 repositories {
     ...
     maven {
-        url "https://bintray.com/snowplow/snowplow-maven"
+        url "https://dl.bintray.com/snowplow/snowplow-maven/"
     }
 }
 ```
@@ -141,7 +141,7 @@ The Snowplow Java Tracker is also usable from Scala. Add this to your SBT config
 
 ```scala
 // Resolvers
-val snowplowRepo = "Snowplow Repo" at "https://bintray.com/snowplow/snowplow-maven"
+val snowplowRepo = "Snowplow Repo" at "https://dl.bintray.com/snowplow/snowplow-maven/"
 
 // Dependency
 val snowplowTracker = "com.snowplowanalytics"  % "snowplow-java-tracker"  % "0.9.0"
