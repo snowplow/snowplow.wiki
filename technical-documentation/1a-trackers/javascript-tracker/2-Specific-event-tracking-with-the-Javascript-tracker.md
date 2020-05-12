@@ -1917,7 +1917,7 @@ window.snowplow_name_here('trackPageView', null, [{
     }
 }],
 null,
-{type: 'ttm', value: 1482511723});
+{type: 'ttm', value: 1361553733371});
 ```
 
 e.g. to set a true timestamp for a self-describing event:
@@ -1934,7 +1934,7 @@ window.snowplow_name_here('trackSelfDescribingEvent', {
         sizes: ['xs', 's', 'l', 'xl', 'xxl'],
         availableSince: new Date(2013,3,7)
     }
-}, null, {type: 'ttm', value: 1482511723});
+}, null, {type: 'ttm', value: 1361553733371});
 ```
 
 <a name="error-output" />
