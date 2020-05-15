@@ -261,10 +261,10 @@ window.addEventListener('unload', function() {
     window.snowplow('trackSelfDescribingEvent', {
         schema: 'iglu:com.acme_company/page_unload/jsonschema/1-0-0',
         data: {
-            minXOffset: aggregatedEvent.minXOffset,
-            maxXOffset: aggregatedEvent.maxXOffset,
-            minYOffset: aggregatedEvent.minYOffset,
-            maxYOffset: aggregatedEvent.maxYOffset,
+            minXOffset: Math.max(0, Math.round(aggregatedEvent.minXOffset)),
+            maxXOffset: Math.max(0, Math.round(aggregatedEvent.maxXOffset)),
+            minYOffset: Math.max(0, Math.round(aggregatedEvent.minYOffset)),
+            maxYOffset: Math.max(0, Math.round(aggregatedEvent.maxYOffset)),
             activeSeconds: aggregatedEvent.numEvents * 10
         }
     });
