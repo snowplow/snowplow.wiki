@@ -151,7 +151,7 @@ sink {
 
 ### Beam Enrich v1.2.0
 
-Will be available soon on [Docker Hub](https://hub.docker.com/r/snowplow/beam-enrich/tags).
+Available on [Docker Hub](https://hub.docker.com/layers/snowplow/beam-enrich/1.2.0/images/sha256-d6f5f131072cd3496b7b86260d3956c8938d09b13befe1d66bd31464afefd28f?context=explore).
 
 ### EmrEtlRunner v0.37.0
 
