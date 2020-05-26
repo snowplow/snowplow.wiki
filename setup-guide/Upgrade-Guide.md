@@ -179,11 +179,11 @@ Like for s3 loader it's possible to partition data by type with in case of Self-
 
 Full list of parameters [here](https://github.com/snowplow-incubator/snowplow-google-cloud-storage-loader#running).
 
-### ElasticSearch loader v0.12.0
+### ElasticSearch loader v0.12.1
 
-Available on our Bintray as a [Docker image](http://snowplow.bintray.com/registry/snowplow/elasticsearch-loader/0.12.0/) or [zipped](https://bintray.com/snowplow/snowplow-generic/snowplow-elasticsearch-loader/0.12.0#files).
+Available on our Bintray as a [Docker image](http://snowplow.bintray.com/registry/snowplow/elasticsearch-loader/0.12.1/) or [zipped](https://bintray.com/snowplow/snowplow-generic/snowplow-elasticsearch-loader/0.12.1#files).
 
-An example configuration can be found [here](https://github.com/snowplow/snowplow-elasticsearch-loader/blob/0.12.0/examples/config.hocon.sample).
+An example configuration can be found [here](https://github.com/snowplow/snowplow-elasticsearch-loader/blob/0.12.1/examples/config.hocon.sample).
 
 The only change is that parameter `clusterType` got renamed `documentType`.
 
