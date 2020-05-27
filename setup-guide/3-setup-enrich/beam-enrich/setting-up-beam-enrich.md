@@ -96,7 +96,7 @@ Enrich-specific options:
 ### Docker image
 
 The Docker image for Beam Enrich is also published on
-[our Bintray](https://bintray.com/snowplow/registry/snowplow%3Asnowplow-beam-enrich).
+[our Bintray](https://bintray.com/snowplow/registry/snowplow%3Abeam-enrich).
 
 You can build it yourself with `sbt docker:publishLocal`.
 
