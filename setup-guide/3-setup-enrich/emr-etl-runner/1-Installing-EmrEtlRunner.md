@@ -79,7 +79,7 @@ The archive should contain a `snowplow-emr-etl-runner` file.
 
 ## 4. Configuration
 
-EmrEtlRunner requires a YAML format configuration file to run. There is a configuration file template available in the Snowplow GitHub repository at [`/3-enrich/emr-etl-runner/config/config.yml.sample`][config-yml]. See [[Common configuration]] more information on how to write this file.
+EmrEtlRunner requires a YAML format configuration file to run. There is a configuration file template available in the Snowplow GitHub repository at [`https://github.com/snowplow/emr-etl-runner/3-enrich/emr-etl-runner/config/config.yml.sample`][config-yml]. See [[Common configuration]] more information on how to write this file.
 
 ### Storage targets
 
