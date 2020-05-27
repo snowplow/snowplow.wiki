@@ -79,7 +79,7 @@ The archive should contain a `snowplow-emr-etl-runner` file.
 
 ## 4. Configuration
 
-EmrEtlRunner requires a YAML format configuration file to run. There is a configuration file template available in the Snowplow GitHub repository at [`https://github.com/snowplow/emr-etl-runner/3-enrich/emr-etl-runner/config/config.yml.sample`][config-yml]. See [[Common configuration]] more information on how to write this file.
+EmrEtlRunner requires a YAML format configuration file to run. There is a configuration file template available in the Snowplow GitHub repository at [`https://github.com/snowplow/emr-etl-runner/blob/master/config/config.yml.sample`][config-yml]. See [[Common configuration]] more information on how to write this file.
 
 ### Storage targets
 
@@ -102,7 +102,7 @@ If you wish to use Snowplow enrichments, see the [wiki page for configuring enri
 All done installing EmrEtlRunner? Then [learn how to use it][using-emretlrunner]
 
 [git-install]: http://git-scm.com/book/en/Getting-Started-Installing-Git
-[config-yml]: https://github.com/snowplow/snowplow/blob/master/3-enrich/emr-etl-runner/config/config.yml.sample
+[config-yml]: https://github.com/snowplow/emr-etl-runner/blob/master/config/config.yml.sample
 [targets-jsons]: https://github.com/snowplow/snowplow/blob/master/4-storage/config/targets/
 [using-emretlrunner]: 2-Using-EmrEtlRunner
 
