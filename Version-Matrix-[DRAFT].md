@@ -20,4 +20,11 @@ One of the benefits of the monorepository and the 'big bang' releases was compat
 | v1.0.1 | [v.1.2.0](https://github.com/snowplow/beam-enrich/releases/tag/1.2.0) | [v0.3.1](https://github.com/snowplow-incubator/snowplow-google-cloud-storage-loader/releases/tag/0.3.1) | [v0.5.0](https://github.com/snowplow-incubator/snowplow-bigquery-loader/releases/tag/0.5.0) |
 
 
+***
+
+
+
+We hope that the above provides clarity on our recommended stack, however if you have any questions or feedback please reach out to us on [discourse](https://discourse.snowplowanalytics.com/). 
+
+
 
