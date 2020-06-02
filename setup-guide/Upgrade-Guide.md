@@ -89,18 +89,18 @@ For easier navigation, please, follow the links below.
 - [Github release notes](https://github.com/snowplow/snowplow/releases/tag/r119-tycho-magnetic-anomaly-two)
 - [Blog post](https://thumbs.dreamstime.com/b/coming-soon-sale-poster-vector-eps-image-34818795.jpg)
 
-### Scala Common Enrich v1.1.0
+### Scala Common Enrich v1.1.1
 
-Available on [Maven Central](https://search.maven.org/artifact/com.snowplowanalytics/snowplow-common-enrich_2.12/1.1.0/jar).
+Available on [Maven Central](https://search.maven.org/artifact/com.snowplowanalytics/snowplow-common-enrich_2.12/1.1.1/jar).
 
-### Stream Enrich v1.1.0
+### Stream Enrich v1.1.1
 
 Docker images available on Docker Hub:
-- [snowplow/stream-enrich-kinesis:1.1.0](https://hub.docker.com/layers/snowplow/stream-enrich-kinesis/1.1.0/images/sha256-22e858d12f46b66a12070077f1b660725916c3fa1446e474064426e25d65f0e7?context=explore)
-- [snowplow/stream-enrich-kafka:1.1.0](https://hub.docker.com/layers/snowplow/stream-enrich-kafka/1.1.0/images/sha256-34ab58734c9c5b9c7a2e3176bcbf66a67e2e4fad2891a98139185e422bd6a127?context=explore)
-- [snowplow/stream-enrich-nsq:1.1.0](https://hub.docker.com/layers/snowplow/stream-enrich-nsq/1.1.0/images/sha256-f9e22d00d8065860ae87a1a297cc467b2a9de112ef7c3d68df1d6bc1d03a9c18?context=explore)
+- [snowplow/stream-enrich-kinesis:1.1.1](https://hub.docker.com/layers/snowplow/stream-enrich-kinesis/1.1.1/images/sha256-e181f18123579ec357c234bd58b9016eea903283627573c4f0c7bedbb36b4e4e)
+- [snowplow/stream-enrich-kafka:1.1.1](https://hub.docker.com/layers/snowplow/stream-enrich-kafka/1.1.1/images/sha256-a1dd36ce6b269df5331c90520c426ef398ec9c8b91f69d5f7659d736bf99d28d)
+- [snowplow/stream-enrich-nsq:1.1.1](https://hub.docker.com/layers/snowplow/stream-enrich-nsq/1.1.1/images/sha256-99071ae3501f9640c376393fae344da9a5229e7fd8e08bb307b6db972dffb7e2)
 
-An example configuration can be found [here](https://github.com/snowplow/snowplow/blob/stream_enrich/1.1.0/3-enrich/stream-enrich/examples/config.hocon.sample).
+An example configuration can be found [here](https://github.com/snowplow/snowplow/blob/stream_enrich/1.1.1/3-enrich/stream-enrich/examples/config.hocon.sample).
 
 The configuration of the referer parser enrichment needs to be updated to become:
 
@@ -149,9 +149,9 @@ sink {
   enabled = google-pub-sub
 ```
 
-### Beam Enrich v1.2.0
+### Beam Enrich v1.2.1
 
-Available on [Docker Hub](https://hub.docker.com/layers/snowplow/beam-enrich/1.2.0/images/sha256-d6f5f131072cd3496b7b86260d3956c8938d09b13befe1d66bd31464afefd28f?context=explore).
+Available on [Docker Hub](https://hub.docker.com/layers/snowplow/beam-enrich/1.2.1/images/sha256-d751f5aae3044803f92ff8334468b9522393856df23b300d031b3bc7d4065aa0).
 
 ### EmrEtlRunner v0.37.0
 
