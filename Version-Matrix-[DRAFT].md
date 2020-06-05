@@ -9,7 +9,7 @@ One of the benefits of the monorepository and the 'big bang' releases was compat
 
 | [Stream Collector ](https://github.com/snowplow/stream-collector) | [Stream Enrich](https://github.com/snowplow/stream-enrich) | [ElasticSearch Loader](https://github.com/snowplow/snowplow-elasticsearch-loader) | [S3 Loader](https://github.com/snowplow/snowplow-s3-loader) | [EMR ETL Runner](https://github.com/snowplow/emr-etl-runner) | [RDB Loader](https://github.com/snowplow/snowplow-rdb-loader) | [Snowflake Loader](https://github.com/snowplow-incubator/snowplow-snowflake-loader) | 
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| v1.0.1 | v1.1.0 | [v0.12.0](https://github.com/snowplow/snowplow-elasticsearch-loader/releases/tag/0.12.0) | [v0.7.0](https://github.com/snowplow/snowplow-s3-loader/releases/tag/0.7.0) | [v0.37.0](https://github.com/snowplow/emr-etl-runner/releases/tag/0.37.0) | [R32](https://github.com/snowplow/snowplow-rdb-loader/releases/tag/r32) | [v0.6.0](https://github.com/snowplow-incubator/snowplow-snowflake-loader/releases/tag/0.6.0)|
+| v1.0.1 | v1.1.0 | [v0.12.0](https://github.com/snowplow/snowplow-elasticsearch-loader/releases/tag/0.12.0) | [v0.7.0](https://github.com/snowplow/snowplow-s3-loader/releases/tag/0.7.0) | [v0.38.0](https://github.com/snowplow/emr-etl-runner/releases/tag/0.38.0) | [R32](https://github.com/snowplow/snowplow-rdb-loader/releases/tag/r32) | [v0.6.0](https://github.com/snowplow-incubator/snowplow-snowflake-loader/releases/tag/0.6.0)|
 
 
 
