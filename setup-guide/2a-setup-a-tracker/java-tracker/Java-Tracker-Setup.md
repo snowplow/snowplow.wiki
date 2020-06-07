@@ -74,25 +74,38 @@ You can also manually insert the Tracker by downloading the jar directly: [snowp
 If you are using Maven for building your Java application, then add the following code into your `HOME/.m2/settings.xml` to be able to use this repository:
 
 ```xml
-<settings>
-  <profiles>
-    <profile>
-      <!-- ... -->
-      <repositories>
-        <repository>
-          <id>com.snowplowanalytics</id>
-          <name>Snowplow Analytics</name>
-          <url>https://dl.bintray.com/snowplow/snowplow-maven/</url>
-          <releases>
-            <enabled>true</enabled>
-          </releases>
-          <snapshots>
-            <enabled>true</enabled>
-          </snapshots>
-        </repository>
-      </repositories>
-    </profile>
-  </profiles>
+<?xml version="1.0" encoding="UTF-8" ?>
+<settings xsi:schemaLocation='http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd'
+          xmlns='http://maven.apache.org/SETTINGS/1.0.0' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    
+    <profiles>
+        <profile>
+            <repositories>
+                <repository>
+                    <snapshots>
+                        <enabled>false</enabled>
+                    </snapshots>
+                    <id>bintray-snowplow-snowplow-maven</id>
+                    <name>bintray</name>
+                    <url>https://snowplow.bintray.com/snowplow-maven</url>
+                </repository>
+            </repositories>
+            <pluginRepositories>
+                <pluginRepository>
+                    <snapshots>
+                        <enabled>false</enabled>
+                    </snapshots>
+                    <id>bintray-snowplow-snowplow-maven</id>
+                    <name>bintray-plugins</name>
+                    <url>https://snowplow.bintray.com/snowplow-maven</url>
+                </pluginRepository>
+            </pluginRepositories>
+            <id>bintray</id>
+        </profile>
+    </profiles>
+    <activeProfiles>
+        <activeProfile>bintray</activeProfile>
+    </activeProfiles>
 </settings>
 ```
 
@@ -114,9 +127,8 @@ If you are using Gradle in your own Java application, then add our Maven reposit
 
 ```groovy
 repositories {
-    ...
     maven {
-        url "https://dl.bintray.com/snowplow/snowplow-maven/"
+        url  "https://snowplow.bintray.com/snowplow-maven" 
     }
 }
 ```
@@ -127,7 +139,6 @@ Then add into the same file:
 
 ```groovy
 dependencies {
-    ...
     // Snowplow Java Tracker
     compile 'com.snowplowanalytics:snowplow-java-tracker:0.9.0'
 }
@@ -141,7 +152,7 @@ The Snowplow Java Tracker is also usable from Scala. Add this to your SBT config
 
 ```scala
 // Resolvers
-val snowplowRepo = "Snowplow Repo" at "https://dl.bintray.com/snowplow/snowplow-maven/"
+val snowplowRepo = "Snowplow Repo" at "https://snowplow.bintray.com/snowplow-maven/"
 
 // Dependency
 val snowplowTracker = "com.snowplowanalytics"  % "snowplow-java-tracker"  % "0.9.0"
