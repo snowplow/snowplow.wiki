@@ -74,14 +74,14 @@ For easier navigation, please, follow the links below.
 - [Github release notes](https://github.com/snowplow/snowplow/releases/tag/r119-tycho-magnetic-anomaly-two)
 - [Blog post](https://thumbs.dreamstime.com/b/coming-soon-sale-poster-vector-eps-image-34818795.jpg)
 
-### Stream Enrich v1.1.2
+### Stream Enrich v1.1.3
 
 Docker images available on Docker Hub:
 - [snowplow/stream-enrich-kinesis](https://hub.docker.com/r/snowplow/stream-enrich-kinesis/tags)
 - [snowplow/stream-enrich-kafka](https://hub.docker.com/r/snowplow/stream-enrich-kafka/tags)
 - [snowplow/stream-enrich-nsq](https://hub.docker.com/r/snowplow/stream-enrich-nsq/tags)
 
-An example configuration can be found [here](https://github.com/snowplow/snowplow/blob/stream_enrich/1.1.2/3-enrich/stream-enrich/examples/config.hocon.sample).
+An example configuration can be found [here](https://github.com/snowplow/snowplow/blob/stream_enrich/1.1.3/3-enrich/stream-enrich/examples/config.hocon.sample).
 
 The configuration of the referer parser enrichment needs to be updated to become:
 
@@ -130,7 +130,7 @@ sink {
   enabled = google-pub-sub
 ```
 
-### Beam Enrich v1.2.2
+### Beam Enrich v1.2.3
 
 Available on [Docker Hub](https://hub.docker.com/r/snowplow/beam-enrich/tags).
 
