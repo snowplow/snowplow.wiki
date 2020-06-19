@@ -10,9 +10,7 @@ We welcome questions and contributions!
 
 ## Twitter
 
-[@SnowplowData][snowplow-twitter]
-
-Follow and chat to us on Twitter.
+[@SnowplowData][snowplow-twitter] for official news or [@SnowplowLabs][snowplow-labs-twitter] for engineering-heavy conversations.
 
 ## GitHub
 
@@ -30,6 +28,7 @@ If you want to talk directly to us (e.g. about a commercially sensitive issue), 
 
 [google-group]: https://groups.google.com/forum/#!forum/snowplow-user
 [snowplow-twitter]: https://twitter.com/SnowplowData
+[snowplow-labs-twitter]: https://twitter.com/SnowplowLabs
 [new-issue]: https://github.com/snowplow/snowplow/issues/new
 [issues]: https://github.com/snowplow/snowplow/issues?direction=desc&sort=created&state=open
 [community-email]: mailto:community@snowplowanalytics.com
