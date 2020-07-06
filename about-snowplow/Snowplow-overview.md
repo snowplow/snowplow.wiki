@@ -1,6 +1,6 @@
-Open source web analytics powered by [Spark](http://spark.apache.org/), [Hive](http://hive.apache.org/) and [Redshift](https://aws.amazon.com/redshift/).
+Open source event data collection platform. For data teams who want to manage the collection and warehousing of data across all their platforms and channels, in real-time.
 
-Snowplow is a complete, loosely coupled web analytics platform that lets you capture, store and analyse granular customer-level and event-level data:
+Snowplow is a complete, loosely coupled platform that lets you capture, store and analyse granular customer-level and event-level data:
 
 * Drill down to individual customers and events
 * Zoom out to compare behaviours between cohorts and over time
@@ -25,8 +25,8 @@ This wiki is the main source of documentation for **developers** working with (o
 
 ### Additional support / resources
 
-* [[Talk to us]](and other community members) through various channels
-* The team at digital consultancy Keplar have [blogged extensively about Snowplow](http://www.keplarllp.com/blog/category/snowplow)
+* [[Talk to us]] (and other community members) through various channels
+* There are many blog posts about Snowplow on the [Snowplow Analytics blog](https://snowplowanalytics.com/blog/)
 * Snowplow Analytics Ltd ([contact][contact]) provides consultancy services around Snowplow, including setup and business consultancy to use Snowplow data to drive customer understanding and growth in customer value and volume.
 
 [contact]: mailto:services@snowplowanalytics.com
