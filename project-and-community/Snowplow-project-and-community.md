@@ -13,8 +13,10 @@ Using Snowplow in your company? Add your site [to our list](Our-users)!
 ## Improve Snowplow
 
 * [Ticket system][issues] - report bugs and make feature requests
-* Chat to us - in our #snowplow channel on Freenode
+* [Snowplow Discourse][discourse] - Chat to us and our community
 * [Snowplow wiki][wiki] - fork it to contribute tips and documentation
 
 [issues]: https://github.com/snowplow/snowplow/issues
 [wiki]: https://github.com/snowplow/snowplow/wiki
+[discourse]: https://discourse.snowplowanalytics.com/
+
