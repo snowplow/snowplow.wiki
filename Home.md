@@ -15,7 +15,3 @@ This wiki is the main source of documentation for **developers** working with (o
 Check out our [[Talk to us]] page for different ways of getting in touch.
 
 [website]: http://snowplowanalytics.com
-[hadoop]: http://hadoop.apache.org/
-[spark]: http://spark.apache.org/
-[hive]: http://hive.apache.org/
-[redshift]: http://aws.amazon.com/redshift/
