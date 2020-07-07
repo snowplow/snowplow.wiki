@@ -38,8 +38,8 @@ Scanned daily for vulnerabilities, will fix all vulnerabilities promptly.
 | Status | Production Ready | Release Frequency       | Accepting Contributions | Dependency and Vulnerability Updates                                                                  |
 |--------|:----------------:|-------------------------|:-----------------------:|--------------------------------------|
 | ![Unsupported][unsupported-image] | ❌ | Never | ❌ | None |
-| ![Early Release][early-release-image] | Varies | As required | ✔️ | As required |
-| ![Maintained][maintained-image] | ✔️ | As required<br/>Low frequency | ✔️ | - Daily scans<br/>- Passive updates to dependencies<br/>- Active updates for critical and high vulnerabilities |
+| ![Early Release][early-release-image] | Varies | As required | ✔️ | - Updated for critical and high severity vulnerabilities |
+| ![Maintained][maintained-image] | ✔️ | As required<br/>Low frequency | ✔️ | - Daily scans<br/>- Passive updates to dependencies<br/>- Active updates for critical and high severity vulnerabilities |
 | ![Actively Maintained][actively-maintained-image] | ✔️ | Frequent release schedule  | ✔️ | - Daily scans<br/>- Active updates to dependencies and all levels of vulnerabilities |
 
 [unsupported-image]: https://img.shields.io/static/v1?style=flat&label=Snowplow&message=Unsupported&color=24292e&labelColor=lightgrey&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAeFBMVEVMaXGXANeYANeXANZbAJmXANeUANSQAM+XANeMAMpaAJhZAJeZANiXANaXANaOAM2WANVnAKWXANZ9ALtmAKVaAJmXANZaAJlXAJZdAJxaAJlZAJdbAJlbAJmQAM+UANKZANhhAJ+EAL+BAL9oAKZnAKVjAKF1ALNBd8J1AAAAKHRSTlMAa1hWXyteBTQJIEwRgUh2JjJon21wcBgNfmc+JlOBQjwezWF2l5dXzkW3/wAAAHpJREFUeNokhQOCA1EAxTL85hi7dXv/E5YPCYBq5DeN4pcqV1XbtW/xTVMIMAZE0cBHEaZhBmIQwCFofeprPUHqjmD/+7peztd62dWQRkvrQayXkn01f/gWp2CrxfjY7rcZ5V7DEMDQgmEozFpZqLUYDsNwOqbnMLwPAJEwCopZxKttAAAAAElFTkSuQmCC
