@@ -12,6 +12,7 @@ Deprecated.
 Pre-Version 1.0.0, may be missing core tracker features.  
 Accepting community contributions.  
 Snowplow Team will test and release contributions.  
+Snowplow Team will update to fix critical or high severity vulnerabilities.  
 Will be released less frequently.
 
 ***
@@ -21,7 +22,7 @@ Currently production ready.
 Maintained by the Snowplow team but released less frequently.  
 Accepting community contributions.  
 May not have up to date dependencies or support for latest versions of language or framework.  
-Scanned daily for vulnerabilities, will fix critical or high vulnerabilities.
+Scanned daily for vulnerabilities, Snowplow Team will fix critical or high severity vulnerabilities promptly.
 
 ***
 
@@ -30,7 +31,7 @@ Currently production ready.
 Actively maintained by the Snowplow team, with a frequent release schedule.  
 Accepting community contributions.  
 Dependencies are actively updated and will support the latest versions of language or framework.  
-Scanned daily for vulnerabilities, will fix all vulnerabilities promptly.
+Scanned daily for vulnerabilities, Snowplow Team will fix all vulnerabilities promptly.
 
 ***
 
@@ -38,7 +39,7 @@ Scanned daily for vulnerabilities, will fix all vulnerabilities promptly.
 | Status | Production Ready | Release Frequency       | Accepting Contributions | Dependency and Vulnerability Updates                                                                  |
 |--------|:----------------:|-------------------------|:-----------------------:|--------------------------------------|
 | ![Unsupported][unsupported-image] | ❌ | Never | ❌ | None |
-| ![Early Release][early-release-image] | Varies | As required | ✔️ | - Updated for critical and high severity vulnerabilities |
+| ![Early Release][early-release-image] | Varies | As required | ✔️ | - Updates for critical and high severity vulnerabilities |
 | ![Maintained][maintained-image] | ✔️ | As required<br/>Low frequency | ✔️ | - Daily scans<br/>- Passive updates to dependencies<br/>- Active updates for critical and high severity vulnerabilities |
 | ![Actively Maintained][actively-maintained-image] | ✔️ | Frequent release schedule  | ✔️ | - Daily scans<br/>- Active updates to dependencies and all levels of vulnerabilities |
 
