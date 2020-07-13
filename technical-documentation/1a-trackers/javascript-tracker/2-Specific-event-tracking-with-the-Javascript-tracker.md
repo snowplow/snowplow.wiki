@@ -804,15 +804,11 @@ The `data` field should be flat, not nested.
 
 ### 3.8 Tracking custom structured events
 
-There are likely to be a large number of AJAX events that can occur on your site, for which a specific tracking method is part of Snowplow. Examples include:
+There are likely to be a large number of events that can occur on your site, for which a specific tracking method is part of Snowplow.
 
-* Playing a video
-* Adding an item to basket
-* Submitting a lead form
+Our philosophy in creating Snowplow is that users should capture important consumer interactions and design suitable data structures for this data capture. You can read more about that philosophy [here](https://docs.snowplowanalytics.com/docs/understanding-tracking-design/). Using `trackSelfDescribingEvent` captures these interactions with custom schemas, as desribed above.
 
-Our philosophy in creating Snowplow is that users should capture "every" consumer interaction and work out later how to use this data. This is different from traditional web analytics and business intelligence, that argues that you should first work out what you need, and only then start capturing the data.
-
-As part of a Snowplow implementation, therefore, we recommend that you identify every type of AJAX interaction that a user might have with your site: each one of these is an event that will not be captured as part of the standard page view tracking. All of them are candidates to track using `trackStructEvent`, if none of the other event-specific methods outlined above are appropriate.
+However, as part of a Snowplow implementation there may be interactons  where custom Self Describing events are perhaps too complex or unwarranted. They are then candidates to track using `trackStructEvent`, if none of the other event-specific methods outlined above are appropriate.
 
 <a name="trackStructEvent" />
 
