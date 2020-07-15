@@ -26,7 +26,7 @@
 * [[PHP Tracker]] - track events from your PHP based applications, games and frameworks
 * [[Python Tracker]] - for tracking events in your Python-based applications, games or Python web servers/frameworks
 * [Pixel Tracker](pixel-tracker) - a pixel tracker for web environments where JavaScript is not available
-* [React Native Tracker](https://spdocsstaging.wpengine.com/docs/collecting-data/collecting-from-own-applications/react-native-tracker/) - a module for including the native iOS and Android trackers in your React Native application
+* [React Native Tracker](https://docs.snowplowanalytics.com/docs/collecting-data/collecting-from-own-applications/react-native-tracker/) - a module for including the native iOS and Android trackers in your React Native application
 * [[Ruby Tracker]] - for tracking events in your Ruby and Rails apps and gems
 * [[Scala Tracker]] - for tracking events in your Scala apps and servers
 * [[Unity Tracker]] - for tracking events from your Unity games and apps
