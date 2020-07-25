@@ -692,6 +692,8 @@ Use the `trackAdConversion` method to track ad conversions.  Here are the argume
 | `advertiserID` | No            | Adserver identifier for the advertiser which the campaign belongs to | string   |
 |   `campaignId` | No            | Adserver identifier for the ad campaign which the banner belongs to  | string   |
 
+NOTE: All properties are optional but you must specify at least 1 for this to be a valid call to `trackAdConversion`.
+
 An example:
 
 ```javascript
