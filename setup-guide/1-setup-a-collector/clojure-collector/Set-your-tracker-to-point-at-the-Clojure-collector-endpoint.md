@@ -7,7 +7,7 @@ Assuming you're using the [JavaScript Tracker][javascript-tracker], you'll need 
 If you are using version 2.0.0 or later of the JavaScript Tracker, then just replace `'{{CLOUDFRONT DOMAIN}}.cloudfront.net'` with your Clojure collector's url when creating a new tracker instance. For instance, you might replace
 
 ```javascript
-snowplow_name_here("newTracker", "tracker1", "d3rkrsqld9gmqf.cloudfront.net", {
+snowplow_name_here("newTracker", "tracker1", "my-collector.cloudfront.net", {
   appId: "cfe23a",
   platform: "mob"
 });
@@ -36,7 +36,7 @@ window._snaq.push(['trackPageView']);
 
 (function() {
 var sp = document.createElement('script'); sp.type = 'text/javascript'; sp.async = true; sp.defer = true;
-sp.src = ('https:' == document.location.protocol ? 'https' : 'http') + '://d1fc8wv8zag5ca.cloudfront.net/0.9.1/sp.js';
+sp.src = ('https:' == document.location.protocol ? 'https' : 'http') + '://cdn.jsdelivr.net/gh/snowplow/sp-js-assets@0.9.1/sp.js';
 var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(sp, s);
 })();
  </script>
@@ -79,7 +79,7 @@ window._snaq.push(['trackPageView']);
 
 (function() {
 var sp = document.createElement('script'); sp.type = 'text/javascript'; sp.async = true; sp.defer = true;
-sp.src = ('https:' == document.location.protocol ? 'https' : 'http') + '://d1fc8wv8zag5ca.cloudfront.net/0.9.1/sp.js';
+sp.src = ('https:' == document.location.protocol ? 'https' : 'http') + '://cdn.jsdelivr.net/gh/snowplow/sp-js-assets@0.9.1/sp.js';
 var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(sp, s);
 })();
  </script>

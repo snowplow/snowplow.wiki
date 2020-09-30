@@ -99,13 +99,13 @@ Use the following tag to your page to load Snowplow.js:
 ;(function(p,l,o,w,i,n,g){if(!p[i]){p.GlobalSnowplowNamespace=p.GlobalSnowplowNamespace||[];
 p.GlobalSnowplowNamespace.push(i);p[i]=function(){(p[i].q=p[i].q||[]).push(arguments)
 };p[i].q=p[i].q||[];n=l.createElement(o);g=l.getElementsByTagName(o)[0];n.async=1;
-n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//d1fc8wv8zag5ca.cloudfront.net/2.10.2/sp.js","snowplow_name_here"));
+n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.10.2/sp.js","snowplow_name_here"));
 </script>
 ```
 
-**Note:** The above snippet references a Snowplow Analytics hosted version of the Snowplow JavaScript tracker v2.10.2 (//d1fc8wv8zag5ca.cloudfront.net/2.10.2/sp.js). Snowplow Analytics no longer hosts the latest versions of the Snowplow JavaScript tracker. We recommend self hosting sp.js by following our Self hosting snowplow js guide [here](self-hosting-snowplow-js). The latest versions are currently available at [GitHub](https://github.com/snowplow/snowplow-javascript-tracker/releases).
+**Note:** The above snippet references a Snowplow Analytics hosted version of the Snowplow JavaScript tracker v2.10.2 (//cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.10.2/sp.js). Snowplow Analytics no longer hosts the latest versions of the Snowplow JavaScript tracker. We recommend self hosting sp.js by following our Self hosting snowplow js guide [here](self-hosting-snowplow-js). The latest versions are currently available at [GitHub](https://github.com/snowplow/snowplow-javascript-tracker/releases).
 
-*Important note regarding testing:* `"//d1fc8wv8zag5ca.cloudfront.net/2.10.2/sp.js"` is the protocol-relative URL used to fetch `sp.js`. It will work if the your web page is using the "http" or "https" protocol. But if you are testing locally and loading your page from your filesystem using the "file" protocol (so its URI looks something like "file:///home/joe/snowplow_test.html"), the protocol-relative URL will also use that protocol, preventing the script from loading. To avoid this, change the URL to `"http://d1fc8wv8zag5ca.cloudfront.net/2.10.2/sp.js"` when testing locally.
+*Important note regarding testing:* `"//cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.10.2/sp.js"` is the protocol-relative URL used to fetch `sp.js`. It will work if the your web page is using the "http" or "https" protocol. But if you are testing locally and loading your page from your filesystem using the "file" protocol (so its URI looks something like "file:///home/joe/snowplow_test.html"), the protocol-relative URL will also use that protocol, preventing the script from loading. To avoid this, change the URL to `"http://cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.10.2/sp.js"` when testing locally.
 
 As well as loading Snowplow, this tag creates a global function called "snowplow_name_here" which you use to access the Tracker. You can replace the string "snowplow_name_here" with the function name of your choice. This is encouraged: if there are two Snowplow users on the same page, there won't be any conflict between them as long as they have chosen different function names. The rest of the documentation will assume that the function is called "snowplow_name_here".
 
@@ -564,7 +564,7 @@ By default, these cookies will be active for 2 years.
 You can change this duration using `cookieLifetime` argmap parameter or `setVisitorCookieTimeout` method.
 
 ```javascript
-snowplow_name_here("newTracker", "cf", "d3rkrsqld9gmqf.cloudfront.net", {
+snowplow_name_here("newTracker", "cf", "my-collector.cloudfront.net", {
   cookieLifetime: 86400 * 31,
 });
 
@@ -738,7 +738,7 @@ snowplow_name_here(console.log.bind(console), "sp.js has loaded");
 You have more than one tracker instance running on the same page at once. This may be useful if you want to log events to different collectors. By default, any Snowplow method you call will be executed by every tracker you have created so far:
 
 ```javascript
-snowplow_name_here("newTracker", "cf1", "d3rkrsqld9gmqf.cloudfront.net", {
+snowplow_name_here("newTracker", "cf1", "my-collector.cloudfront.net", {
   appId: "cfe23a",
   platform: "mob"
 });

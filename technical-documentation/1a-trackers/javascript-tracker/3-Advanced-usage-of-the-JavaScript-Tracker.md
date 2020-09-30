@@ -37,7 +37,7 @@ The callback you provide is executed as a method on the internal `trackerDiction
 
 ```javascript
 // Configure a tracker instance named "cf"
-snowplow_name_here('newTracker', 'cf', 'd3rkrsqld9gmqf.cloudfront.net', {
+snowplow_name_here('newTracker', 'cf', 'my-collector.cloudfront.net', {
 	appId: 'snowplowExampleApp',
 	platform: 'web'
 });
@@ -79,7 +79,7 @@ The `getUserFingerprint` method returns the tracker-generated user fingerprint:
 
 ```javascript
 // Configure a tracker instance named "cf"
-snowplow_name_here('newTracker', 'cf', 'd3rkrsqld9gmqf.cloudfront.net', {
+snowplow_name_here('newTracker', 'cf', 'my-collector.cloudfront.net', {
 	appId: 'snowplowExampleApp',
 	platform: 'web'
 });

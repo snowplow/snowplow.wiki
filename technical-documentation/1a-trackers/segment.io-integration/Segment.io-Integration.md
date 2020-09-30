@@ -5,7 +5,7 @@
 ## Settings relevant to both the client-side and server-side integrations
 
 ### collectorUrl
-The only required setting. This is the collector to which Snowplow should send events, e.g."d1fc8wv8gaz5ca.cloudfront.net". Note that the protocol (http or https) should not be included. 
+The only required setting. This is the collector to which Snowplow should send events, e.g."my-collector.cloudfront.net". Note that the protocol (http or https) should not be included.
 
 ### appId
 

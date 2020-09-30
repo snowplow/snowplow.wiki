@@ -119,7 +119,7 @@ Hit **Create Distribution** and then you should see something like this:
 
 ![dist-enabled][dist-enabled]
 
-Write down your CloudFront distribution's **Domain Name** - e.g. `http://d1fc8wv8zag5ca.cloudfront.net`. You will need this later when you integrate Snowplow into your website.
+Write down your CloudFront distribution's **Domain Name** - e.g. `http://my-cloudfront-distribution.cloudfront.net`. You will need this later when you integrate Snowplow into your website.
 
 ### 5. Testing your JavaScript file on CloudFront
 
@@ -144,7 +144,7 @@ The standard Snowplow tracking tag looks something like:
 ;(function(p,l,o,w,i,n,g){if(!p[i]){p.GlobalSnowplowNamespace=p.GlobalSnowplowNamespace||[];
 p.GlobalSnowplowNamespace.push(i);p[i]=function(){(p[i].q=p[i].q||[]).push(arguments)
 };p[i].q=p[i].q||[];n=l.createElement(o);g=l.getElementsByTagName(o)[0];n.async=1;
-n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//d1fc8wv8zag5ca.cloudfront.net/2.7.2/sp.js","snowplow"));
+n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.7.2/sp.js","snowplow"));
 
 window.snowplow('newTracker', 'cf', '{{MY-COLLECTOR-URI}}', { // Initialise a tracker
   appId: '{{MY-SITE-ID}}',
@@ -156,7 +156,7 @@ window.snowplow('trackPageView');
 <!-- Snowplow stops plowing -->
 ```
 
-The reference to `'://d1fc8wv8zag5ca.cloudfront.net/2.7.2/sp.js'` loads `sp.js`, the Snowplow JavaScript Tracker. The version loaded is the version [hosted by the Snowplow team from our own Cloudfront subdomain](hosted-assets) (and provided free to the community).
+The reference to `'://cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.7.2/sp.js'` loads `sp.js`, the Snowplow JavaScript Tracker. The version loaded is the version [hosted by the Snowplow team on jsDelivr](hosted-assets).
 
 To use the version hosted yourself, update the source string to point to your own self-hosted `sp.js`:
 
@@ -165,7 +165,7 @@ To use the version hosted yourself, update the source string to point to your ow
 ;(function(p,l,o,w,i,n,g){if(!p[i]){p.GlobalSnowplowNamespace=p.GlobalSnowplowNamespace||[];
 p.GlobalSnowplowNamespace.push(i);p[i]=function(){(p[i].q=p[i].q||[]).push(arguments)
 };p[i].q=p[i].q||[];n=l.createElement(o);g=l.getElementsByTagName(o)[0];n.async=1;
-n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//://{{SUBDOMAIN}}.cloudfront.net/sp.js.cloudfront.net/2.7.2/sp.js","snowplow"));
+n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//{{SUBDOMAIN}}.cloudfront.net/sp.js","snowplow"));
 ```
 
 #### A note on `setCollectorCf`

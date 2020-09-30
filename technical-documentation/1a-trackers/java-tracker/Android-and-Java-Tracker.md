@@ -576,10 +576,10 @@ Emitter(String URI, HttpMethod httpMethod, RequestCallback callback)
 For example:
 
 ```java
-Emitter e1 = new Emitter("d3rkrsqld9gmqf.cloudfront.net");
-Emitter e2 = new Emitter("d3rkrsqld9gmqf.cloudfront.net", HttpMethod.POST);
-Emitter e3 = new Emitter("d3rkrsqld9gmqf.cloudfront.net", new RequestCallback() {...});
-Emitter e4 = new Emitter("d3rkrsqld9gmqf.cloudfront.net", HttpMethod.POST, new RequestCallback() {...});
+Emitter e1 = new Emitter("my-collector.cloudfront.net");
+Emitter e2 = new Emitter("my-collector.cloudfront.net", HttpMethod.POST);
+Emitter e3 = new Emitter("my-collector.cloudfront.net", new RequestCallback() {...});
+Emitter e4 = new Emitter("my-collector.cloudfront.net", HttpMethod.POST, new RequestCallback() {...});
 ```
 
 | **Argument Name** | **Description**                                                             |    **Required?**  |
@@ -627,7 +627,7 @@ Emitter e4 = new Emitter("snowplow-collector.acme.com", this, HttpMethod.POST, n
 A buffer is used to group events together in bulk before sending them. This is especially handy to reduce network usage. By default, the Emitter buffers up to 10 events before sending them. You can change this to send evenets instantly as soon as they are created like so:
 
 ```java
-Emitter e1 = new Emitter("d3rkrsqld9gmqf.cloudfront.net");
+Emitter e1 = new Emitter("my-collector.cloudfront.net");
 e1.setBufferOption(BufferOption.Instant);
 // OR
 e1.setBufferOption(BufferOption.Default);
@@ -650,7 +650,7 @@ Snowplow supports receiving events via GET requests, but will soon have POST sup
 
 You can set the HTTP method in the Emitter constructor:
 ```java
-Emitter e1 = new Emitter("d3rkrsqld9gmqf.cloudfront.net", HttpMethod.POST);
+Emitter e1 = new Emitter("my-collector.cloudfront.net", HttpMethod.POST);
 ```
 
 Here are all the posibile options that you can use:
@@ -669,7 +669,7 @@ Here are all the posibile options that you can use:
 An Emitter sends requests synchronously by default. If you want events to be sent asynchronously you can set this using `setRequestMethod(RequestMethod)`:
 
 ```java
-Emitter e1 = new Emitter("d3rkrsqld9gmqf.cloudfront.net");
+Emitter e1 = new Emitter("my-collector.cloudfront.net");
 e1.setRequestMethod(RequestMethod.Asynchronous);
 ```
 

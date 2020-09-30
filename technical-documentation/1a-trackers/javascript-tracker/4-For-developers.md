@@ -106,7 +106,7 @@ array, it should look like following:
 
 ```javascript
 // nested one-element array
-[["newTracker", "cf", "d3rkrsqld9gmqf.cloudfront.net", { appId: "cfe23a", platform: "mob" })]]
+[["newTracker", "cf", "my-collector.cloudfront.net", { appId: "cfe23a", platform: "mob" })]]
 ```
 
 Also `InQueueManager` is responsible for holding all named trackers (we'll

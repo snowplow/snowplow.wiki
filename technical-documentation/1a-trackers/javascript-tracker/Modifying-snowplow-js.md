@@ -37,7 +37,7 @@ Making changes to `snowplow.js` (and testing them) is out of scope of this docum
 
 * Make whatever changes you want to inside `snowplow-javascript-tracker/src/js`
 * Run `$ grunt` from the `snowplow-javascript-tracker` directory to rebuild the files in `snowplow-javascript-tracker/dist`
-* Use the example page `snowplow-javascript-tracker/examples/web/async/async-small.html` to test your changes locally. You will probably want to edit that file, replacing `"//d1fc8wv8zag5ca.cloudfront.net/2.0.0/sp.js"` with `"../../dist/snowplow.js"`, so that it loads your modified copy of `snowplow.js`.
+* Use the example page `snowplow-javascript-tracker/examples/web/async/async-small.html` to test your changes locally. You will probably want to edit that file, replacing `"//cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.0.0/sp.js"` with `"../../dist/snowplow.js"`, so that it loads your modified copy of `snowplow.js`.
 
 ## 3. Upload the minified JavaScript
 

@@ -19,13 +19,13 @@ If you would like to benefit from this feature, it is fairly straightforward to 
   ga('require', 'spGaPlugin', { endpoint: 'https://events.acme.com' });
   ga('send', 'pageview');
 </script>
-<script async src="https://d1fc8wv8zag5ca.cloudfront.net/sp-ga-plugin/0.1.0/sp-ga-plugin.js"></script>
+<script async src="https://cdn.jsdelivr.net/gh/snowplow/sp-js-assets/sp-ga-plugin/0.1.0/sp-ga-plugin.js"></script>
 ```
 
 Note that only two lines differ from the usual Google Analytics setup:
 
 - `ga('require', 'spGaPlugin', { endpoint: 'https://events.acme.com' });` which will instantiate our plugin configured to tee requests to the https://events.acme.com Snowplow collector endpoint.
-- `<script async src="https://d1fc8wv8zag5ca.cloudfront.net/sp-ga-plugin/0.1.0/sp-ga-plugin.js"></script>` which will load our plugin code.
+- `<script async src="https://cdn.jsdelivr.net/gh/snowplow/sp-js-assets/sp-ga-plugin/0.1.0/sp-ga-plugin.js"></script>` which will load our plugin code.
 
 Once the plugin has been set up you Google Analytics events will start flowing to both Google
 Analytics and your Snowplow pipeline.

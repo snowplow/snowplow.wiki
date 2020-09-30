@@ -538,8 +538,8 @@ Emitter(uri:string, httpMethod:String)
 For example:
 
 ```java
-var e1:Emitter = new Emitter("d3rkrsqld9gmqf.cloudfront.net");
-var e2:Emitter = new Emitter("d3rkrsqld9gmqf.cloudfront.net", URLRequestMethod.POST);
+var e1:Emitter = new Emitter("my-collector.cloudfront.net");
+var e2:Emitter = new Emitter("my-collector.cloudfront.net", URLRequestMethod.POST);
 ```
 
 | **Argument Name** | **Description**                                                             |    **Required?**  |
@@ -555,7 +555,7 @@ var e2:Emitter = new Emitter("d3rkrsqld9gmqf.cloudfront.net", URLRequestMethod.P
 A buffer is used to group events together in bulk before sending them. This is useful to reduce network usage. By default, the AS3 Emitter does not buffer but instead sends events instantly as soon as they are created. You can use a buffer instead by calling setBufferOption with the number of events to batch together in the buffer:
 
 ```java
-var e1:Emitter = new Emitter("d3rkrsqld9gmqf.cloudfront.net");
+var e1:Emitter = new Emitter("my-collector.cloudfront.net");
 e1.setBufferOption(BufferOption.BATCH);
 ```
 
@@ -576,7 +576,7 @@ Snowplow supports receiving events via `GET` and `POST` requests. In a `GET` req
 
 You can set the HTTP method in the Emitter constructor:
 ```java
-var e1:Emitter = new Emitter("d3rkrsqld9gmqf.cloudfront.net", URLRequestMethod.POST);
+var e1:Emitter = new Emitter("my-collector.cloudfront.net", URLRequestMethod.POST);
 ```
 
 The default method is `GET`.

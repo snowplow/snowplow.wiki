@@ -99,8 +99,8 @@ That's it - you are now ready to initialize a tracker instance.
 The simplest tracker initialization only requires you to provide the URI of the collector to which the tracker will log events:
 
 ```python
-e = Emitter("d3rkrsqld9gmqf.cloudfront.net")
-t = Tracker("d3rkrsqld9gmqf.cloudfront.net")
+e = Emitter("my-collector.cloudfront.net")
+t = Tracker("my-collector.cloudfront.net")
 ```
 
 There are other optional keyword arguments:
@@ -116,7 +116,7 @@ There are other optional keyword arguments:
 A more complete example:
 
 ```python
-tracker = Tracker( Emitter("d3rkrsqld9gmqf.cloudfront.net") , namespace="cf", app_id="cf29ea", encode_base64=False)
+tracker = Tracker( Emitter("my-collector.cloudfront.net") , namespace="cf", app_id="cf29ea", encode_base64=False)
 ```
 
 [Back to top](#top)
@@ -323,8 +323,8 @@ You may want to track more than one subject concurrently. To avoid data about on
 ```python
 from snowplow_tracker import Subject, Emitter, Tracker
 
-# Create a simple Emitter which will log events to http://d3rkrsqld9gmqf.cloudfront.net/i
-e = Emitter("d3rkrsqld9gmqf.cloudfront.net")
+# Create a simple Emitter which will log events to http://my-collector.cloudfront.net/i
+e = Emitter("my-collector.cloudfront.net")
 
 # Create a Tracker instance
 t = Tracker(emitter=e, namespace="cf", app_id="CF63A")
@@ -454,7 +454,7 @@ Timestamp is counted in milliseconds since the Unix epoch - the same format as g
 If you are using the synchronous Emitter and call a tracker method which causes the emitter to send a request, that tracker method will return the status code for the request:
 
 ```python
-e = Emitter("d3rkrsqld9gmqf.cloudfront.net")
+e = Emitter("my-collector.cloudfront.net")
 t = Tracker(e)
 
 print(t.track_page_view("http://www.example.com"))   # should print 200
@@ -465,7 +465,7 @@ This is useful for initial testing, to verify that requests are being sent succe
 Otherwise, the tracker method will return the tracker instance, allowing tracker methods to be chained:
 
 ```python
-e = AsyncEmitter("d3rkrsqld9gmqf.cloudfront.net")
+e = AsyncEmitter("my-collector.cloudfront.net")
 t = Tracker(e)
 
 t.track_page_view("http://www.example.com").track_screen_view("title screen")
@@ -673,7 +673,7 @@ At its most basic, the Emitter class only needs a collector URI:
 ```python
 from snowplow_tracker import Emitter
 
-e = Emitter("d3rkrsqld9gmqf.cloudfront.net")
+e = Emitter("my-collector.cloudfront.net")
 ```
 
 This is the signature of the constructor for the base Emitter class:
@@ -719,7 +719,7 @@ def g(x, y):
         print(event_dict)
         unsent_events.append(event_dict)
 
-e = Emitter("d3rkrsqld9gmqf.cloudfront.net", buffer_size=3, on_success=f, on_failure=g)
+e = Emitter("my-collector.cloudfront.net", buffer_size=3, on_success=f, on_failure=g)
 
 t = Tracker(e)
 
@@ -741,7 +741,7 @@ t.track_page_view("http://www.example.com/page2")
 ```python
 from snowplow_tracker import AsyncEmitter
 
-e = AsyncEmitter("d3rkrsqld9gmqf.cloudfront.net")
+e = AsyncEmitter("my-collector.cloudfront.net")
 ```
 
 The `AsyncEmitter` class works just like the Emitter class. It has one advantage, though: HTTP(S) requests are sent asynchronously, so the Tracker won't be blocked while the Emitter waits for a response. For this reason, the AsyncEmitter is recommended over the base `Emitter` class.
@@ -884,7 +884,7 @@ This is how it is used:
 from snowplow_tracker import AsyncEmitter
 from snowplow_tracker.redis_worker import RedisWorker
 
-e = Emitter("d3rkrsqld9gmqf.cloudfront.net")
+e = Emitter("my-collector.cloudfront.net")
 
 r = RedisWorker(e, key="snowplow_redis_key")
 

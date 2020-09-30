@@ -84,7 +84,7 @@ That's it - you are now ready to initialize a tracker instance.
 The simplest tracker initialization only requires you to provide the URI of the collector to which the tracker will log events:
 
 ```python
-tracker = Tracker("d3rkrsqld9gmqf.cloudfront.net")
+tracker = Tracker("my-collector.cloudfront.net")
 ```
 
 There are other optional keyword arguments:
@@ -102,7 +102,7 @@ There are other optional keyword arguments:
 A more complete example:
 
 ```python
-tracker = Tracker("d3rkrsqld9gmqf.cloudfront.net", "cf", "com.my_company", False, False)
+tracker = Tracker("my-collector.cloudfront.net", "cf", "com.my_company", False, False)
 ```
 
 [Back to top](#top)
@@ -176,7 +176,7 @@ Each tracker instance is completely sandboxed, so you can create multiple tracke
 Here is an example of instantiating two separate trackers:
 
 ```python
-t1 = Tracker("d3rkrsqld9gmqf.cloudfront.net", "t1")
+t1 = Tracker("my-collector.cloudfront.net", "t1")
 t1.set_platform("cnsl")
 t1.track_unstruct_event("save-game", { save_id = 23 }, 1369330092)
 

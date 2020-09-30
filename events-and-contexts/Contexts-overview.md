@@ -92,7 +92,7 @@ Predefined contexts are Snowplow authored web contexts and are available with Ja
 Below is an example of the usage.
 
 ```javascript
-snowplow_name_here("newTracker", "cf", "d3rkrsqld9gmqf.cloudfront.net", {
+snowplow_name_here("newTracker", "cf", "my-collector.cloudfront.net", {
   appId: "cfe23a"
   },
   contexts: {

@@ -83,13 +83,13 @@ That's it - you are now ready to initialize a tracker instance.
 Initialise a tracker instance like this:
 
 ```python
-tracker = Tracker("d3rkrsqld9gmqf.cloudfront.net")
+tracker = Tracker("my-collector.cloudfront.net")
 ```
 
 You can also add an optional tracker name parameter:
 
 ```python
-tracker = Tracker("d3rkrsqld9gmqf.cloudfront.net", "cf")
+tracker = Tracker("my-collector.cloudfront.net", "cf")
 ```
 
 This will be attached to all events which the tracker fires, allowing you to identify their origin.
@@ -105,7 +105,7 @@ Each tracker instance is completely sandboxed, so you can create multiple tracke
 Here is an example of instantiating two separate trackers:
 
 ```python
-t1 = Tracker("d3rkrsqld9gmqf.cloudfront.net", "t1")
+t1 = Tracker("my-collector.cloudfront.net", "t1")
 t1.set_platform("cnsl")
 t1.track_page_view("http://www.example.com")
 
