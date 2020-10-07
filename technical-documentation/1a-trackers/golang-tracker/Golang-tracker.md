@@ -571,15 +571,16 @@ tracker.TrackScreenView(sp.ScreenViewEvent{
 
 Use `TrackPageView()` to track a user viewing a page within your app:
 
-| **Argument**    | **Description**                      | **Required?** | **Validation**          |
-|----------------:|:-------------------------------------|:--------------|:------------------------|
-| `PageUrl`       | The URL of the page                  | Yes           | *string                 |
-| `PageTitle`     | The title of the page                | No            | *string                 |
-| `Referrer`      | The address which linked to the page | No            | *string                 |
-| `Timestamp`     | When the event occurred              | No            | *int64                  |
-| `EventId`       | The event ID                         | No            | *string                 |
-| `TrueTimestamp` | The true time of event               | No            | *int64                  |
-| `Contexts`      | Custom contexts for the event        | No            | []SelfDescribingJson    |
+| **Argument**    | **Description**                                    | **Required?** | **Validation**          |
+|----------------:|:---------------------------------------------------|:--------------|:------------------------|
+| `PageUrl`       | The URL of the page                                | Yes           | *string                 |
+| `PageTitle`     | The title of the page                              | No            | *string                 |
+| `Referrer`      | The address which linked to the page               | No            | *string                 |
+| `Timestamp`     | When the event occurred                            | No            | *int64                  |
+| `EventId`       | The event ID                                       | No            | *string                 |
+| `TrueTimestamp` | The true time of event                             | No            | *int64                  |
+| `Contexts`      | Custom contexts for the event                      | No            | []SelfDescribingJson    |
+| `Subject`       | Event specific Subject                             | No            | Subject                 |
 
 Example:
 
@@ -613,6 +614,7 @@ Use `TrackEcommerceTransaction()` to track an ecommerce transaction:
 | `EventId`       | The event ID                    | No            | *string                         |
 | `TrueTimestamp` | The true time of event          | No            | *int64                          |
 | `Contexts`      | Custom contexts for the event   | No            | []SelfDescribingJson            |
+| `Subject`       | Event specific Subject          | No            | Subject                         |
 
 The `items` argument is an Array of TransactionItems. `TrackEcommerceTransaction` fires multiple events: one transaction event for the transaction as a whole, and one transaction item event for each element of the `Items` list. Each transaction item event will have the same timestamp, true timestamp, order ID, and currency as the main transaction event.
 
@@ -627,6 +629,7 @@ These are the fields with which a TransactionItem can be created.
 | `Category`      | Item category                       | No            | *string                  |
 | `EventId`       | The event ID                        | No            | *string                  |
 | `Contexts`      | Custom contexts for the event       | No            | []SelfDescribingJson     |
+| `Subject`       | Event specific Subject              | No            | Subject                  |
 
 Example of tracking a transaction containing two items:
 
@@ -679,6 +682,7 @@ Use `TrackStructEvent()` to track a custom event happening in your app which fit
 | `EventId`       | The event ID                                                     | No            | *string              |
 | `TrueTimestamp` | The true time of event                                           | No            | *int64               |
 | `Contexts`      | Custom contexts for the event                                    | No            | []SelfDescribingJson |
+| `Subject`       | Event specific Subject                                           | No            | Subject              |
 
 Example:
 
@@ -711,6 +715,7 @@ The arguments are as follows:
 | `EventId`       | The event ID                         | No            | *string                 |
 | `TrueTimestamp` | The true time of event               | No            | *int64                  |
 | `Contexts`      | Custom contexts for the event        | No            | []SelfDescribingJson    |
+| `Subject`       | Event specific Subject               | No            | Subject                 |
 
 Example:
 
