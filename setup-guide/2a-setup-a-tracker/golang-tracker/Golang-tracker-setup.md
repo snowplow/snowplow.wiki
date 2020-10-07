@@ -54,7 +54,7 @@ OR
 import "github.com/snowplow/snowplow-golang-tracker/v2/tracker" # When using modules
 ```
 
-The current version of the Snowplow Golang Tracker is 2.2.1.
+The current version of the Snowplow Golang Tracker is 2.4.0.
 
 [Back to top](#top)
 
