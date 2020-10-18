@@ -23,16 +23,14 @@ You can use this SDK with [Apache Spark](http://spark.apache.org/), [AWS Lambda]
 
 ### 2. Compatibility
 
-Snowplow Scala Analytics SDK was compiled against Scala versions 2.11 and 2.12.
+Snowplow Scala Analytics SDK was compiled against Scala versions 2.12 and 2.13.
 Minimum required Java Runtime is JRE8.
-
-With Spark 1.x you can use version <= 0.2.0.
 
 <a name="setup" />
 
 ### 3. Setup
 
-The latest version of Snowplow Scala Analytics SDK is 1.0.0 and it is available on Maven Central.
+The latest version of Snowplow Scala Analytics SDK is 2.0.1 and it is available on Maven Central.
 
 <a name="sbt" />
 
@@ -42,7 +40,7 @@ If you’re using SBT, add the following lines to your build file:
 
 ```scala
 // Dependency
-libraryDependencies += "com.snowplowanalytics" %% "snowplow-scala-analytics-sdk" % "1.0.0"
+libraryDependencies += "com.snowplowanalytics" %% "snowplow-scala-analytics-sdk" % "2.0.1"
 ```
 
 Note the double percent (`%%`) between the group and artifactId. This will ensure that you get the right package for your Scala version.
@@ -57,11 +55,11 @@ If you are using Gradle in your own job, then add following lines in your `build
 dependencies {
     ...
     // Snowplow Scala Analytics SDK
-    compile 'com.snowplowanalytics:snowplow-scala-analytics-sdk_2.11:1.0.0'
+    compile 'com.snowplowanalytics:snowplow-scala-analytics-sdk_2.12:2.0.1'
     }
 ```
 
-Note that you need to change `_2.11` to `_2.12` in artifactId if you're using Scala 2.12.
+Note that you need to change `_2.12` to `_2.13` in artifactId if you're using Scala 2.13.
 
 <a name="maven" />
 
@@ -72,14 +70,13 @@ If you are using Maven in your own job, then add following lines in your `pom.xm
 ```xml
 <dependency>
     <groupId>com.snowplowanalytics</groupId>
-    <artifactId>snowplow-scala-analytics-sdk_2.11</artifactId>
-    <version>1.0.0</version>
+    <artifactId>snowplow-scala-analytics-sdk_2.12</artifactId>
+    <version>2.0.1</version>
 </dependency>
 ```
 
-Note that you need to change `_2.11` to `_2.12` in artifactId if you're using Scala 2.12.
+Note that you need to change `_2.12` to `_2.13` in artifactId if you're using Scala 2.13.
 
 Done? Now read the [Scala Analytics SDK API](Scala-Analytics-SDK) to start analyzing events data.
 
 [repo]: https://github.com/snowplow/snowplow-scala-analytics-sdk
-[json4s-binary-compat]: https://github.com/json4s/json4s/issues/212
