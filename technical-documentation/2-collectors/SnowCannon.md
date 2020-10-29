@@ -1,3 +1,3 @@
-[**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) > [**Collectors**](collectors)
+## Our documentation has moved!
 
-TO WRITE
+This documentation can now be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/open-source-docs/).
