@@ -2,4 +2,4 @@
 
 # Canonical event model
 
-This page has been migrated to [our docs website](https://docs.snowplowanalytics.com/canonical-event/).
+This page has been migrated to [our docs website](https://docs.snowplowanalytics.com/docs/open-source-components-and-applications/canonical-event/).
