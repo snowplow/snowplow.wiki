@@ -1,3 +1,3 @@
-[**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) > [**Collectors**](collectors)
+#### The Cloudfront collector has been deprecated
 
-TO WRITE
+Please see [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/setup-snowplow-on-aws/setup-the-snowplow-collector/) for the latest. 
