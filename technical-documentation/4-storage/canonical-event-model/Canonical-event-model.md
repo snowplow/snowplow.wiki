@@ -2,4 +2,4 @@
 
 # Canonical event model
 
-This page has been migrated to [our docs website](https://docs.snowplowanalytics.com/canonical-event/#235_Custom_unstructured_events).
+This page has been migrated to [our docs website](https://docs.snowplowanalytics.com/canonical-event/).
