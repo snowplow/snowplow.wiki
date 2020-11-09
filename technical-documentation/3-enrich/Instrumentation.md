@@ -1,3 +1,2 @@
-[**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) > [**Enrichment**](etl) > Instrumenting the enrichment: EmrEtlRunner
-
-TO WRITE
+## Our documentation has moved!
+:construction: This documentation can now be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/enrichment-components/emr-etl-runner/).
