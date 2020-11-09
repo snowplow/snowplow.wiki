@@ -1,3 +1,3 @@
 ## Our documentation has moved!
 
-This documentation can now be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/open-source-docs/).
+Please see [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/scala-stream-collector/) for the Scala Stream Collector documentation.

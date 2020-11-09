@@ -1,3 +1,2 @@
-## Our documentation has moved!
-
-This documentation can now be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/open-source-docs/).
+## This documentation is deprecated.
+Our documentation can now be found at [the Snowplow documentation site](https://docs.snowplowanalytics.com/).
