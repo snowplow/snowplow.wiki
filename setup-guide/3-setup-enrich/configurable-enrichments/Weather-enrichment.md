@@ -1,1 +1,2 @@
-The page has been moved to [docs.snowplowanalytics.com](https://docs.snowplowanalytics.com/docs/enriching-your-data/available-enrichments/weather-enrichment/)
+## Our documentation has moved!
+:construction: This documentation is for an outdated Android tracker - the latest Android tracker documentation can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/getting-started-on-snowplow-open-source/setup-snowplow-on-aws/setup-validation-and-enrich/adding-additional-enrichments/weather-enrichment/).
