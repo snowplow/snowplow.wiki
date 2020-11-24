@@ -1,3 +1,9 @@
+## Our documentation has moved!
+:construction: This documentation is for an outdated version of the Java tracker. 
+The latest documentation can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/collecting-data/collecting-from-own-applications/java-tracker/).
+
+---
+
 <a name="top" />
 
 [**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) > [**Step 2: setup a Tracker**](Setting-up-a-Tracker) > [**Java tracker**](Java-tracker-setup)
