@@ -1,6 +1,6 @@
 [**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) > [**Storage**](storage-documentation) > Storage in Infobright
 
-Please note: Snowplow dropped support for loading data into Infobright with version 0.8.0. We plan to add back Infobright support at a later date, however, this is low priority.
+Please note: Snowplow dropped support for loading data into Infobright with version 0.8.0.
 
 The most recent version of the Snowplow table in Infobright is:
 
