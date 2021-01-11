@@ -1,13 +1,13 @@
 <a name="top" />
 
-[**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) > [**Trackers**](trackers) > Ruby Tracker
+___
 
-**This page refers to version 0.5.0 of the Snowplow Ruby Tracker. Documentation for other versions is available:**
+## This documentation is for an old version of this tracker!
+:construction: The documentation for the latest version can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/collecting-data/collecting-from-own-applications/ruby-tracker/).
 
-*[Version 0.2][ruby-0.2]*
-*[Version 0.3][ruby-0.3]*
-*[Version 0.4][ruby-0.4]*
-*[Version 0.6][ruby-0.6]*
+___
+
+**This page refers to version 0.5.0 of the Snowplow Ruby Tracker.**
 
 **Please note** that this version of the Ruby Tracker is dependent upon the [Snowplow 0.9.14 release][snowplow-0.9.14]. You will need to be running version 0.9.14 or later of Snowplow for events sent by the tracker using POST to be successfully processed. Snowplow 0.9.14 contains updates to the Hadoop Enrich and Scala Hadoop Shred jobs to allow the newer self-describing JSON version which the Ruby Tracker sends for POSTs. For more information, please refer to tickets [#1220][issue-1220] and [#1231][issue-1231].
 

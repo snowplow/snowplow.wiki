@@ -1,13 +1,13 @@
 <a name="top" />
 
-[**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) > [**Trackers**](trackers) > Ruby Tracker
+___
 
-*This page refers to version 0.3.0 of the Snowplow Ruby Tracker. Documentation for other versions is available:*
+## This documentation is for an old version of this tracker!
+:construction: The documentation for the latest version can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/collecting-data/collecting-from-own-applications/ruby-tracker/).
 
-*[Version 0.2][ruby-0.2]*
-*[Version 0.4][ruby-0.4]*
-*[Version 0.5][ruby-0.5]*
-*[Version 0.6][ruby-latest]*
+___
+
+**This page refers to version 0.3.0 of the Snowplow Ruby Tracker.**
 
 ## Contents
 

@@ -1,6 +1,11 @@
 <a name="top" />
 
-[**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) > [**Step 4: setting up alternative data stores**](Setting-up-alternative-data-stores) > [Kinesis-Elasticsearch-Sink-Setup](Kinesis-Elasticsearch-Sink-Setup)
+___
+
+## Kinesis-Elasticsearch-Sink is no longer maintained!
+:construction: The documentation for our Elasticsearch Loader can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/loaders-storage-targets/elasticsearch-loader/).
+
+___
 
 This documentation is for version 0.8.0 of Kinesis Elasticsearch Sink.  For previous versions:
 

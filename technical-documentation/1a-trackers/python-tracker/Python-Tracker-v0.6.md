@@ -1,20 +1,14 @@
 <a name="top" />
 
-[**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) > [**Trackers**](trackers) > Python Tracker
+___
 
-*This page refers to version 0.6.0 of the Snowplow Python Tracker. Documentation for other versions is available:*
+## This documentation is for an old version of this tracker!
+:construction: The documentation for the latest version can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/collecting-data/collecting-from-own-applications/python-tracker/).
 
-*[Version 0.2][python-0.2]*
+___
 
-*[Version 0.3][python-0.3]*
+*This page refers to version 0.6.0 of the Snowplow Python Tracker.*
 
-*[Version 0.4][python-0.4]*
-
-*[Version 0.5][python-0.5]*
-
-*[Version 0.7][python-0.7]*
-
-*[Version 0.8][python-latest]*
 
 ## Contents
 

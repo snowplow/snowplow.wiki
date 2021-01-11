@@ -1,4 +1,10 @@
-[**HOME**](Home) » [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) » Batch Pipeline Steps
+___
+
+## This documentation is outdated!
+:construction: The latest setup guidance for Snowplow can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/).
+
+___
+
 
 *This page refers to Snowplow R104+*
 

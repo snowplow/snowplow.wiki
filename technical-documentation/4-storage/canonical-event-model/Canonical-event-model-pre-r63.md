@@ -1,4 +1,9 @@
-[**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) > [**Storage**](storage-documentation) > Canonical Event Model pre-r63
+___
+
+## This documentation is outdated!
+:construction: The latest canonical model for Snowplow can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/understanding-your-pipeline/canonical-event/).
+
+___
 
 
 This relates to the Canonical Event Model prior to Snowplow Release 63 Red-Cheeked Cordon-Bleu. For other versions:
