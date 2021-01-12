@@ -1,30 +1,13 @@
 <a name="top" />
 
-[**HOME**](Home) » [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) » [**Trackers**](trackers) » [**JavaScript Tracker**](Javascript-Tracker) » General parameters
+___
 
-*This page refers to version 2.11.0 of the Snowplow JavaScript Tracker.*
+## This documentation is for an old version of this tracker!
+:construction: The documentation for the latest version can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/collecting-data/collecting-from-own-applications/javascript-tracker/).
 
-*Click [here][general-parameters-v1] for the corresponding documentation for version 1.*
+___
 
-*Click [here][general-parameters-v2.0] for the corresponding documentation for version 2.1.1.*
-
-*Click [here][general-parameters-v2.2] for the corresponding documentation for version 2.2.2.*
-
-*Click [here][general-parameters-v2.3] for the corresponding documentation for version 2.3.0.*
-
-*Click [here][general-parameters-v2.4] for the corresponding documentation for version 2.4.3.*
-
-*Click [here][general-parameters-v2.5] for the corresponding documentation for version 2.5.3.*
-
-*Click [here][general-parameters-v2.6] for the corresponding documentation for version 2.6.2.*
-
-*Click [here][general-parameters-v2.7] for the corresponding documentation for version 2.7.2.*
-
-*Click [here][general-parameters-v2.8] for the corresponding documentation for version 2.8.2.*
-
-*Click [here][general-parameters-v2.9] for the corresponding documentation for version 2.9.0.*
-
-*Click [here][general-parameters-v2.10] for the corresponding documentation for version 2.10.0.*
+*This page refers to version 2.11.x of the Snowplow JavaScript Tracker*
 
 <a name="general" />
 
