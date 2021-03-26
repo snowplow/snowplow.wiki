@@ -1,3 +1,5 @@
+This page is outdated and might contain information that does not apply to the latest Redshift, EMR and Elastic Beanstalk versions.
+
 _Many thanks to [Ryan Doherty](https://github.com/smugryan) for contributing the original draft of this page_
 
 ### Redshift
