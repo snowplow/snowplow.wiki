@@ -2,7 +2,10 @@
 
 [**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) > [**Step 2: setup a Tracker**](Setting-up-a-Tracker) > [**JavaScript Tracker**](Javascript-tracker-setup) > [Setting up the JavaScript Tracker with QuBit OpenTag](Integrating-Javascript-tags-with-QuBit-OpenTag)
 
-This setup guide is divided into two sections:
+## This documentation is for an old solution that is no longer supported!
+:construction: The documentation for Google Tag Manager can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/tutorials/tutorial-integrating-javascript-tags-with-google-tag-manager/).
+
+## Overview
 
 1. [Setting up QuBit OpenTag](#setup-opentag)
 2. [Integrating Snowplow JavaScript tracking tags with OpenTag](#snowplow-setup)
