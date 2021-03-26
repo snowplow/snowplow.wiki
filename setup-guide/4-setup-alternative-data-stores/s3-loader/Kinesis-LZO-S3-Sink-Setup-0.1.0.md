@@ -2,6 +2,12 @@
 
 [**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) > [**Step 4: setting up alternative data stores**](Setting-up-alternative-data-stores) > [Kinesis-LZO-S3-Sink-Setup](Kinesis-LZO-S3-Sink-Setup)
 
+___
+## This documentation is for an old version of our S3 Loader!
+:construction: The documentation for the latest version can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/loaders-storage-targets/s3-loader/).
+___
+
+
 This documentation is for version 0.1.0 upto 0.2.1 of Kinesis LZO S3
 
 ## Overview
