@@ -2,7 +2,7 @@
 
 [**HOME**](Home) » [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) » [**Step 4: setting up alternative data stores**](Setting-up-alternative-data-stores) > Configuring storage targets
 
-## This documentation is for an old version of Snowplow Stroage targets!
+## This documentation is for an old version of Snowplow Storage targets!
 :construction: The documentation for the latest version can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/loaders-storage-targets/).
 
 Snowplow offers the option to configure certain storage targets. This is done using configuration JSONs.
