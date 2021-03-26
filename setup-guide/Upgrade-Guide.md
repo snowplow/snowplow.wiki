@@ -1,6 +1,8 @@
 [**HOME**](Home) » **UPGRADE GUIDE**
 
-On this page, we are posting the steps to upgrade sequentially after a Snowplow release with the latest version at the top. Here *sequentially* means from the previous to the following.
+We are no longer doing umbrella Snowplow releases and are instead releasing each component on its own. You can find upgrade instructions in that respective component's repo.
+
+On this page, you will find the steps to upgrade sequentially after a Snowplow release with the latest version at the top. Here *sequentially* means from the previous to the following.
 
 You can also use [Snowplow Version Matrix](Snowplow-version-matrix) as a guidance to the internal component dependencies for a particular release.
 
