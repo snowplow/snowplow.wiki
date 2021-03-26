@@ -6,4 +6,8 @@ This documentation is the main source of documentation for **developers and anal
 
 :construction: This documentation can now be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/).
 
+## Questions or need help?
+
+Come talk to us on the [Snowplow Discourse](https://discourse.snowplowanalytics.com/).
+
 [website]: http://snowplowanalytics.com
