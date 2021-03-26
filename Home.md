@@ -4,6 +4,6 @@ This documentation is the main source of documentation for **developers and anal
 
 ## Our documentation has moved!
 
-:construction: This documentation can now be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/modeling-your-data/analytics-sdk/analytics-sdk-net/).
+:construction: This documentation can now be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/).
 
 [website]: http://snowplowanalytics.com
