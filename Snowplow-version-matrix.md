@@ -1,4 +1,4 @@
-*For the latest version compatibility matrix, please check out our [dedicated documentation page](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/version-compatibility-matrix/).*
+:construction: *For the latest version compatibility matrix, please check out our [dedicated documentation page](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/version-compatibility-matrix/).*
 
 For older versions (umbrella Snowplow releases), the below link references the document reflecting internal component dependencies for each of the Snowplow releases. You can use it as a guidance when either building or upgrading Snowplow pipeline.
 
