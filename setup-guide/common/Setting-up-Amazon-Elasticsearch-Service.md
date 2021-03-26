@@ -1,8 +1,8 @@
 [**HOME**](Home) > [**Setting up Amazon Elasticsearch Service**](Setting-up-Amazon-Elasticsearch-Service)
 
-**This page is outdated and might contain information that does not apply to the latest Amazon Elasticsearch Service.**
+:construction: **This page is outdated and might contain information that does not apply to the latest Amazon Elasticsearch Service.**
 
-*For setting up Elasticsearch on your own hardware, refer to our [dedicated Elasticsearch Loader documentation page](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/loaders-storage-targets/elasticsearch-loader/).*
+:construction: *For setting up Elasticsearch on your own hardware, refer to our [dedicated Elasticsearch Loader documentation page](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/loaders-storage-targets/elasticsearch-loader/).*
 
 #### Overview
 
