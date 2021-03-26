@@ -8,10 +8,6 @@ ___
 
 This documentation is for version 0.5.0 of Kinesis LZO S3. For previous versions:
 
-* **[Version 0.4.0][v0.4]**
-* **[Version 0.3.0][v0.3]**
-* **[Version 0.1.0 - 0.2.1][v0.1]**
-
 ## Overview
 
 The Kinesis LZO S3 Sink reads records from an [Amazon Kinesis][kinesis] stream, compresses them
