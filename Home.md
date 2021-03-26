@@ -1,17 +1,9 @@
 Welcome to **Snowplow** - the open-source, web-scale analytics platform.
 
-This wiki is the main source of documentation for **developers** working with (or contributing to) the Snowplow project. If this is your first time hearing about Snowplow, we recommend starting with the [Snowplow website][website].
+This documentation is the main source of documentation for **developers and analysts** working with (or contributing to) the Snowplow project. If this is your first time hearing about Snowplow, we recommend starting with the [Snowplow website][website].
 
-## Quick navigation
+## Our documentation has moved!
 
-| About Snowplow             | Project & Community              | Setup Guide          | Technical Documentation                  |
-|----------------------------|---------------------------------|-------------------------------|---------------------------|
-| [[/images/help.png]] | [[/images/users.png]] | [[/images/tools.png]] | [[/images/database.png]] |
-| [About Snowplow](Snowplow-overview) | [Project & Community](Snowplow-project-and-community)       | [Setup Guide](Setting-up-Snowplow) | [Technical Documentation](Snowplow-technical-documentation)|
-| Introducing Snowplow - why we built it and what it does | About the open-source project, our community and how to contribute | A step-by-step guide to running Snowplow | Detailed technical documentation on Snowplow and its six sub-systems |
-
-## Questions or need help?
-
-Check out our [[Talk to us]] page for different ways of getting in touch.
+:construction: This documentation can now be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/modeling-your-data/analytics-sdk/analytics-sdk-net/).
 
 [website]: http://snowplowanalytics.com
