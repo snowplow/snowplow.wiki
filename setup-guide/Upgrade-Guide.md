@@ -1,6 +1,6 @@
 [**HOME**](Home) » **UPGRADE GUIDE**
 
-We are no longer doing umbrella Snowplow releases and are instead releasing each component on its own. You can find upgrade instructions in that respective component's repo.
+*We are no longer doing umbrella Snowplow releases and are instead releasing each component on its own. You can find upgrade instructions in that respective component's repo.*
 
 On this page, you will find the steps to upgrade sequentially after a Snowplow release with the latest umbrella release version at the top. Here *sequentially* means from the previous to the following.
 
