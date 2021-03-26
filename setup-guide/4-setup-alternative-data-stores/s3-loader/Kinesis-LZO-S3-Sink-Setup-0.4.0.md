@@ -7,7 +7,7 @@ ___
 :construction: The documentation for the latest version can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/loaders-storage-targets/s3-loader/).
 ___
 
-This documentation is for version 0.4.0 of Kinesis LZO S3. For previous versions:
+This documentation is for version 0.4.0 of Kinesis LZO S3.
 
 ## Overview
 
