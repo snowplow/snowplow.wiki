@@ -62,3 +62,7 @@ Failed step | Recovery actions
  8 | Rerun the *EmrEtlRunner* with `--resume-from archive_shredded` option.
 
  [r102-shred-bug]: https://github.com/snowplow/snowplow/issues/3722
+
+## Dataflow diagram for RDB Loader v1
+
+[[/images/batch_pipeline_steps_with_rdb_loader_v1.png]]
