@@ -1,21 +1,13 @@
-Welcome to **Snowplow** - the open-source, web-scale analytics platform powered by [Hadoop][hadoop], [Spark][spark], [Hive][hive] and [Redshift][redshift].
+Welcome to **Snowplow** - the open-source, web-scale analytics platform.
 
-This wiki is the main source of documentation for **developers** working with (or contributing to) the Snowplow project. If this is your first time hearing about Snowplow, we recommend starting with the [Snowplow website][website].
+This documentation is the main source of documentation for **developers and analysts** working with (or contributing to) the Snowplow project. If this is your first time hearing about Snowplow, we recommend starting with the [Snowplow website][website].
 
-## Quick navigation
+## Our documentation has moved!
 
-| About Snowplow             | Project & Community              | Setup Guide          | Technical Documentation                  |
-|----------------------------|---------------------------------|-------------------------------|---------------------------|
-| [[/images/help.png]] | [[/images/users.png]] | [[/images/tools.png]] | [[/images/database.png]] |
-| [About Snowplow](Snowplow-overview) | [Project & Community](Snowplow-project-and-community)       | [Setup Guide](Setting-up-Snowplow) | [Technical Documentation](Snowplow-technical-documentation)|
-| Introducing Snowplow - why we built it and what it does | About the open-source project, our community and how to contribute | A step-by-step guide to running Snowplow | Detailed technical documentation on Snowplow and its six sub-systems |
+:construction: This documentation can now be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/).
 
 ## Questions or need help?
 
-Check out our [[Talk to us]] page for different ways of getting in touch.
+Come talk to us on the [Snowplow Discourse](https://discourse.snowplowanalytics.com/).
 
 [website]: http://snowplowanalytics.com
-[hadoop]: http://hadoop.apache.org/
-[spark]: http://spark.apache.org/
-[hive]: http://hive.apache.org/
-[redshift]: http://aws.amazon.com/redshift/

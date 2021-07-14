@@ -1,13 +1,13 @@
 <a name="top" />
 
-[**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) > [**Trackers**](trackers) > [**JavaScript Tracker**](Javascript-Tracker) > General parameters
+___
 
-*This page refers to version 2.5.3 of the Snowplow JavaScript Tracker.*  
-*Click [here][general-parameters-v1] for the corresponding documentation for version 1.*  
-*Click [here][general-parameters-v2.0] for the corresponding documentation for version 2.1.1.*  
-*Click [here][general-parameters-v2.2] for the corresponding documentation for version 2.2.2.*  
-*Click [here][general-parameters-v2.3] for the corresponding documentation for version 2.3.0.*  
-*Click [here][general-parameters-v2.4] for the corresponding documentation for version 2.4.3.*  
+## This documentation is for an old version of this tracker!
+:construction: The documentation for the latest version can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/collecting-data/collecting-from-own-applications/javascript-tracker/).
+
+___
+
+*This page refers to version 2.5.x of the Snowplow JavaScript Tracker*
 
 <a name="general" />
 
@@ -59,11 +59,11 @@ Use the following tag to your page to load Snowplow.js:
 ;(function(p,l,o,w,i,n,g){if(!p[i]){p.GlobalSnowplowNamespace=p.GlobalSnowplowNamespace||[];
 p.GlobalSnowplowNamespace.push(i);p[i]=function(){(p[i].q=p[i].q||[]).push(arguments)
 };p[i].q=p[i].q||[];n=l.createElement(o);g=l.getElementsByTagName(o)[0];n.async=1;
-n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//d1fc8wv8zag5ca.cloudfront.net/2.5.3/sp.js","snowplow_name_here"));
+n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.5.3/sp.js","snowplow_name_here"));
 </script>
 ```
 
-*Important note regarding testing:* `"//d1fc8wv8zag5ca.cloudfront.net/2.0.0/sp.js"` is the protocol-relative URL used to fetch sp.js. It will work if the your web page is using the "http" or "https" protocol. But if you are testing locally and loading your page from your filesystem using the "file" protocol (so its URI looks something like "file:///home/joe/snowplow_test.html"), the protocol-relative URL will also use that protocol, preventing the script from loading. To avoid this, change the URL to `"http://d1fc8wv8zag5ca.cloudfront.net/2.5.3/sp.js"` when testing locally.
+*Important note regarding testing:* `"//cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.0.0/sp.js"` is the protocol-relative URL used to fetch sp.js. It will work if the your web page is using the "http" or "https" protocol. But if you are testing locally and loading your page from your filesystem using the "file" protocol (so its URI looks something like "file:///home/joe/snowplow_test.html"), the protocol-relative URL will also use that protocol, preventing the script from loading. To avoid this, change the URL to `"http://cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.5.3/sp.js"` when testing locally.
 
 As well as loading Snowplow, this tag creates a global function called "snowplow_name_here" which you use to access the Tracker. You can replace the string "snowplow_name_here" with the function name of your choice. This is encouraged: if there are two Snowplow users on the same page, there won't be any conflict between them as long as they have chosen different function names. The rest of the documentation will assume that the function is called "snowplow_name_here".
 
@@ -103,18 +103,18 @@ Tracker initialization is indicated with the `"newTracker"` string and takes thr
 Here is a simple example of how to initialise a tracker:
 
 ```javascript
-snowplow_name_here("newTracker", "cf", "d3rkrsqld9gmqf.cloudfront.net", {
+snowplow_name_here("newTracker", "cf", "my-collector.cloudfront.net", {
   appId: "cfe23a",
   platform: "mob"
 });
 ```
 
-The tracker will be named "cf" and will send events to d3rkrsqld9gmqf.cloudfront.net, the cloudfront collector specified. The final argument is called the argmap. Here it is just used to set the app ID and platform for the tracker. Each event the tracker sends will have an app ID field set to "cfe23a" and a platform field set to "mob".
+The tracker will be named "cf" and will send events to my-collector.cloudfront.net, the cloudfront collector specified. The final argument is called the argmap. Here it is just used to set the app ID and platform for the tracker. Each event the tracker sends will have an app ID field set to "cfe23a" and a platform field set to "mob".
 
 Here is a longer example in which every tracker configuration parameter is set:
 
 ```javascript
-snowplow_name_here("newTracker", "cf", "d3rkrsqld9gmqf.cloudfront.net", {
+snowplow_name_here("newTracker", "cf", "my-collector.cloudfront.net", {
   appId: "cfe23a",
   platform: "mob"
   cookieDomain: null,
@@ -491,7 +491,7 @@ snowplow_name_here(console.log.bind(console), "sp.js has loaded");
 You have more than one tracker instance running on the same page at once. This may be useful if you want to log events to different collectors. By default, any Snowplow method you call will be executed by every tracker you have created so far:
 
 ```javascript
-snowplow_name_here("newTracker", "cf1", "d3rkrsqld9gmqf.cloudfront.net", {
+snowplow_name_here("newTracker", "cf1", "my-collector.cloudfront.net", {
   appId: "cfe23a",
   platform: "mob"
 });

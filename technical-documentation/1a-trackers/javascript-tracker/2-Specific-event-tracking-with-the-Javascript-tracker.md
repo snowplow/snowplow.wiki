@@ -1,63 +1,52 @@
 <a name="top" />
 
-[**HOME**](Home) » [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) » [**Trackers**](trackers) » [**JavaScript Tracker**](Javascript-Tracker) » Specific event tracking
+___
 
-*This page refers to version 2.9.0 of the Snowplow JavaScript Tracker.*
+## This documentation is for an old version of this tracker!
+:construction: The documentation for the latest version can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/collecting-data/collecting-from-own-applications/javascript-tracker/).
 
-*Click [here][specific-events-v1] for the corresponding documentation for version 1.*
+___
 
-*Click [here][specific-events-v2.0] for the corresponding documentation for version 2.0.*
-
-*Click [here][specific-events-v2.2] for the corresponding documentation for version 2.2.2.*
-
-*Click [here][specific-events-v2.3] for the corresponding documentation for version 2.3.0.*
-
-*Click [here][specific-events-v2.4] for the corresponding documentation for version 2.4.3.*
-
-*Click [here][specific-events-v2.5] for the corresponding documentation for version 2.5.3.*
-
-*Click [here][specific-events-v2.6] for the corresponding documentation for version 2.6.2.*
-
-*Click [here][specific-events-v2.7] for the corresponding documentation for version 2.7.2.*
-
-*Click [here][specific-events-v2.8] for the corresponding documentation for version 2.8.2.*
+*This page refers to version 2.14.x of the Snowplow JavaScript Tracker*
 
 <a name="tracking-specific-events" />
 
-## 3. Tracking specific events
+## 3 Tracking specific events
 
 Snowplow has been built to enable users to track a wide range of events that occur when consumers interact with their websites and webapps. We are constantly growing the range of functions available in order to capture that data more richly.
 
   - 3.1 [Pageviews](#page)
     - 3.1.1 [`trackPageView`](#trackPageView)
-  - 3.2 [Pagepings](#pagepings)
+  - 3.2 [Track engagement with a web page over time: page pings](#pagepings)
     - 3.2.1 [`enableActivityTracking`](#enableActivityTracking)
-    - 3.2.2 [`updatePageActivity`](#updatePageActivity)
-  - 3.3 [Ecommerce transaction tracking](#ecommerce)
+    - 3.2.2 [`enableActivityTrackingCallback`](#enableActivityTrackingCallback)
+    - 3.2.3 [`updatePageActivity`](#updatePageActivity)
+  - 3.3 [Ecommerce tracking](#ecommerce)
     - 3.3.1 [`addTrans`](#addTrans)
     - 3.3.2 [`addItem`](#addItem)
     - 3.3.3 [`trackTrans`](#trackTrans)
-    - 3.3.4 [Pulling it all together: an example](#ecomm-example)
+    - 3.3.4 [Putting the three methods together: a complete example](#ecomm-example)
   - 3.4 [Social tracking](#social)
     - 3.4.1 [`trackSocialInteraction`](#trackSocial)
   - 3.5 [Campaign tracking](#campaign)
     - 3.5.1 [Identifying paid sources](#identifying-paid-sources)
-    - 3.5.2 [Anatomy of the query parameter](#anatomy-of-the-query-parameters)
+    - 3.5.2 [Anatomy of the query parameters](#anatomy-of-the-query-parameters)
   - 3.6 [Ad tracking methods](#ad-tracking)
     - 3.6.1 [`trackAdImpression`](#adImpression)
     - 3.6.2 [`trackAdClick`](#adClick)
     - 3.6.3 [`trackAdConversion`](#adConversion)
     - 3.6.4 [Example: implementing impression tracking with Snowplow and OpenX](#ad-example)
-  - 3.7 [Tracking custom structured events](#custom-structured-events)
-    - 3.7.1 [`trackStructEvent`](#trackStructEvent)
-  - 3.8 [Tracking custom self-describing (unstructured) events](#38-tracking-custom-self-describing-unstructured-events)
-    - 3.8.1 [`trackSelfDescribingEvent`](#381-trackselfdescribingevent)
+  - 3.7 [Tracking custom self-describing events](#custom-selfdescribing-events)
+    - 3.7.1 [`trackSelfDescribingEvent`](#trackSelfDescribingEvent)
+  - 3.8 [Tracking custom structured events](#custom-structured-events)
+    - 3.8.1 [`trackStructEvent`](#trackStructEvent)
   - 3.9 [Link click tracking](#link-click-tracking)
     - 3.9.1 [`enableLinkClickTracking`](#enableLinkClickTracking)
     - 3.9.2 [`refreshLinkClickTracking`](#refreshLinkClickTracking)
     - 3.9.3 [`trackLinkClick`](#trackLinkClick)
   - 3.10 [Form tracking](#form-tracking)
     - 3.10.1 [`enableFormTracking`](#enableFormTracking)
+    - 3.10.2 [Custom form tracking](#custom-form-tracking)
   - 3.11 [`trackAddToCart` and `trackRemoveFromCart`](#cart)
   - 3.12 [`trackSiteSearch`](#siteSearch)
   - 3.13 [`trackTiming`](#timing)
@@ -67,15 +56,28 @@ Snowplow has been built to enable users to track a wide range of events that occ
     - 3.14.3 [`addEnhancedEcommerceProductContext`](#addEnhancedEcommerceProductContext)
     - 3.14.4 [`addEnhancedEcommercePromoContext`](#addEnhancedEcommercePromoContext)
     - 3.14.5 [`trackEnhancedEcommerceAction`](#trackEnhancedEcommerceAction)
-  - 3.15 [Consent event tracking](#consent)
+  - 3.15 [Consent tracking](#consent)
     - 3.15.1 [`trackConsentGranted`](#trackConsentGranted)
     - 3.15.2 [`trackConsentWithdrawn`](#trackConsentWithdrawn)
     - 3.15.3 [Consent documents](#consent-documents)
-  - 3.16 [Custom contexts](#custom-contexts)
-  - 3.17 [Error tracking](#316-error-tracking)
-    - 3.17.1 [`trackError`](#trackError)
-    - 3.17.2 [`enableErrorTracking`](#enableErrorTracking)
-  - 3.18 [Setting the true timestamp](#trueTimestamps)
+  - 3.16 [GDPR context](#gdpr-context)
+  - 3.17 [Custom contexts](#custom-contexts)
+  - 3.18 [Global contexts](#global-contexts)
+    - 3.18.1 [Context generators](#context-generators)
+      - 3.18.1.1 [`eventType`](#event-type)
+      - 3.18.1.2 [`eventSchema`](#event-schema)
+    - 3.18.2 [Conditional context providers](#cond-context-providers)
+    - 3.18.3 [Filter functions](#filter-functions)
+    - 3.18.4 [Rulesets](#rulesets)
+    - 3.18.5 [Global contexts methods](#global-contexts-methods)
+      - 3.18.5.1 [`addGlobalContexts`](#add-global-contexts)
+      - 3.18.5.2 [`removeGlobalContexts`](#remove-global-contexts)
+      - 3.18.5.3 [`clearGlobalContexts`](#clear-global-contexts)
+  - 3.19 [Error tracking](#error-tracking)
+    - 3.19.1 [`trackError`](#trackError)
+    - 3.19.2 [`enableErrorTracking`](#enableErrorTracking)
+  - 3.20 [Setting the true timestamp](#trueTimestamps)
+  - 3.21 [Error output](#error-output)
 
 <a name="page" />
 
@@ -89,7 +91,7 @@ Page views are tracked using the `trackPageView` method. This is generally part 
 ;(function(p,l,o,w,i,n,g){if(!p[i]){p.GlobalSnowplowNamespace=p.GlobalSnowplowNamespace||[];
 p.GlobalSnowplowNamespace.push(i);p[i]=function(){(p[i].q=p[i].q||[]).push(arguments)
 };p[i].q=p[i].q||[];n=l.createElement(o);g=l.getElementsByTagName(o)[0];n.async=1;
-n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//d1fc8wv8zag5ca.cloudfront.net/2.9.0/sp.js","snowplow_name_here"));
+n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.10.2/sp.js","snowplow_name_here"));
 
 snowplow_name_here('enableActivityTracking', 30, 10);
 
@@ -125,9 +127,9 @@ For example:
 
 ```javascript
 // Turn on page pings every 10 seconds
-window.snowplow('enableActivityTracking', 10, 10);
+window.snowplow_name_here('enableActivityTracking', 10, 10);
 
-window.snowplow(
+window.snowplow_name_here(
   'trackPageView',
 
   // no custom title
@@ -177,7 +179,7 @@ Page pings are enabled by:
 snowplow_name_here('enableActivityTracking', minimumVisitLength, heartBeat);
 ```
 
-where `minimumVisitLength` is the time period from page load before the first page ping occurs, in seconds. Heartbeat is the number of seconds between each page ping, once they have started. So, if you executed:
+where `minimumVisitLength` is the time period from page load before the first page ping occurs, in seconds. `heartbeat` is the number of seconds between each page ping, once they have started. So, if you executed:
 
 ```javascript
 snowplow_name_here('enableActivityTracking', 30, 10);
@@ -194,9 +196,66 @@ Notes:
 * Activity tracking will be disabled if either `minimumVisitLength` or
 `heartBeat` is not integer. This is to prevent relentless callbacks.
 
+<a name="enableActivityTrackingCallback" />
+
+#### 3.2.2 `enableActivityTrackingCallback`
+
+You can now perform edge analytics in the browser to reduce the number of events sent to you collector whilst still tracking user activity. The Snowplow JavaScript Tracker enabled this by allowing a callback to be specified in place of a page ping being sent. This is enabled by:
+
+```javascript
+snowplow_name_here('enableActivityTrackingCallback', minimumVisitLength, heartBeat, callback);
+```
+
+where `minimumVisitLength` is the time period from page load before the first page ping occurs, in seconds. `heartbeat` is the number of seconds between each page ping, once they have started. The `callback` should be a function which will receive an event object containing the page ping activity information, including pageivew_id, and any Page View contexts. 
+
+A full example of how this might be used to aggregate page ping information and then send an event on page unload is below:
+
+```javascript
+window.snowplow('newTracker', 'sp', '<<collectorUrl>>', {
+    appId: 'my-app-id',
+    eventMethod: 'beacon',
+    contexts: {
+        webPage: true
+    }
+});
+var aggregatedEvent = {
+    pageViewId: null,
+    minXOffset: 0,
+    maxXOffset: 0,
+    minYOffset: 0,
+    maxYOffset: 0,
+    numEvents: 0
+};
+window.snowplow('enableActivityTrackingCallback', 10, 10, function (event) {
+    aggregatedEvent = {
+        pageViewId: event.pageViewId,
+        minXOffset: aggregatedEvent.minXOffset < event.minXOffset ? aggregatedEvent.minXOffset : event.minXOffset,
+        maxXOffset: aggregatedEvent.maxYOffset > event.maxYOffset ? aggregatedEvent.maxYOffset : event.maxYOffset,
+        minYOffset: aggregatedEvent.minYOffset < event.minYOffset ? aggregatedEvent.minYOffset : event.minYOffset,
+        maxYOffset: aggregatedEvent.maxYOffset > event.maxYOffset ? aggregatedEvent.maxYOffset : event.maxYOffset,
+        numEvents: aggregatedEvent.numEvents + 1
+    };
+});
+window.addEventListener('unload', function() {
+    window.snowplow('trackSelfDescribingEvent', {
+        schema: 'iglu:com.acme_company/page_unload/jsonschema/1-0-0',
+        data: {
+            minXOffset: Math.max(0, Math.round(aggregatedEvent.minXOffset)),
+            maxXOffset: Math.max(0, Math.round(aggregatedEvent.maxXOffset)),
+            minYOffset: Math.max(0, Math.round(aggregatedEvent.minYOffset)),
+            maxYOffset: Math.max(0, Math.round(aggregatedEvent.maxYOffset)),
+            activeSeconds: aggregatedEvent.numEvents * 10
+        }
+    });
+});
+window.snowplow('trackPageView');
+```
+
+Note: For this technique of sending on page unload to work reliably, we recommend initialising the Snowplow tracker with `eventMethod: 'beacon'` and/or `stateStorageStrategy: 'cookieAndLocalStorage'` (if navigating to a page that also contains the JS Tracker). Using the page unload technique will not work for Single Page Applications (SPA), you would need to send the aggregated event to the Snowplow collector on navigation within your application.
+
 <a name="updatePageActivity" />
 
-#### 3.2.2 `updatePageActivity`
+#### 3.2.3 `updatePageActivity`
 
 You can also trigger a page ping manually with:
 
@@ -220,7 +279,7 @@ Modelled on Google Analytics ecommerce tracking capability, Snowplow uses three 
 2. **Add items to the transaction.** Use the `addItem()` method to add data about each individual item to the transaction object.
 3. **Submit the transaction to Snowplow** using the trackTrans() method, once all the relevant data has been loaded into the object.
 
-<a name="addTrans" >
+<a name="addTrans" />
 
 #### 3.3.1 `addTrans`
 
@@ -316,9 +375,9 @@ snowplow_name_here('trackTrans');
   ;(function(p,l,o,w,i,n,g){if(!p[i]){p.GlobalSnowplowNamespace=p.GlobalSnowplowNamespace||[];
   p.GlobalSnowplowNamespace.push(i);p[i]=function(){(p[i].q=p[i].q||[]).push(arguments)
   };p[i].q=p[i].q||[];n=l.createElement(o);g=l.getElementsByTagName(o)[0];n.async=1;
-  n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//d1fc8wv8zag5ca.cloudfront.net/2.5.1/sp.js","snowplow_name_here"));
+  n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.10.2/sp.js","snowplow_name_here"));
 
-  snowplow_name_here('newTracker', 'cf', 'd3rkrsqld9gmqf.cloudfront.net');
+  snowplow_name_here('newTracker', 'cf', 'my-collector.cloudfront.net');
   snowplow_name_here('enableActivityTracking', 30, 10)
   snowplow_name_here('trackPageView');
   snowplow_name_here('enableLinkClickTracking');
@@ -487,10 +546,10 @@ Below is an example of how to achieve this when using Snowplow ad impression tra
   ;(function(p,l,o,w,i,n,g){if(!p[i]){p.GlobalSnowplowNamespace=p.GlobalSnowplowNamespace||[];
   p.GlobalSnowplowNamespace.push(i);p[i]=function(){(p[i].q=p[i].q||[]).push(arguments)
   };p[i].q=p[i].q||[];n=l.createElement(o);g=l.getElementsByTagName(o)[0];n.async=1;
-  n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//d1fc8wv8zag5ca.cloudfront.net/2.5.1/sp.js","sp_pm"));
+  n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.10.2/sp.js","sp_pm"));
 
   // Create a new tracker namespaced to rnd
-  window.sp_pm('newTracker', rnd, 'dgrp31ac2azr9.cloudfront.net', {
+  window.sp_pm('newTracker', rnd, 'my-collector.cloudfront.net', {
     appId: 'myApp',
     platform: 'web'
   });
@@ -529,6 +588,8 @@ Ad impression tracking is accomplished using the `trackAdImpression` method. Her
 |       `zoneId` | No            | Adserver identifier for the zone where the ad banner is located      | string   |
 | `advertiserID` | No            | Adserver identifier for the advertiser which the campaign belongs to | string   |
 |   `campaignId` | No            | Adserver identifier for the ad campaign which the banner belongs to  | string   |
+
+NOTE: All properties are optional but you must specify at least 1 for this to be a valid call to `trackAdImpression`.
 
 An example:
 
@@ -608,6 +669,8 @@ Use the `trackAdConversion` method to track ad conversions.  Here are the argume
 | `advertiserID` | No            | Adserver identifier for the advertiser which the campaign belongs to | string   |
 |   `campaignId` | No            | Adserver identifier for the ad campaign which the banner belongs to  | string   |
 
+NOTE: All properties are optional but you must specify at least 1 for this to be a valid call to `trackAdConversion`.
+
 An example:
 
 ```javascript
@@ -651,7 +714,7 @@ The full HTML code to append, using asynchronous Snowplow invocation, looks like
 ;(function(p,l,o,w,i,n,g){if(!p[i]){p.GlobalSnowplowNamespace=p.GlobalSnowplowNamespace||[];
 p.GlobalSnowplowNamespace.push(i);p[i]=function(){(p[i].q=p[i].q||[]).push(arguments)
 };p[i].q=p[i].q||[];n=l.createElement(o);g=l.getElementsByTagName(o)[0];n.async=1;
-n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//d1fc8wv8zag5ca.cloudfront.net/2.5.1/sp.js","snowplow_name_here"));
+n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.10.2/sp.js","snowplow_name_here"));
 
 // Update tracker constructor to use your CloudFront distribution subdomain
 window.snowplow_name_here('newTracker', 'cf', 'patldfvsg0d8w.cloudfront.net');
@@ -666,56 +729,9 @@ Once you have appended this code to all of your active ad zones, Snowplow should
 
 [Back to top](#top)
 
-<a name="custom-structured-events" />
-
-### 3.7 Tracking custom structured events
-
-There are likely to be a large number of AJAX events that can occur on your site, for which a specific tracking method is part of Snowplow. Examples include:
-
-* Playing a video
-* Adding an item to basket
-* Submitting a lead form
-
-Our philosophy in creating Snowplow is that users should capture "every" consumer interaction and work out later how to use this data. This is different from traditional web analytics and business intelligence, that argues that you should first work out what you need, and only then start capturing the data.
-
-As part of a Snowplow implementation, therefore, we recommend that you identify every type of AJAX interaction that a user might have with your site: each one of these is an event that will not be captured as part of the standard page view tracking. All of them are candidates to track using `trackStructEvent`, if none of the other event-specific methods outlined above are appropriate.
-
-<a name="trackStructEvent" />
-
-#### 3.7.1 `trackStructEvent`
-
-There are five parameters can be associated with each structured event. Of them, only the first two are required:
-
-|   **Name** | **Required?** | **Description**                                                                                                                                                                      |
-|-----------:|:--------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `Category` | Yes           | The name you supply for the group of objects you want to track e.g. 'media', 'ecomm'                                                                                                 |
-|   `Action` | Yes           | A string which defines the type of user interaction for the web object e.g. 'play-video', 'add-to-basket'                                                                            |
-|    `Label` | No            | An optional string which identifies the specific object being actioned e.g. ID of the video being played, or the SKU or the product added-to-basket                                  |
-| `Property` | No            | An optional string describing the object or the action performed on it. This might be the quantity of an item added to basket                                                        |
-|    `Value` | No            | An optional float to quantify or further describe the user action. This might be the price of an item added-to-basket, or the starting time of the video where play was just pressed |
-
-The async specification for the `trackStructEvent` method is:
-
-```javascript
-snowplow_name_here('trackStructEvent', 'category','action','label','property','value');
-```
-
-An example of tracking a user listening to a music mix:
-
-```javascript
-snowplow_name_here('trackStructEvent', 'Mixes', 'Play', 'MrC/fabric-0503-mix', '', '0.0');
-```
-
-Note that in the above example no value is set for the `event property`.
-
-`trackStructEvent` can also be passed an array of custom contexts as an additional final parameter. See [Contexts](#custom-contexts) for more information.
-
-[Back to top](#top)
-[Back to JavaScript technical documentation contents][contents]
-
 <a name="custom-selfdescribing-events" />
 
-### 3.8 Tracking custom self-describing (unstructured) events
+### 3.7 Tracking custom self-describing (unstructured) events
 
 *Note that this is only available on version 2.7.0 and above of the JS tracker.*
 
@@ -728,7 +744,7 @@ Snowplow uses the schema to validate that the JSON containing the event properti
 
 <a name="trackSelfDescribingEvent" />
 
-#### 3.8.1 `trackSelfDescribingEvent`
+#### 3.7.1 `trackSelfDescribingEvent`
 
 To track a self-describing event, you make use the `trackSelfDescribingEvent` method:
 
@@ -765,6 +781,51 @@ The `data` field should be flat, not nested.
 [Back to top](#top)
 [Back to JavaScript technical documentation contents][contents]
 
+<a name="custom-structured-events" />
+
+### 3.8 Tracking custom structured events
+
+There are likely to be a large number of events that can occur on your site, for which a specific tracking method is part of Snowplow.
+
+Our philosophy in creating Snowplow is that users should capture important consumer interactions and design suitable data structures for this data capture. You can read more about that philosophy [here](https://docs.snowplowanalytics.com/docs/understanding-tracking-design/). Using `trackSelfDescribingEvent` captures these interactions with custom schemas, as desribed above.
+
+However, as part of a Snowplow implementation there may be interactons  where custom Self Describing events are perhaps too complex or unwarranted. They are then candidates to track using `trackStructEvent`, if none of the other event-specific methods outlined above are appropriate.
+
+<a name="trackStructEvent" />
+
+#### 3.8.1 `trackStructEvent`
+
+There are five parameters can be associated with each structured event. Of them, only the first two are required:
+
+|   **Name** | **Required?** | **Description**                                                                                                                                                                      |
+|-----------:|:--------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Category` | Yes           | The name you supply for the group of objects you want to track e.g. 'media', 'ecomm'                                                                                                 |
+|   `Action` | Yes           | A string which defines the type of user interaction for the web object e.g. 'play-video', 'add-to-basket'                                                                            |
+|    `Label` | No            | An optional string which identifies the specific object being actioned e.g. ID of the video being played, or the SKU or the product added-to-basket                                  |
+| `Property` | No            | An optional string describing the object or the action performed on it. This might be the quantity of an item added to basket                                                        |
+|    `Value` | No            | An optional float to quantify or further describe the user action. This might be the price of an item added-to-basket, or the starting time of the video where play was just pressed |
+
+The async specification for the `trackStructEvent` method is:
+
+```javascript
+snowplow_name_here('trackStructEvent', 'category','action','label','property','value');
+```
+
+An example of tracking a user listening to a music mix:
+
+```javascript
+snowplow_name_here('trackStructEvent', 'Mixes', 'Play', 'MrC/fabric-0503-mix', '', '0.0');
+```
+
+Note that in the above example no value is set for the `event property`.
+
+`trackStructEvent` can also be passed an array of custom contexts as an additional final parameter. See [Contexts](#custom-contexts) for more information.
+
+[Back to top](#top)
+[Back to JavaScript technical documentation contents][contents]
+
+
+
 <a name="link-click-tracking" />
 
 ### 3.9 Link click tracking
@@ -786,7 +847,7 @@ snowplow_name_here('enableLinkClickTracking');
 This is its signature:
 
 ```javascript
-enableLinkClickTracking(filter, pseudoclicks, content);
+enableLinkClickTracking(filter, pseudoclicks, content, contexts);
 ```
 
 You can control which links are tracked using the second argument. There are three ways to do this: a blacklist, a whitelist, and a filter function.
@@ -849,7 +910,26 @@ The innerHTML of a link is all the text between the `a` tags. Note that if you u
 
 Each link click event will include (if available) the destination URL, id, classes and target of the clicked link. (The target attribute of a link specifies a window or frame where the linked document will be loaded.)
 
-`enableLinkClickTracking` can also be passed an array of custom contexts to attach to every link click event as an additional final parameter. See [Contexts](#custom-contexts) for more information.
+__Contexts__
+
+`enableLinkClickTracking` can also be passed an array of custom contexts to attach to every link click event as an additional final parameter.
+
+Link click tracking supports dynamic contexts. Callbacks passed in the contexts argument will be evaluated with the source element passed as the only argument. The self-describing JSON context object returned by the callback will be sent with the link click event.
+
+A dynamic context could therefore look something like this for link click events:
+
+```javascript
+let dynamicContext = function (element) {
+  // perform operations here to construct the context
+  return context;
+};
+
+let contexts = [dynamicContext];
+
+snowplow('enableLinkClickTracking', null, null, contexts);
+```
+
+See [Contexts](#custom-contexts) for more information.
 
 <a name="refreshLinkClickTracking" />
 
@@ -898,6 +978,10 @@ When a user submits a form, a [`submit_form`][submit_form] event will be fired. 
 
 Note that this will only work if the original form submission event is actually fired. If you prevent it from firing, for example by using a jQuery event handler which returns `false` to handle clicks on the form's submission button, the Snowplow `submit_form` event will not be fired.
 
+##### `focus_form`
+
+When a user focuses on a form element, a [`focus_form`][focus_form] event will be fired. It will capture the id and classes of the form and the name, type, and value of the `textarea`, `input`, or `select` element inside the form that received focus.
+
 <a name="enableFormTracking" />
 
 #### 3.10.1 `enableFormTracking`
@@ -933,6 +1017,32 @@ This is a function used to determine which elements are tracked. The element is 
 __Transform functions__
 
 This is a function used to transform data in each form field. The element is passed as the argument to the function and is replaced by the value returned.
+
+__Contexts__
+
+Contexts can be sent with all form tracking events by supplying them in an array in the `contexts` argument.
+
+```javascript
+snowplow('enableFormTracking', config, contexts);
+```
+
+These contexts can be dynamic, i.e. they can be traditional self-describing JSON objects, or callbacks that generate valid self-describing JSON objects.
+
+For form change events, context generators are passed `(elt, type, value)`, and form submission events are passed `(elt, innerElements)`.
+
+A dynamic context could therefore look something like this for form change events:
+
+```javascript
+let dynamicContext = function (elt, type, value) {
+  // perform operations here to construct the context
+  return context;
+};
+
+let contexts = [dynamicContext];
+let config = {};
+
+snowplow('enableFormTracking', config, contexts);
+```
 
 __Examples__
 
@@ -1058,7 +1168,7 @@ Use the `trackTiming` method to track user timing events such as how long resour
 An example:
 
 ```javascript
-window.snowplow('trackTiming',
+window.snowplow_name_here('trackTiming',
   'load',            // Category of the timing variable
   'map_loaded',      // Variable being recorded
   50,                // Milliseconds taken
@@ -1113,7 +1223,7 @@ __NOTE__: The action type is passed with the action context in the Google Analyt
 Adding an action using Snowplow:
 
 ```javascript
-window.snowplow('addEnhancedEcommerceActionContext',
+window.snowplow_name_here('addEnhancedEcommerceActionContext',
   'T12345', // The Transaction ID
   'Google Store - Online', // The affiliate
   '37.39', // The revenue
@@ -1158,7 +1268,7 @@ ga('ec:addImpression', {
 Adding an impression using Snowplow:
 
 ```javascript
-window.snowplow('addEnhancedEcommerceImpressionContext',
+window.snowplow_name_here('addEnhancedEcommerceImpressionContext',
   'P12345', // The ID
   'Android Warhol T-Shirt', // The name
   'Search Results', // The list
@@ -1205,7 +1315,7 @@ ga('ec:addProduct', {
 Adding a product using Snowplow:
 
 ```javascript
-window.snowplow('addEnhancedEcommerceProductContext',
+window.snowplow_name_here('addEnhancedEcommerceProductContext',
   'P12345', // The ID
   'Android Warhol T-Shirt', // The name
   'Search Results', // The list
@@ -1244,7 +1354,7 @@ ga('ec:addPromo', {
 Adding a promotion using Snowplow:
 
 ```javascript
-window.snowplow('addEnhancedEcommercePromoContext',
+window.snowplow_name_here('addEnhancedEcommercePromoContext',
   'PROMO_1234', // The Promotion ID
   'Summer Sale', // The name
   'summer_banner2', // The name of the creative
@@ -1286,10 +1396,10 @@ ga('ec:setAction', 'refund', {
 Adding an action using Snowplow:
 
 ```javascript
-window.snowplow('addEnhancedEcommerceActionContext',
+window.snowplow_name_here('addEnhancedEcommerceActionContext',
   'T12345' // ID
 );
-window.snowplow('trackEnhancedEcommerceAction',
+window.snowplow_name_here('trackEnhancedEcommerceAction',
   'refund'
 );
 ```
@@ -1318,7 +1428,7 @@ The `expiry` field specifies that the user consents to the attached documents un
 Tracking a consent granted event:
 
 ```javascript
-window.snowplow('trackConsentGranted',
+window.snowplow_name_here('trackConsentGranted',
   '1234',                        // Id
   '5',                           // Version
   'consent_document',            // Name
@@ -1347,7 +1457,7 @@ The method arguments are:
 Tracking a consent withdrawn event:
 
 ```javascript
-window.snowplow('trackConsentWithdrawn',
+window.snowplow_name_here('trackConsentWithdrawn',
   false,                            // All
   '1234',                           // Id
   '5',                              // Version
@@ -1387,7 +1497,7 @@ A consent document self-describing JSON looks like this:
 As an example, `trackConsentGranted` will store one consent document as a custom context:
 
 ```javascript
-window.snowplow('trackConsentGranted',
+window.snowplow_name_here('trackConsentGranted',
   '1234',                        // Id
   '5',                           // Version
   'consent_document',            // Name
@@ -1425,9 +1535,38 @@ The method call will generate this event:
 }
 ```
 
+<a name="gdpr-context" />
+
+### 3.16 GDPR context
+
+The GDPR context attaches a context with the GDPR basis for processing and the details of a related docuemnt (eg. a consent document) to all events which are fired after it is set.
+
+It takes the following arguments:
+
+|      **Name** | **Description**             | **Required?** | **Type** |
+|--------------:|:----------------------------|:--------------|:---------|
+|`basisForProcessing` | GDPR Basis for processing | Yes           | Enum String   |
+|     `documentId` | ID of a GDPR basis document     | No           | String   |
+|        `documentVersion` | Version of the document        | No            | String   |
+| `documentDescription` | Description of the document | No            | String   |
+
+The required basisForProcessing accepts only the following literals: `consent`, `contract`, `legalObligation`, `vitalInterests`, `publicTask`, `legitimateInterests` - in accordance with the [five legal bases for processing][GDPR-bases]
+
+The GDPR context is enabled by calling the `enableGdprContext` method once the tracker has been initialised, for example:
+
+
+```Javascript
+window.snowplow_name_here('enableGdprContext',
+  'consent',
+  'consentDoc-abc123',
+  '0.1.0',
+  'this document describes consent basis for processing'
+);
+```
+
 <a name="custom-contexts" />
 
-### 3.16 Custom contexts
+### 3.17 Custom contexts
 
 Custom contexts can be used to augment any standard Snowplow event type, including unstructured events, with additional data.
 
@@ -1480,9 +1619,181 @@ In this case an empty string has been provided to the optional `customTitle` arg
 
 For more information on custom contexts, see [this][contexts] blog post.
 
+<a name="global-contexts" />
+
+### 3.18 Global contexts
+
+**Global contexts** allow you to:
+
+- Create your own pre-defined contexts that are sent with all events
+- Define contexts that are sent under certain conditions
+- Generate contexts on the fly, i.e. they're evaluated whenever an event is sent
+
+<a name="context-generators" />
+
+#### 3.18.1 Context generators
+Generating contexts on-the-fly is accomplished with **context generators**. A context generator is a callback that will be evaluated with an optional argument that contains useful information. The optional input is an associative array that contains three elements:
+* `event` : self-describing JSON
+* `eventType` : string
+* `eventSchema` : string (schema URI)
+
+Keep in mind that the arguments `eventType` and `eventSchema` are data found in `event`. `eventType` and `eventSchema` are provided for convenience, so that simple tasks don't require users to search through the event payload.
+
+<a name="event-type" />
+
+##### 3.18.1.1 `eventType`
+
+This argument is a string taken from the event payload field, `e`.
+
+`eventType` takes the following values:
+
+| Type                           | `e`       |
+|--------------------------------|-----------|
+| Pageview tracking              | pv        |
+| Page pings                     | pp        |
+| Link click                     | ue        |
+| Ad impression tracking         | ue        |
+| Ecommerce transaction tracking | tr and ti |
+| Custom structured event        | se        |
+| Custom unstructured event      | ue        |
+
+Further information about the event payload can be found in the [tracker protocol documentation](https://github.com/snowplow/snowplow/wiki/snowplow-tracker-protocol#3-snowplow-events).
+
+<a name="event-schema" />
+
+##### 3.18.1.2 `eventSchema`
+
+Users should be aware of the behavior of the argument `eventSchema`. Since 'first-class events' (e.g. structured events, transactions, pageviews, etc.) lack a proper schema (their event type is determined by the `e` field), callbacks will be provided the upper-level schema that defines the payload of all events:
+
+```iglu:com.snowplowanalytics.snowplow/payload_data/jsonschema/1-0-4```
+
+For unstructured events, `eventSchema` will be the schema that describes the unstructured event, not the event payload. Again, this behavior isn't necessarily uniform, but provides more utility to differentiate events.
+
+<a name="cond-context-providers" />
+
+#### 3.18.2 Conditional context providers
+
+We can augment context primitives by allowing them to be sent conditionally. While it's possible to define this functionality within context generators (with conditional logic), conditional context providers simplify common ways of sending contexts that follow certain rules.
+
+The general form is an array of two objects:
+
+```[conditional part, context primitive or [array of primitives]]```
+
+The conditional part is standardized into two options:
+
+* a filter function
+* a schema ruleset
+
+<a name="filter-functions" />
+
+#### 3.18.3 Filter functions
+
+Filter functions take the standard callback arguments defined for context generators, but instead of returning a SDJ, return a boolean value. As should be expected: `true` will attach the context part, `false` will not attach the context part.
+
+#### Example
+
+```
+// A filter that will only attach contexts to structured events
+function structuredEventFilter(args) {
+  return args['eventType'] === 'se';
+}
+```
+
+<a name="rulesets" />
+
+#### 3.18.4 Rulesets
+
+Rulesets define when to attach context primitives based on the event schema. This follows the standard behavior for all callbacks (the schema used to evaluate is the same provided in `eventSchema`, namely the payload schema for "first-class events" and otherwise the schema found within the unstructured event).
+
+Here's the specific structure of a ruleset, it's an object with certain optional rules that take the form of fields, each holding an array of strings:
+
+```
+{
+    accept: [],
+    reject: []
+}
+```
+
+Some examples, take note that wild-card matching URI path components is defined with an asterisk, `*`, in place of the component:
+
+```
+// Only attaches contexts to this one schema
+var ruleSetAcceptOne = {
+  accept: ['iglu:com.mailchimp/cleaned_email/jsonschema/1-0-0']
+};
+
+// Only attaches contexts to these schemas
+var ruleSetAcceptTwo = {
+  accept: ['iglu:com.mailchimp/cleaned_email/jsonschema/1-0-0',
+  'iglu:com.mailchimp/subscribe/jsonschema/1-0-0']
+};
+
+// Only attaches contexts to schemas with mailchimp vendor
+var ruleSetAcceptVendor = {
+  accept: ['iglu:com.mailchimp/*/jsonschema/*']
+};
+
+// Only attaches contexts to schemas that aren't mailchimp vendor
+var ruleSetRejectVendor = {
+  reject: ['iglu:com.mailchimp/*/jsonschema/*']
+};
+
+// Only attach to Snowplow first class events
+var ruleSet = {
+  accept: ['iglu:com.snowplowanalytics.snowplow/payload_data/jsonschema/1-0-4']
+};
+```
+
+#### Rule requirements
+
+All rules and schemas follow a standard form:
+
+```protocol:vendor/event_name/format/version```
+
+And rules must meet some requirements to be considered valid:
+
+* Two parts are invariant: protocol and format. They are always `iglu` and `jsonschema` respectively.
+    * Wildcards can therefore be used only in `vendor`, `event_name` and `version`.
+
+* Version matching must be specified like so: `*-*-*`, where any part of the versioning can be defined, e.g. `1-*-*`, but only sequential parts are to be wildcarded, e.g. `1-*-1` is invalid but `1-*-*` is valid.
+
+* Vendors require the first two "larger parts":
+    * `com.acme.*`
+
+* Vendors cannot be defined with non-wildcarded parts between wildcarded parts:
+    * `com.acme.*.marketing.*` is invalid
+    * `com.acme.*.*` is valid
+
+<a name="global-contexts-methods" />
+
+#### 3.18.5 Global contexts methods
+
+These are the standard methods to add and remove global contexts:
+
+<a name="add-global-contexts" />
+
+#### 3.18.5.1 `addGlobalContexts`
+
+To add global contexts:
+`window.snowplow_name_here('addGlobalContexts', [array of global contexts])`
+
+<a name="remove-global-contexts" />
+
+#### 3.18.5.2 `removeGlobalContexts`
+
+To remove a global context:
+`window.snowplow_name_here('removeGlobalContexts', [array of global contexts])`
+
+<a name="clear-global-contexts" />
+
+#### 3.18.5.3 `clearGlobalContexts`
+
+To remove all global contexts:
+`window.snowplow_name_here('clearGlobalContexts')`
+
 <a name="error-tracking" />
 
-#### 3.17 Error tracking
+#### 3.19 Error tracking
 
 *Note that this is only available on version 2.7.0 and above of the JS tracker.*
 
@@ -1490,7 +1801,7 @@ Snowplow JS tracker provides two ways of tracking exceptions: manual tracking of
 
 <a name="trackError" />
 
-##### 3.17.1 `trackError`
+##### 3.19.1 `trackError`
 
 Use the `trackError` method to track handled exceptions (application errors) in your JS code. This is its signature:
 
@@ -1523,7 +1834,7 @@ Using `trackError` it's assumed that developer knows where error could happen, w
 
 <a name="enableErrorTracking" />
 
-##### 3.17.2 `enableErrorTracking`
+##### 3.19.2 `enableErrorTracking`
 
 Use the `enableErrorTracking` method to track unhandled exceptions (application errors) in your JS code. This is its signature:
 
@@ -1549,7 +1860,7 @@ Application error events are implemented as Snowplow unstructured events. [Here]
 
 <a name="trueTimestamps" />
 
-### 3.18 Setting the true timestamp
+### 3.20 Setting the true timestamp
 
 As standard, every event tracked by the Javascript tracker will be recorded with two timestamps:
 
@@ -1582,7 +1893,8 @@ window.snowplow_name_here('trackPageView', null, [{
       userType: 'tester'
     }
 }],
-{type: 'ttm', value: 1482511723});
+null,
+{type: 'ttm', value: 1361553733371});
 ```
 
 e.g. to set a true timestamp for a self-describing event:
@@ -1599,8 +1911,16 @@ window.snowplow_name_here('trackSelfDescribingEvent', {
         sizes: ['xs', 's', 'l', 'xl', 'xxl'],
         availableSince: new Date(2013,3,7)
     }
-}, null, {type: 'ttm', value: 1482511723});
+}, null, {type: 'ttm', value: 1361553733371});
 ```
+
+<a name="error-output" />
+
+### 3.21 Error output
+
+Errors raised by the operation of the tracker are disabled by default.
+
+Errors can be enabled with the tracker method `tracker.setDebug(true)`.
 
 [Back to top](#top)
 [Back to JavaScript technical documentation contents][contents]
@@ -1615,6 +1935,11 @@ window.snowplow_name_here('trackSelfDescribingEvent', {
 [specific-events-v2.6]: https://github.com/snowplow/snowplow/wiki/2-Specific-event-tracking-with-the-Javascript-tracker-v2.6
 [specific-events-v2.7]: https://github.com/snowplow/snowplow/wiki/2-Specific-event-tracking-with-the-Javascript-tracker-v2.7
 [specific-events-v2.8]: https://github.com/snowplow/snowplow/wiki/2-Specific-event-tracking-with-the-Javascript-tracker-v2.8
+[specific-events-v2.9]: https://github.com/snowplow/snowplow/wiki/2-Specific-event-tracking-with-the-Javascript-tracker-v2.9
+[specific-events-v2.10]: https://github.com/snowplow/snowplow/wiki/2-Specific-event-tracking-with-the-Javascript-tracker-v2.10
+[specific-events-v2.11]: https://github.com/snowplow/snowplow/wiki/2-Specific-event-tracking-with-the-Javascript-tracker-v2.11
+[specific-events-v2.12]: https://github.com/snowplow/snowplow/wiki/2-Specific-event-tracking-with-the-Javascript-tracker-v2.12
+[specific-events-v2.13]: https://github.com/snowplow/snowplow/wiki/2-Specific-event-tracking-with-the-Javascript-tracker-v2.13
 [multiple-trackers]: https://github.com/snowplow/snowplow/wiki/1-General-parameters-for-the-Javascript-tracker#24-managing-multiple-trackers
 [json-schema]: http://json-schema.org/
 [self-describing-jsons]: http://snowplowanalytics.com/blog/2014/05/15/introducing-self-describing-jsons/
@@ -1637,6 +1962,7 @@ window.snowplow_name_here('trackSelfDescribingEvent', {
 [iglu-repo]: https://github.com/snowplow/iglu
 
 [change_form]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.snowplow/change_form/jsonschema/1-0-0
+[focus_form]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.snowplow/focus_form/jsonschema/1-0-0
 [submit_form]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.snowplow/submit_form/jsonschema/1-0-0
 [social_interaction]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.snowplow/social_interaction/jsonschema/1-0-0
 [add_to_cart]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.snowplow/add_to_cart/jsonschema/1-0-0
@@ -1646,3 +1972,4 @@ window.snowplow_name_here('trackSelfDescribingEvent', {
 [performancetiming]: https://github.com/snowplow/iglu-central/blob/master/schemas/org.w3/PerformanceTiming/jsonschema/1-0-0
 [performance-spec]: http://www.w3.org/TR/2012/REC-navigation-timing-20121217/#sec-window.performance-attribute
 [application_error]: https://raw.githubusercontent.com/snowplow/iglu-central/master/schemas/com.snowplowanalytics.snowplow/application_error/jsonschema/1-0-1
+[GDPR-bases]: https://ico.org.uk/for-organisations/guide-to-data-protection/guide-to-the-general-data-protection-regulation-gdpr/lawful-basis-for-processing/

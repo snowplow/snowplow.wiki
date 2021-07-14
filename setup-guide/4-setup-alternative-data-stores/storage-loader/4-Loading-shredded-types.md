@@ -1,5 +1,7 @@
 [**HOME**](Home) » [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) » [Step 4: setting up alternative data stores](Setting-up-alternative-data-stores) » [1: Installing the StorageLoader](1-Installing-the-StorageLoader) » [2: Using the StorageLoader](2-Using-the-StorageLoader) » [3: Scheduling the StorageLoader](3-Scheduling-the-StorageLoader) » 4: Loading shredded types
 
+:construction: This page refers to an old version of RDB Loader. The documentation for the latest version can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/loaders-storage-targets/snowplow-rdb-loader/rdb-loader/).
+
 **WARNING: StorageLoader is deprecated and replaced by RDB Loader since R90 Lascaux. RDB Loader must be scheduled via EmrEtlRunner**
 
 1. [Overview](#overview)

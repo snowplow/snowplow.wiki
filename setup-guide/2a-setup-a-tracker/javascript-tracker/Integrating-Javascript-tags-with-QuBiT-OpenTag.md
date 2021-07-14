@@ -2,7 +2,10 @@
 
 [**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) > [**Step 2: setup a Tracker**](Setting-up-a-Tracker) > [**JavaScript Tracker**](Javascript-tracker-setup) > [Setting up the JavaScript Tracker with QuBit OpenTag](Integrating-Javascript-tags-with-QuBit-OpenTag)
 
-This setup guide is divided into two sections:
+## This documentation is for an old solution that is no longer supported!
+:construction: The documentation for Google Tag Manager can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/tutorials/tutorial-integrating-javascript-tags-with-google-tag-manager/).
+
+## Overview
 
 1. [Setting up QuBit OpenTag](#setup-opentag)
 2. [Integrating Snowplow JavaScript tracking tags with OpenTag](#snowplow-setup)
@@ -113,7 +116,7 @@ You need to implement this tag on every page of your website, *with* the `openta
 As a result, the code you insert onto every page (the container tag and include for the above JavaScript file) will look something this:
 
 ```html
-<script src='//d1fc8wv8zag5ca.cloudfront.net/opentag/opentag-event-extension.js'></script>
+<script src='//cdn.jsdelivr.net/gh/snowplow/sp-js-assets/opentag/opentag-event-extension.js'></script>
 <script src='//d3c3cq33003psk.cloudfront.net/opentag-67699-450363.js' async defer></script>
 ```
 
@@ -157,7 +160,7 @@ Now we need to enter the Snowplow page tracking code:
 ;(function(p,l,o,w,i,n,g){if(!p[i]){p.GlobalSnowplowNamespace=p.GlobalSnowplowNamespace||[];
 p.GlobalSnowplowNamespace.push(i);p[i]=function(){(p[i].q=p[i].q||[]).push(arguments)
 };p[i].q=p[i].q||[];n=l.createElement(o);g=l.getElementsByTagName(o)[0];n.async=1;
-n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//d1fc8wv8zag5ca.cloudfront.net/2.5.1/sp.js","snowplow"));
+n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.5.1/sp.js","snowplow"));
 
 window.snowplow('newTracker', 'cf', '{{MY-COLLECTOR-URI}}', { // Initialise a tracker
   appId: '{{MY-SITE-ID}}',
@@ -171,12 +174,12 @@ window.snowplow('trackPageView');
 
 #### Setting the {{MY-COLLECTOR-URI}} value
 
-You must update `{{MY-COLLECTOR-URI}}` with the Cloudfront subdomain details you created as part of the [collector setup](setting up the cloudfront collector). (If you are using a version of Snowplow hosted by the Snowplow team, we will provide you with an Cloudfront domain to enter.) It will look something like `d3rkrsqld9gmqf.cloudfront.net`.
+You must update `{{MY-COLLECTOR-URI}}` with the Cloudfront subdomain details you created as part of the [collector setup](setting up the cloudfront collector). (If you are using a version of Snowplow hosted by the Snowplow team, we will provide you with an Cloudfront domain to enter.) It will look something like `my-collector.cloudfront.net`.
 
-This is done during by passing in the Collector's URI when constructing a new tracker instance with `'newTracker'`. For example, if your CloudFront distribution's URL is `http://d1x5tduoxffdr7.cloudfront.net`, then update the appropriate line in your header script to look like this:
+This is done during by passing in the Collector's URI when constructing a new tracker instance with `'newTracker'`. For example, if your CloudFront distribution's URL is `http://my-collector.cloudfront.net`, then update the appropriate line in your header script to look like this:
 
 ```
-window.snowplow('newTracker', 'cf', 'd1x5tduoxffdr7.cloudfront.net', { // Initialise a tracker
+window.snowplow('newTracker', 'cf', 'my-collector.cloudfront.net', { // Initialise a tracker
   appId: '{{MY-SITE-ID}}',
   cookieDomain: '{{MY-COOKIE-DOMAIN}}'
 });
@@ -194,7 +197,7 @@ In addition, you can optionally set a cookie domain to change your cookie domain
 
 #### Updating the reference to `sp.js`
 
-The reference to `://d1fc8wv8zag5ca.cloudfront.net/2.5.1/sp.js` loads `sp.js`, the Snowplow JavaScript Tracker. The version loaded is the version [hosted by the Snowplow team from our own Cloudfront subdomain](https://github.com/snowplow/snowplow/wiki/hosted-assets).
+The reference to `://cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.5.1/sp.js` loads `sp.js`, the Snowplow JavaScript Tracker. The version loaded is the version [hosted by the Snowplow team from our own Cloudfront subdomain](https://github.com/snowplow/snowplow/wiki/hosted-assets).
 
 If you are hosting your own Snowplow JavaScript file (see the guide to [self-hosting snowplow.js](self hosting snowplow js)), then you need to update the tag above, swapping your own Cloudfront `{{SUBDOMAIN}}` (the one from which you serve `sp.js`) in for ours:
 
@@ -202,7 +205,7 @@ If you are hosting your own Snowplow JavaScript file (see the guide to [self-hos
 ;(function(p,l,o,w,i,n,g){if(!p[i]){p.GlobalSnowplowNamespace=p.GlobalSnowplowNamespace||[];
 p.GlobalSnowplowNamespace.push(i);p[i]=function(){(p[i].q=p[i].q||[]).push(arguments)
 };p[i].q=p[i].q||[];n=l.createElement(o);g=l.getElementsByTagName(o)[0];n.async=1;
-n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//://{{SUBDOMAIN}}.cloudfront.net/sp.js.cloudfront.net/2.5.1/sp.js","snowplow"));
+n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//{{SUBDOMAIN}}.cloudfront.net/sp.js","snowplow"));
 ```
 
 When you've entered the page tracking code, your page will look as follows:

@@ -1,3 +1,2 @@
-<a name="top" />
-
-[**HOME**](Home) > [**PROJECT & COMMUNITY**](Snowplow-project-and-community) > [**CONTRIBUTING**](Contributing) > [Development](Contributing-to-development)
+## Our documentation has moved!
+:construction: This documentation can now be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/contributing/).

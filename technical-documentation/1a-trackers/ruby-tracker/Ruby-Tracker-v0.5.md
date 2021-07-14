@@ -1,13 +1,13 @@
 <a name="top" />
 
-[**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) > [**Trackers**](trackers) > Ruby Tracker
+___
 
-**This page refers to version 0.5.0 of the Snowplow Ruby Tracker. Documentation for other versions is available:**
+## This documentation is for an old version of this tracker!
+:construction: The documentation for the latest version can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/collecting-data/collecting-from-own-applications/ruby-tracker/).
 
-*[Version 0.2][ruby-0.2]*
-*[Version 0.3][ruby-0.3]*
-*[Version 0.4][ruby-0.4]*
-*[Version 0.6][ruby-0.6]*
+___
+
+**This page refers to version 0.5.0 of the Snowplow Ruby Tracker.**
 
 **Please note** that this version of the Ruby Tracker is dependent upon the [Snowplow 0.9.14 release][snowplow-0.9.14]. You will need to be running version 0.9.14 or later of Snowplow for events sent by the tracker using POST to be successfully processed. Snowplow 0.9.14 contains updates to the Hadoop Enrich and Scala Hadoop Shred jobs to allow the newer self-describing JSON version which the Ruby Tracker sends for POSTs. For more information, please refer to tickets [#1220][issue-1220] and [#1231][issue-1231].
 
@@ -94,13 +94,13 @@ You can now initialize tracker instances.
 Initialize a tracker instance like this:
 
 ```ruby
-emitter = SnowplowTracker::Emitter.new("d3rkrsqld9gmqf.cloudfront.net")
+emitter = SnowplowTracker::Emitter.new("my-collector.cloudfront.net")
 tracker = SnowplowTracker::Tracker.new(e)
 ```
 
 If you wish to send events to more than one emitter, you can provide an array of emitters to the tracker constructor.
 
-This tracker will log events to http://d3rkrsqld9gmqf.cloudfront.net/i. There are four other optional parameters:
+This tracker will log events to http://my-collector.cloudfront.net/i. There are four other optional parameters:
 
 ```ruby
 def initialize(endpoint, subject=nil, namespace=nil, app_id=nil, encode_base64=true)
@@ -114,7 +114,7 @@ So a more complete tracker initialization example might look like this:
 
 ```ruby
 initial_subject = SnowplowTracker::Subject.new
-emitter = SnowplowTracker::Emitter.new("d3rkrsqld9gmqf.cloudfront.net")
+emitter = SnowplowTracker::Emitter.new("my-collector.cloudfront.net")
 tracker = SnowplowTracker::Tracker.new(emitter, initial_subject, 'cf', 'ID-ap00035', false)
 ```
 
@@ -127,7 +127,7 @@ Each tracker instance is completely sandboxed, so you can create multiple tracke
 Here is an example of instantiating two separate trackers:
 
 ```ruby
-t1 = SnowplowTracker::Tracker.new(SnowplowTracker::AsyncEmitter.new("d3rkrsqld9gmqf.cloudfront.net"), nil, "t1")
+t1 = SnowplowTracker::Tracker.new(SnowplowTracker::AsyncEmitter.new("my-collector.cloudfront.net"), nil, "t1")
 t1.set_platform("cnsl")
 t1.track_page_view("http://www.example.com")
 
@@ -167,7 +167,7 @@ For example:
 
 ```ruby
 s0 = SnowplowTracker::Subject.new
-emitter = SnowplowTracker::Emitter.new("d3rkrsqld9gmqf.cloudfront.net")
+emitter = SnowplowTracker::Emitter.new("my-collector.cloudfront.net")
 my_tracker = SnowplowTracker::Tracker.new(emitter, s0)
 
 # The following two lines are equivalent, except that the first returns s0 and the second returns my_tracker
@@ -179,7 +179,7 @@ If you are using multiple subjects, you can use the `set_subject` tracker method
 
 ```ruby
 s0 = SnowplowTracker::Subject.new
-emitter = SnowplowTracker::Emitter.new("d3rkrsqld9gmqf.cloudfront.net")
+emitter = SnowplowTracker::Emitter.new("my-collector.cloudfront.net")
 my_tracker = SnowplowTracker::Tracker.new(emitter, s0)
 
 # Set the viewport for the active subject, s0
@@ -660,14 +660,14 @@ A simple example with just an endpoint:
 
 ```ruby
 # Create an emitter
-my_emitter = SnowplowTracker::Emitter.new('d3rkrsqld9gmqf.cloudfront.net')
+my_emitter = SnowplowTracker::Emitter.new('my-collector.cloudfront.net')
 ```
 
 A complicated example using every setting:
 
 ```ruby
 # Create an emitter
-my_emitter = SnowplowTracker::AsyncEmitter.new('d3rkrsqld9gmqf.cloudfront.net', {
+my_emitter = SnowplowTracker::AsyncEmitter.new('my-collector.cloudfront.net', {
   :protocol => 'https',
   :method => 'post',
   :port => 80,

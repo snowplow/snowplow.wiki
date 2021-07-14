@@ -1,20 +1,13 @@
 <a name="top" />
 
-[**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) > [**Trackers**](trackers) > Python Tracker
+___
 
-*This page refers to version 0.2.0 of the Snowplow Python Tracker. Documentation for other versions is available:*
+## This documentation is for an old version of this tracker!
+:construction: The documentation for the latest version can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/collecting-data/collecting-from-own-applications/python-tracker/).
 
-*[Version 0.3][python-0.3]*
+___
 
-*[Version 0.4][python-0.4]*
-
-*[Version 0.5][python-0.5]*
-
-*[Version 0.6][python-0.6]*
-
-*[Version 0.7][python-0.7]*
-
-*[Version 0.8][python-latest]*
+*This page refers to version 0.2.0 of the Snowplow Python Tracker.*
 
 ## Contents
 
@@ -83,13 +76,13 @@ That's it - you are now ready to initialize a tracker instance.
 Initialise a tracker instance like this:
 
 ```python
-tracker = Tracker("d3rkrsqld9gmqf.cloudfront.net")
+tracker = Tracker("my-collector.cloudfront.net")
 ```
 
 You can also add an optional tracker name parameter:
 
 ```python
-tracker = Tracker("d3rkrsqld9gmqf.cloudfront.net", "cf")
+tracker = Tracker("my-collector.cloudfront.net", "cf")
 ```
 
 This will be attached to all events which the tracker fires, allowing you to identify their origin.
@@ -105,7 +98,7 @@ Each tracker instance is completely sandboxed, so you can create multiple tracke
 Here is an example of instantiating two separate trackers:
 
 ```python
-t1 = Tracker("d3rkrsqld9gmqf.cloudfront.net", "t1")
+t1 = Tracker("my-collector.cloudfront.net", "t1")
 t1.set_platform("cnsl")
 t1.track_page_view("http://www.example.com")
 

@@ -1,6 +1,12 @@
 <a name="top" />
 
-[HOME](Home) » [SNOWPLOW SETUP GUIDE](Setting-up-Snowplow) » [Step 3: Setting up Enrich](Setting-up-enrich) » [Step 3.2: setting up Stream Enrich](setting-up-stream-enrich) » Install Stream Enrich
+___
+
+## This documentation is outdated!
+:construction: The latest Stream Enrich documentation can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/enrichment-components/stream-enrich).
+
+___
+
 
 **This documentation is for version 0.6.0 - 0.10.0 of Stream Enrich.**
 

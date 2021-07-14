@@ -1,13 +1,12 @@
+## Our documentation has moved!
+:construction: This documentation is for an old version of the Scala tracker. 
+The latest documentation can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/collecting-data/collecting-from-own-applications/scala-tracker/).
+
+---
+
 <a name="top" />
 
-[**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) > [**Trackers**](trackers) > Scala Tracker
-
-**This page refers to version 0.1.0 of the Snowplow Scala Tracker. Documentation for other versions is available:**
-
-- *[Version 0.2][scala-0.2]*
-- *[Version 0.3][scala-0.3]*
-- *[Version 0.4][scala-0.4]*
-- *[Latest][latest]*
+**This page refers to version 0.1.0 of the Snowplow Scala Tracker.**
 
 ## Contents
 

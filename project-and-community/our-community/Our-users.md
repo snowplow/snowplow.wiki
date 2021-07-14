@@ -1,3 +1,2 @@
-Snowplow is very widely adopted - you can find a list of users on this page:
-
-http://snowplowanalytics.com/product/users/
+## Our documentation has moved!
+:construction: This documentation can now be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/contributing/).

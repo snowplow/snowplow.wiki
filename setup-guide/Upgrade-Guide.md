@@ -1,11 +1,23 @@
 [**HOME**](Home) » **UPGRADE GUIDE**
 
-On this page, we are posting the steps to upgrade sequentially after a Snowplow release with the latest version at the top. Here *sequentially* means from the previous to the following.
+:construction: *We are no longer doing umbrella Snowplow releases and are instead releasing each component on its own. You can find upgrade instructions in that respective component's repo.*
+
+On this page, you will find the steps to upgrade sequentially after a Snowplow release with the latest umbrella release version at the top. Here *sequentially* means from the previous to the following.
 
 You can also use [Snowplow Version Matrix](Snowplow-version-matrix) as a guidance to the internal component dependencies for a particular release.
 
 For easier navigation, please, follow the links below.
 
+- [Snowplow 119 Tycho Magnetic Anomaly Two](#r119) (**r119**) 2020-04-30
+- [Snowplow 118 Morgantina](#r118) (**r118**) 2019-12-24
+- [Snowplow 117 Biskupin](#r117) (**r117**) 2019-12-03
+- [Snowplow 116 Madara Rider](#r116) (**r116**) 2019-09-12
+- [Snowplow 115 Sigiriya](#r115) (**r115**) 2019-07-17
+- [Snowplow 114 Polonnaruwa](#r114) (**r114**) 2019-05-16
+- [Snowplow 113 Filitosa](#r113) (**r113**) 2019-02-27
+- [Snowplow 112 Baalbek](#r112) (**r112**) 2019-02-20
+- [Snowplow 111 Selinunte](#r111) (**r111**) 2018-10-01
+- [Snowplow 110 Valle dei Templi](#r110) (**r110**) 2018-09-07
 - [Snowplow 109 Lambaesis](#r109) (**r109**) 2018-08-21
 - [Snowplow 108 Val Camonica](#r108) (**r108**) 2018-07-24
 - [Snowplow 107 Trypillia](#r107) (**r107**) 2018-07-18
@@ -56,21 +68,581 @@ For easier navigation, please, follow the links below.
 - [Snowplow 62 Tropical Parula](#r62) (**r62**) 2015-03-17
 - [Snowplow 61 Pygmy Parrot](#r61) (**r61**) 2015-03-02
 - [Snowplow 60 Bee Hummingbird](#r60) (**r60**) 2015-02-03
-- [Snowplow 0.9.14](#v0.9.14) (**v0.9.14**) 2014-12-31
-- [Snowplow 0.9.13](#v0.9.13) (**v0.9.13**) 2014-12-01
-- [Snowplow 0.9.12](#v0.9.12) (**v0.9.12**) 2014-11-26
-- [Snowplow 0.9.11](#v0.9.11) (**v0.9.11**) 2014-11-10
-- [Snowplow 0.9.10](#v0.9.10) (**v0.9.10**) 2014-11-06
-- [Snowplow 0.9.9](#v0.9.9) (**v0.9.9**) 2014-10-27
-- [Snowplow 0.9.8](#v0.9.8) (**v0.9.8**) 2014-09-18
-- [Snowplow 0.9.7](#v0.9.7) (**v0.9.7**) 2014-09-02
-- [Snowplow 0.9.6](#v0.9.6) (**v0.9.6**) 2014-07-26
-- [Snowplow 0.9.5](#v0.9.5) (**v0.9.5**) 2014-07-09
-- [Snowplow 0.9.4](#v0.9.4) (**v0.9.4**) 2014-05-30
-- [Snowplow 0.9.3](#v0.9.3) (**v0.9.3**) 2014-05-21
-- [Snowplow 0.9.2](#v0.9.2) (**v0.9.2**) 2014-04-30
-- [Snowplow 0.9.1](#v0.9.1) (**v0.9.1**) 2014-04-11
-- [Snowplow 0.9.0](#v0.9.0) (**v0.9.0**) 2014-02-04
+
+<a name="r119" />
+
+## Snowplow 119 Tycho Magnetic Anomaly Two - Upgrade from R117
+
+- [Github release notes](https://github.com/snowplow/snowplow/releases/tag/r119-tycho-magnetic-anomaly-two)
+- [Blog post](https://thumbs.dreamstime.com/b/coming-soon-sale-poster-vector-eps-image-34818795.jpg)
+
+### Stream Enrich v1.1.3
+
+Docker images available on Docker Hub:
+- [snowplow/stream-enrich-kinesis](https://hub.docker.com/r/snowplow/stream-enrich-kinesis/tags)
+- [snowplow/stream-enrich-kafka](https://hub.docker.com/r/snowplow/stream-enrich-kafka/tags)
+- [snowplow/stream-enrich-nsq](https://hub.docker.com/r/snowplow/stream-enrich-nsq/tags)
+
+An example configuration can be found [here](https://github.com/snowplow/snowplow/blob/stream_enrich/1.1.3/3-enrich/stream-enrich/examples/config.hocon.sample).
+
+The configuration of the referer parser enrichment needs to be updated to become:
+
+```json
+{
+  "schema": "iglu:com.snowplowanalytics.snowplow/referer_parser/jsonschema/2-0-0",
+  "data": {
+    "vendor": "com.snowplowanalytics.snowplow",
+    "name": "referer_parser",
+    "enabled": true,
+    "parameters": {
+      "database": "referers-latest.json",
+      "internalDomains": [
+        "www.subdomain1.snowplowanalytics.com"
+      ],
+      "uri": "https://s3-eu-west-1.amazonaws.com/snowplow-hosted-assets/third-party/referer-parser/"
+    }
+  }
+}
+```
+
+For GCP the URI to use is `gs://sp-referer-parser/third-party/referer-parser`.
+
+### Scala Stream Collector v1.0.1
+
+Docker images available on Docker Hub:
+- [snowplow/scala-stream-collector-kinesis:1.0.1](https://hub.docker.com/layers/snowplow/scala-stream-collector-kinesis/1.0.1/images/sha256-3839e0be14e6095f19cef08e034012789e548243ef225a9809d74d65fdab06b1?context=explore)
+- [snowplow/scala-stream-collector-pubsub:1.0.1](https://hub.docker.com/layers/snowplow/scala-stream-collector-pubsub/1.0.1/images/sha256-644dee3bb98f38bbf11c0f42368cc90185d9cf6e6cb3c05d3f6dc8f388c39c0a?context=explore)
+- [snowplow/scala-stream-collector-kafka:1.0.1](https://hub.docker.com/layers/snowplow/scala-stream-collector-kafka/1.0.1/images/sha256-1b0bdfb01db7886d2fd517bbb95973002187373d41b26133969478021b641a1b?context=explore)
+- [snowplow/scala-stream-collector-nsq:1.0.1](https://hub.docker.com/layers/snowplow/scala-stream-collector-nsq/1.0.1/images/sha256-c5df16768916bbd0c3a1274001afae5b0492a25f7b129b3a479e51b0944aa6a7?context=explore)
+- [snowplow/scala-stream-collector-stdout:1.0.1](https://hub.docker.com/layers/snowplow/scala-stream-collector-stdout/1.0.1/images/sha256-888b2e88b5d7cbe5d4acbf58ebe6ac6dedcb26ad8be5330f7b8b27da4aaff317?context=explore)
+
+An example configuration can be found [here](https://github.com/snowplow/snowplow/blob/scala_stream_collector/1.0.1/2-collectors/scala-stream-collector/examples/config.hocon.sample).
+
+When using it with `PubSub`, the configuration lines
+
+```hocon
+sink {
+  enabled = googlepubsub
+```
+
+need to become
+
+```hocon
+sink {
+  enabled = google-pub-sub
+```
+
+### Beam Enrich v1.2.3
+
+Available on [Docker Hub](https://hub.docker.com/r/snowplow/beam-enrich/tags).
+
+### EmrEtlRunner v0.37.0
+
+Available on our [Bintray](http://snowplow.bintray.com/snowplow-generic/snowplow_emr_r119_tycho_magnetic_anomaly_two.zip).
+
+The config doesn't change.
+
+### S3 loader v0.7.0
+
+Available on [Docker Hub](https://hub.docker.com/layers/snowplow/snowplow-s3-loader/0.7.0/images/sha256-50611c6cf3790ced4e433529eb4106f341d524a04a3cf1134bab70784c143755?context=explore).
+
+An example configuration can be found [here](https://github.com/snowplow/snowplow-s3-loader/blob/0.7.0/examples/config.hocon.sample).
+
+This version brings the possibility to partition the events on S3:
+- by date with [dateFormat](https://github.com/snowplow/snowplow-s3-loader/blob/0.7.0/examples/config.hocon.sample#L94)
+- by type with [partitionedBucket](https://github.com/snowplow/snowplow-s3-loader/blob/0.7.0/examples/config.hocon.sample#L90) in case of Self-Describing JSONs
+
+For instance with partitioning a `SchemaViolations` bad row could be written to this path on s3: `s3://bad-row-bucket/partitioned/com.snowplowanalytics.snowplow.badrows.schema_violations/`.
+
+### Google Cloud Storage loader v0.3.1
+
+Available on our Bintray as a [Docker image](http://snowplow.bintray.com/registry/snowplow/snowplow-google-cloud-storage-loader/0.3.1/) or [zipped](https://bintray.com/snowplow/snowplow-generic/snowplow-google-cloud-storage-loader/0.3.1#files).
+
+Like for s3 loader it's possible to partition data by type with in case of Self-Describing JSONs, with `--partitionedOuptutDirectory=`.
+
+Full list of parameters [here](https://github.com/snowplow-incubator/snowplow-google-cloud-storage-loader#running).
+
+### ElasticSearch loader v0.12.1
+
+Available on our Bintray as a [Docker image](http://snowplow.bintray.com/registry/snowplow/elasticsearch-loader/0.12.1/) or [zipped](https://bintray.com/snowplow/snowplow-generic/snowplow-elasticsearch-loader/0.12.1#files).
+
+An example configuration can be found [here](https://github.com/snowplow/snowplow-elasticsearch-loader/blob/0.12.1/examples/config.hocon.sample).
+
+The only change is that parameter `clusterType` got renamed `documentType`.
+
+<a name="r118" />
+
+## Snowplow 118 Morgantina
+
+### Assets
+
+The release candidate of Beam Enrich can be found on [Docker Hub](https://hub.docker.com/r/snowplow/beam-enrich/tags) with tag `1.0.0`.
+
+The release candidate of Stream Enrich can be found on [Docker Hub](https://hub.docker.com/r/snowplow/stream-enrich-kinesis/tags) with tag `1.0.0`.
+
+The release candidate of Scala Stream Collector can be found on [Docker Hub](https://hub.docker.com/r/snowplow/scala-stream-collector-kinesis/tags) with tag `1.0.0`.
+
+### Configuration
+
+Although there has been a lot of refactoring in this release, the configuration almost didn't change.
+
+#### Enrich
+
+For the enrichments, only the config of the referer parser enrichment needs to be updated to become:
+
+```json
+{
+  "schema": "iglu:com.snowplowanalytics.snowplow/referer_parser/jsonschema/2-0-0",
+  "data": {
+    "vendor": "com.snowplowanalytics.snowplow",
+    "name": "referer_parser",
+    "enabled": true,
+    "parameters": {
+      "database": "referers-latest.json",
+      "internalDomains": [
+        "www.subdomain1.snowplowanalytics.com"
+      ],
+      "uri": "https://s3-eu-west-1.amazonaws.com/snowplow-hosted-assets/third-party/referer-parser/"
+    }
+  }
+}
+```
+
+For GCP the uri to use is `gs://sp-referer-parser/third-party/referer-parser`.
+
+#### Scala Stream Collector
+
+The environment variable `AWS_CBOR_DISABLE` or the JAVA option `-Dcom.amazonaws.sdk.disableCbor` now needs to be set when running the Docker image of the collector.
+
+Following an upgrade of the [library](https://github.com/pureconfig/pureconfig) used to parse the configuration of Scala Stream Collector, when using it with `PubSub`, the configuration lines
+
+```hocon
+sink {
+  enabled = googlepubsub
+```
+
+need to become
+
+```hocon
+sink {
+  enabled = google-pub-sub
+```
+
+#### ES loader
+In order to insert the new format of bad rows into ElasticSearch, [this line](https://github.com/snowplow/snowplow-elasticsearch-loader/blob/develop/examples/config.hocon.sample#L43) needs to be set to `plain-json` (waiting for ES loader update).
+
+<a name="r117" />
+
+## Snowplow 117 Biskupin
+
+### TLS port binding and certificate
+
+A new version of the Scala Stream Collector can be found on [our Docker Hub repository](https://hub.docker.com/r/snowplow/scala-stream-collector-kinesis/tags) under `0.17.0` tag.
+
+For example to start up an ssl-enabled, auto-upgrade server, following config can be used, collector configuration should contain:
+```
+ssl {
+  enable = true
+  redirect = true
+  port = 443
+}
+```
+However, this configuration will use environment-defined JVM-attached certificates. In order to override the default behaviour and use a custom certificate, the low-level section can be defined as (akka config section):
+```
+ssl-config {
+  keyManager = {
+    stores = [
+      {type = "PKCS12", classpath = false, path = ${CERT_FILE}, password = "pass" }
+    ]
+  }
+}
+```
+
+### IPv6 anonymization
+
+A new version of the Snowplow Common Enrich can be found on [Maven repository](https://mvnrepository.com/artifact/com.snowplowanalytics/snowplow-common-enrich_2.11/0.38.0)
+
+The schema for the configuration of the enrichment has been updated to version `1-0-1`:
+
+```json
+{
+	"schema": "iglu:com.snowplowanalytics.snowplow/anon_ip/jsonschema/1-0-1",
+	"data": {
+		"name": "anon_ip",
+		"vendor": "com.snowplowanalytics.snowplow",
+		"enabled": true,
+		"parameters": {
+			"anonOctets": 1,
+			"anonSegments": 1
+		}
+	}
+}
+```
+
+### Additional event fingerprint hashing methods
+
+A new version of the Snowplow Common Enrich can be found on [Maven repository](https://mvnrepository.com/artifact/com.snowplowanalytics/snowplow-common-enrich_2.11/0.38.0)
+
+
+The schema for the configuration of the enrichment has been updated to version `1-0-1`:
+
+```json
+{
+  "schema": "iglu:com.snowplowanalytics.snowplow/event_fingerprint_config/jsonschema/1-0-1",
+  "data": {
+    "name": "event_fingerprint_config",
+    "vendor": "com.snowplowanalytics.snowplow",
+    "enabled": true,
+    "parameters": {
+      "excludeParameters": ["cv", "eid", "nuid", "stm"],
+      "hashAlgorithm": "SHA1"
+    }
+  }
+}
+```
+
+### Support to the spot market for core instances
+
+A new version of the EmrEtl Runner can be found on [our Bintray repository](https://bintray.com/snowplow/snowplow-generic/snowplow) under `r117-biskupin` version.
+
+In order to enable spot instances, add a `core_instance_bid` setting to your [`config.yml`](https://github.com/snowplow/snowplow/blob/r117-biskupin/3-enrich/emr-etl-runner/config/config.yml.sample) file. This setting specifies a bid for an hour of EC2 spot instance in USD.
+
+```yaml
+aws:
+  emr:
+    jobflow:
+      core_instance_bid: 0.3
+```
+
+### Beam Enrich 
+
+A new version of the Beam Enrich can be found on [our Docker Hub repository](https://hub.docker.com/r/snowplow/beam-enrich/tags) under `0.4.0` tag.
+
+It contains the newest Snowplow Common Enrich.
+
+### Stream Enrich 
+
+A new version of the Stream Enrich can be found on [our Docker Hub repository](https://hub.docker.com/r/snowplow/stream-enrich-kinesis/tags) under `0.22.0` tag.
+
+It contains the newest Snowplow Common Enrich.
+
+### Spark Enrich
+
+A new version of the Spark Enrich can be used by setting it in your EmrEtlRunner configuration:
+
+```yaml
+enrich:
+  version:
+    spark_enrich: 1.19.0
+```
+
+or directly make use of the new Spark Enrich available at:
+
+[s3://snowplow-hosted-assets/3-enrich/spark-enrich/snowplow-spark-enrich-1.18.0.jar](d2io1hx8u877l0.cloudfront.net/3-enrich/spark-enrich/snowplow-spark-enrich-1.19.0.jar).
+
+It contains the newest Snowplow Common Enrich.
+
+### Read more
+
+* [R117 Blog Post](https://snowplowanalytics.com/blog/2019/12/03/snowplow-r117-biskupin/)
+* [R117 Release Notes](https://github.com/snowplow/snowplow/releases/tag/r117-biskupin)
+
+<a name="r116" />
+
+## Snowplow 116 Madara Rider
+
+This release focuses on adding new features to the *Scala Stream Collector*, including the ability to set first-party cookies server-side on multiple domains and a to use custom path mappings.
+
+It also includes an update to *EmrEtlRunner*, to add support for shredded data in `tsv` format.
+
+### Scala Stream Collector
+
+A new version of the Scala Stream Collector can be found on [our Bintray](https://bintray.com/snowplow/snowplow-generic/snowplow-scala-stream-collector/0.16.0#files).
+
+You can also find the images on Docker Hub:
+- [Kinesis](https://hub.docker.com/r/snowplow/scala-stream-collector-kinesis)
+- [Pub/Sub](https://hub.docker.com/r/snowplow/scala-stream-collector-pubsub)
+- [Kafka](https://hub.docker.com/r/snowplow/scala-stream-collector-kafka)
+- [NSQ](https://hub.docker.com/r/snowplow/scala-stream-collector-nsq)
+
+To make use of the new features, you'll need to update your configuration as follows:
+
+- Add a `collector.paths` section if you want to provide custom path mappings:
+
+```hocon
+paths {
+  "/com.acme/track" = "/com.snowplowanalytics.snowplow/tp2" # for tracker protocol 2 requests
+  "/com.acme/redirect" = "/r/tp2"                           # for redirect requests
+  "/com.acme/iglu" = "/com.snowplowanalytics.iglu/v1"       # for Iglu webhook requests
+}
+```
+
+- In `collector.cookie` there is no longer a `domain` setting. Instead, you can provide a list of `domains` to be used and / or a `fallbackDomain` in case none of the origin domains matches the ones you specified:
+
+```hocon
+domains = [
+  "acme.com"
+  "acme.net"
+]
+
+fallbackDomain = "roadrunner.com" # no leading dot
+```
+
+If you don't wish to use multiple domains and want to preserve the previous behaviour, leave `domains` empty and specify a `fallbackDomain` with the same value as `collector.cookie.domain` from your previous configuration (but leave out any leading dots).
+
+Both `domains` and `fallbackDomain` are optional settings, just like `domain` is an optional setting in earlier versions.
+
+- Another addition to `collector.cookie` are controls for extra directives to be passed in the `Set-Cookie` response header.
+
+```hocon
+secure = false    # set to true if you want to enforce secure connections
+httpOnly = false  # set to true if you want to make the cookie inaccessible to non-HTTP requests
+sameSite = "None" # or `Lax`, or `Strict`. This is an optional parameter.
+```
+
+### Read more
+
+* [R116 Blog Post](https://snowplowanalytics.com/blog/2019/09/12/snowplow-r116-madara-rider/)
+* [R116 Release Notes](https://github.com/snowplow/snowplow/releases/tag/r116-madara-rider)
+
+<a name="r115" />
+
+## Snowplow 115 Sigiriya
+
+This release includes 2 updates for *EmrEtlRunner*, one bug fix and one to improve its reliability.
+
+It also includes an update to *Event Manifest Populator*, so that it can read the files containing the events produced by *stream-enrich*.
+
+### EmrEtlRunner
+
+The latest version of *EmrEtlRunner* is available on our Bintray [here](http://dl.bintray.com/snowplow/snowplow-generic/snowplow_emr_r115_sigiriya.zip).
+
+<a name="r114" />
+
+## Snowplow 114 Polonnaruwa
+
+This release includes a number of new features and updates, most of which live in
+Scala Common Enrich. Mainly, a new user agent enrichment has been added, as well as the possibility to use a remote adapter.
+
+### Upgrading your enrichment platform
+
+If you are a GCP pipeline user, a new Beam Enrich can be found on Bintray:
+- as [a ZIP archive](https://bintray.com/snowplow/snowplow-generic/snowplow-beam-enrich/0.3.0#files)
+- as [a Docker image](https://bintray.com/snowplow/registry/snowplow%3Abeam-enrich)
+
+If you are a Kinesis or Kafka pipeline user, a new Stream Enrich can be found on
+[Bintray](https://bintray.com/snowplow/snowplow-generic/snowplow-stream-enrich/0.21.0#files).
+
+Finally, if you are a batch pipeline user, a new Spark Enrich can be used by setting the new version
+in your EmrEtlRunner configuration:
+
+```yaml
+enrich:
+  version:
+    spark_enrich: 1.18.0 # WAS 1.17.0
+```
+
+or directly make use of the new Spark Enrich available at:
+
+`s3://snowplow-hosted-assets/3-enrich/spark-enrich/snowplow-spark-enrich-1.18.0.jar`
+
+A new version of EmrEtlRunner is also available in
+[our Bintray](http://dl.bintray.com/snowplow/snowplow-generic/snowplow_emr_r114_polonnaruwa.zip).
+
+### Using YAUAA enrichment
+
+[[/images/warning.png]] | This enrichment is based on in-memory HashMaps and require roughly 400 MB of RAM (see [here](https://yauaa.basjes.nl/README-MemoryUsage.html)).
+---|:---
+
+To use new YAUAA enrichment, add `yauaa_enrichment_config.json` to the folder with configuration files for enrichments, with the following content:
+```json
+{
+    "schema": "iglu:com.snowplowanalytics.snowplow.enrichments/yauaa_enrichment_config/jsonschema/1-0-0",
+    "data": {
+        "enabled": true,
+        "vendor": "com.snowplowanalytics.snowplow.enrichments",
+        "name": "yauaa_enrichment_config"
+    }
+}
+```
+
+More information about this enrichment can be found on the [dedicated wiki page](https://github.com/snowplow/snowplow/wiki/YAUAA-enrichment).
+
+### Read more
+
+* [R114 Blog Post](https://snowplowanalytics.com/blog/2019/05/20/snowplow-r114-polonnaruwa-enrichments/)
+* [R114 Release Notes](https://github.com/snowplow/snowplow/releases/tag/r114-polonnaruwa)
+
+<a name="r113" />
+
+## Snowplow 113 Filitosa
+
+This release focuses on improvements to the Scala Stream Collector as well as new features for Scala Common Enrich such as HubSpot webhook integration and `POST` support in the API request enrichment.
+
+### Upgrading the Scala Stream Collector
+
+A new version of the Scala Stream Collector incorporating the changes discussed above can be found
+on [our Bintray](https://bintray.com/snowplow/snowplow-generic/snowplow-scala-stream-collector/0.15.0#files).
+
+To make use of this new version, you’ll need to amend your configuration in the following ways:
+
+- Add a `collector.cors` section to specify the `Access-Control-Max-Age` duration:
+
+```hocon
+cors {
+  accessControlMaxAge = 5 seconds # -1 seconds disables the cache
+}
+```
+
+- Add a `collector.prometheusMetrics` section:
+
+```hocon
+prometheusMetrics {
+  enabled = false
+  durationBuckets = [0.1, 3, 10] # optional buckets by which to group by the `http_request_duration_seconds` metric
+}
+```
+
+- Modify the `collector.doNotTrackCookie` section if you want to make use of a regex:
+
+```hocon
+doNotTrackCookie {
+  enabled = true
+  name = cookie-name
+  value = ".+cookie-value.+"
+}
+```
+
+- Add the optional `collector.streams.sink.producerConf` if you want to specify additional Kafka
+producer configuration:
+
+```hocon
+producerConf {
+  acks = all
+}
+```
+
+This also holds true for Stream Enrich `enrich.streams.sourceSink.{producerConf, consumerConf}`.
+
+A full example configuration can be found in [the repository][config-ssc].
+
+### Upgrading your enrichment platform
+
+If you are a GCP pipeline user, a new Beam Enrich can be found on Bintray:
+- as [a ZIP archive](https://bintray.com/snowplow/snowplow-generic/snowplow-beam-enrich/0.2.0#files)
+- as [a Docker image](https://bintray.com/snowplow/registry/snowplow%3Abeam-enrich)
+
+If you are a Kinesis or Kafka pipeline user, a new Stream Enrich can be found on
+[Bintray](https://bintray.com/snowplow/snowplow-generic/snowplow-stream-enrich/0.20.0#files).
+
+Finally, if you are a batch pipeline user, a new Spark Enrich can be used by setting the new version
+in your EmrEtlRunner configuration:
+
+```yaml
+enrich:
+  version:
+    spark_enrich: 1.17.0 # WAS 1.16.0
+```
+
+or directly make use of the new Spark Enrich available at:
+
+`s3://snowplow-hosted-assets/3-enrich/spark-enrich/snowplow-spark-enrich-1.17.0.jar`
+
+A new version of EmrEtlRunner is also available in
+[our Bintray](http://dl.bintray.com/snowplow/snowplow-generic/snowplow_emr_r113_filitosa.zip).
+
+### Read more
+
+* [R113 Blog Post](https://snowplowanalytics.com/blog/2019/03/06/snowplow-r113-filitosa-real-time-pipeline-improvements/)
+* [R113 Release Notes](https://github.com/snowplow/snowplow/releases/tag/r113-filitosa)
+
+<a name="r112" />
+
+## Snowplow 112 Baalbek
+
+This release focuses on reliability improvements for the batch pipeline. It also itroduces support for persistent EMR cluster.
+
+### EmrEtlRunner
+
+The latest version of the *EmrEtlRunner* is available from our Bintray [here](http://dl.bintray.com/snowplow/snowplow-generic/snowplow_emr_r112_baalbek.zip).
+
+#### Updating config.yml
+
+A settings is needed to enable or disable compaction of the output of the shred job.
+
+```yaml
+aws:
+  s3:
+    consolidate_shredded_output: false
+```
+
+If you're not making use of any enrichment and contexts, you'll need to disable this setting.
+
+For a complete example, see our sample [`config.yml`](https://github.com/snowplow/snowplow/blob/r112-baalbek/3-enrich/emr-etl-runner/config/config.yml.sample) template.
+
+### Clojure Collector
+
+The new Clojure Collector is stored in S3 at:
+`s3://snowplow-hosted-assets/2-collectors/clojure-collector/clojure-collector-2.1.3-standalone.war`.
+
+### Read more
+
+* [R112 Blog Post](https://snowplowanalytics.com/blog/2019/02/20/snowplow-r112-baalbek-batch-pipeline-reliability-improvements/)
+* [R112 Release Notes](https://github.com/snowplow/snowplow/releases/tag/r112-baalbek)
+
+<a name="r111" />
+
+## Snowplow 111 Selinunte
+
+This small release adds CORS-related headers to POST requests as a follow-up of R110 which added
+them to OPTIONS requests.
+
+### Clojure Collector
+
+The new Clojure Collector is stored in S3 at:
+`s3://snowplow-hosted-assets/2-collectors/clojure-collector/clojure-collector-2.1.2-standalone.war`.
+
+### Read more
+
+* [R111 Blog Post](https://snowplowanalytics.com/blog/2018/10/02/snowplow-r111-selinunte-clojure-collector-bug-fix/)
+* [R111 Release Notes](https://github.com/snowplow/snowplow/releases/tag/r111-selinunte)
+
+<a name="r110" />
+
+## Snowplow 110 Valle dei Templi
+
+This release brings a new enrichment platform for Google Cloud Platform: Beam Enrich as well as a
+couple of bugfixes.
+
+### Beam Enrich
+
+Beam Enrich is the latest enrichment platform released by Snowplow, it runs on
+[Google Cloud Dataflow](https://cloud.google.com/dataflow/).
+
+To know more, check out the following resources:
+
+- https://github.com/snowplow/snowplow/wiki/Beam-Enrich
+- https://github.com/snowplow/snowplow/wiki/setting-up-beam-enrich
+- https://github.com/snowplow/snowplow/tree/master/3-enrich/beam-enrich
+
+### Stream Enrich
+
+The new version of Stream Enrich can be found in our Bintray
+[here](https://bintray.com/snowplow/snowplow-generic/snowplow-stream-enrich/0.19.1#files).
+
+It incorporates a fix for users of the PII enrichment.
+
+### Clojure Collector
+
+The new Clojure Collector is stored in S3 at:
+`s3://snowplow-hosted-assets/2-collectors/clojure-collector/clojure-collector-2.1.1-standalone.war`.
+
+It incorporates a fix for CORS requests.
+
+### Read more
+
+* [R110 Blog Post](https://snowplowanalytics.com/blog/2018/09/12/snowplow-r110-valle-dei-templi-introduces-real-time-enrichments-on-gcp)
+* [R110 Release Notes](https://github.com/snowplow/snowplow/releases/tag/r110-valle-dei-templi)
 
 <a name="r109" />
 
@@ -275,7 +847,7 @@ or directly make use of the new Spark Enrich available at:
 This release adds further capabilities to the PII Pseudonymization Enrichment to *both* stream and batch enrich. Specifically, it adds the
 capability to emit a stream of events which contain the original along with the modified value. The PII
 transformation event also contains information about the field and the parent event (the event whence this
-PII event originated). 
+PII event originated).
 
 ### Upgrading Spark Enrich
 
@@ -2528,789 +3100,6 @@ We are steadily moving over to Bintray for hosting binaries and artifacts which 
 
 * [R60 Blog Post](http://snowplowanalytics.com/blog/2015/02/03/snowplow-60-bee-hummingbird-released/)
 * [R60 Release Notes](https://github.com/snowplow/snowplow/releases/tag/r60-bee-hummingbird)
-
-<a name="v0.9.14" />
-
-## Snowplow 0.9.14
-
-This release contains a variety of important bug fixes, plus support for three new event streams which can be loaded into your Snowplow event warehouse and unified log:
-
-- Mandrill - for tracking email and email-related events delivered by [Mandrill](https://mandrill.com/)
-- PagerDuty - for tracking incidents generated by [PagerDuty](http://www.pagerduty.com/)
-- Pingdom - for tracking site outages detected by [Pingdom](https://www.pingdom.com/)
-
-### Upgrade steps
-
-#### EmrEtlRunner
-
-You need to update EmrEtlRunner to the code **0.10.0** on GitHub:
-
-```sh
-$ git clone git://github.com/snowplow/snowplow.git
-$ git checkout 0.9.14
-$ cd snowplow/3-enrich/emr-etl-runner
-$ bundle install --deployment
-$ cd ../../4-storage/storage-loader
-$ bundle install --deployment
-```
-
-#### Configuration file
-
-This release bumps the Hadoop Enrichment process to version 0.11.0 and the Hadoop Shredding process to version 0.3.0.
-
-In your EmrEtlRunner's `config.yml` file, update your hadoop_enrich and hadoop_shred jobs' versions like so:
-
-```
-  :versions:
-    :hadoop_enrich: 0.11.0 # WAS 0.10.1
-    :hadoop_shred: 0.3.0 # WAS 0.2.1
-```
-
-For a complete example, see our sample [`config.yml`](https://github.com/snowplow/snowplow/blob/0.9.14/3-enrich/emr-etl-runner/config/config.yml.sample) template.
-
-#### Clojure Collector
-
-This release bumps the Clojure Collector to version 0.9.1.
-
-To upgrade to this release:
-
-1. Download the new warfile by right-clicking on [this link](http://s3-eu-west-1.amazonaws.com/snowplow-hosted-assets/2-collectors/clojure-collector/clojure-collector-0.9.1-standalone.war) and selecting "Save As…"
-2. Log in to your Amazon Elastic Beanstalk console
-3. Browse to your Clojure Collector’s application
-4. Click the "Upload New Version" and upload your warfile
-
-#### CloudFront Collector
-
-You can find the new pixel in our GitHub repository as `2-collectors/cloudfront-collector/static/i` - upload this to S3, overwriting your existing pixel.
-
-Remember to invalidate the pixel in your CloudFront distribution.
-
-#### Redshift
-
-Make sure to deploy Redshift tables for any of the new webhooks that you plan on ingesting into Snowplow. You can find the Redshift table deployment instructions on the corresponding webhook setup wiki pages:
-
-- [Mandrill webhook Redshift setup](https://github.com/snowplow/snowplow/wiki/Mandrill-webhook-setup)
-- [Pingdom webhook Redshift setup](https://github.com/snowplow/snowplow/wiki/Pingdom-webhook-setup)
-- [PagerDuty webhook Redshift setup](https://github.com/snowplow/snowplow/wiki/Pagerduty-webhook-setup)
-
-### Read more
-
-* [v0.9.14 Blog Post](http://snowplowanalytics.com/blog/2014/12/31/snowplow-0.9.14-released-with-additional-webhooks/)
-* [v0.9.14 Release Notes](https://github.com/snowplow/snowplow/releases/tag/0.9.14)
-
-<a name="v0.9.13" />
-
-## Snowplow 0.9.13
-
-This release is fixing two bugs found in the [previous](#v0.9.12) release:
-
-1. Safer URI parsing
-2. Dependency conflict with the version of Specs2 in Kinesis Enrich
-
-### Upgrade steps
-
-This release bumps Common Enrich to 0.9.1, Hadoop Enrich to version [0.10.1](s3://snowplow-hosted-assets/3-enrich/hadoop-etl/snowplow-hadoop-etl-0.10.1.jar), and Kinesis Enrich to [0.2.1](s3://snowplow-hosted-assets/3-enrich/scala-kinesis-enrich/snowplow-kinesis-enrich-0.2.1) with the latter two publically available on S3.
-
-In your EmrEtlRunner's `config.yml` file, update your Hadoop enrich job's version to 0.10.1:
-
-```
-  :versions:
-    :hadoop_enrich: 0.10.1
-```
-
-For a complete example, see our sample [`config.yml`](https://github.com/snowplow/snowplow/blob/0.9.13/3-enrich/emr-etl-runner/config/config.yml.sample) template.
-
-### Read more
-
-* [v0.9.13 Blog Post](http://snowplowanalytics.com/blog/2014/12/01/snowplow-0.9.13-released-with-important-bug-fixes/)
-* [v0.9.13 Release Notes](https://github.com/snowplow/snowplow/releases/tag/0.9.13)
-
-<a name="v0.9.12" />
-
-## Snowplow 0.9.12
-
-This release significantly improves and extends our Kinesis support. The major new feature is our all new Kinesis Elasticsearch Sink, which streams event data from Kinesis into Elasticsearch in real-time. The data is then available to power real-time dashboards and analysis (e.g. using Kibana).
-
-In addition to enabling real-time loading of data into Elasticsearch, we have made a number of other improvements to the real-time flow:
-
-1. Bad rows of data are now loaded into a dedicated bad rows stream in Kinesis
-2. The real-time flow now runs the latest version of Scala Common Enrich, making it possible to employ the same configurable enrichments in the real-time flow that are currently available in the batch flow.
-
-This release also makes some improvements to Snowplow Common Enrich and Hadoop Enrich which should be invaluable for users of our batch-based event pipeline.
-
-### Upgrade steps
-
-#### Kinesis pipeline
-
-There are several changes you need to make to move to the new versions of the Scala Stream Collector and Scala Kinesis Enrich:
-
-- You must provide a "region" field (with a value like “us-east-1”) in the configuration files
-- You must provide a "resolver" field in the Scala Kinesis Enrich containing the data used to configure the Iglu resolver
-- If you run Scala Kinesis Enrich without the -enrichments option, the IP anonymization enrichment and the IP address lookup enrichment will not run automatically
-
-New templates for the two configuration files can be found on GitHub (you will need to edit the AWS credentials and the stream names):
-
-- [Scala Stream Collector configuration](https://github.com/snowplow/snowplow/blob/67ae2602c1d2e67fcd2824ed8c880de78e7c7916/2-collectors/scala-stream-collector/src/main/resources/config.hocon.sample)
-- [Scala Kinesis Enrich configuration](https://github.com/snowplow/snowplow/blob/dbaaff2bd914b5eb9248d0ecd3d9d2c3ee6eaa16/3-enrich/scala-kinesis-enrich/src/main/resources/config.hocon.sample)
-
-And a sample enrichment directory containing sensible configuration JSONs can be found [here](https://github.com/snowplow/snowplow/tree/master/3-enrich/config/enrichments).
-
-#### Hadoop pipeline
-
-This release bumps the Hadoop Enrichment process to version 0.10.0.
-
-In your EmrEtlRunner's `config.yml` file, update your Hadoop enrich job's version to 0.10.0, like so:
-
-```
-  :versions:
-    :hadoop_enrich: 0.10.0 # WAS 0.9.0
-```
-
-For a complete example, see our sample [`config.yml`](https://github.com/snowplow/snowplow/blob/0.9.12/3-enrich/emr-etl-runner/config/config.yml.sample) template.
-
-### Read more
-
-* [v0.9.12 Blog Post](http://snowplowanalytics.com/blog/2014/11/26/snowplow-0.9.12-released-with-real-time-load-into-elasticsearch-beta/)
-* [v0.9.12 Release Notes](https://github.com/snowplow/snowplow/releases/tag/0.9.12)
-
-<a name="v0.9.11" />
-
-## Snowplow 0.9.11
-
-For the first time, you can now use Snowplow to collect, store and analyze event streams generated by supported third-party software.
-
-Many Software-as-a-Service vendors publish their own internal event streams for customers to consume - these event stream APIs are often referred to as "webhooks", sometimes as "streaming APIs", "postbacks" or "HTTP response APIs". Snowplow 0.9.11 adds first-class support for an initial set of these third-party webhooks.
-
-For our initial 0.9.11 release we are adding support for three different webhook sources:
-
-- MailChimp - for tracking email and email-related events delivered by [MailChimp](http://mailchimp.com/)
-- CallRail - for tracking completed telephone calls recorded by [CallRail](http://www.callrail.com/)
-- Iglu - for tracking [Iglu](https://github.com/snowplow/iglu)-compatible self-describing events, enabling you to use schema-less webhook APIs such as [AD-X Tracking](http://adxtracking.com/)
-
-### Upgrade steps
-
-#### Configuration file
-
-This release bumps the Hadoop Enrichment process to version 0.9.0.
-
-In your EmrEtlRunner's `config.yml` file, update your Hadoop enrich job's version to 0.9.0, like so:
-
-```
-  :versions:
-    :hadoop_enrich: 0.9.0 # WAS 0.8.0
-```
-
-For a complete example, see our sample [`config.yml`](https://github.com/snowplow/snowplow/blob/0.9.11/3-enrich/emr-etl-runner/config/config.yml.sample) template.
-
-#### Clojure Collector
-
-This release bumps the Clojure Collector to version 0.9.0.
-
-To upgrade to this release:
-
-1. Download the new warfile by right-clicking on [this link](http://s3-eu-west-1.amazonaws.com/snowplow-hosted-assets/2-collectors/clojure-collector/clojure-collector-0.9.0-standalone.war) and selecting "Save As…"
-2. Log in to your Amazon Elastic Beanstalk console
-3. Browse to your Clojure Collector's application
-4. Click the “Upload New Version” and upload your warfile
-
-#### Redshift
-
-If you have installed the `com_snowplowanalytics_snowplow_change_form_1` table following the [0.9.10](#v0.9.10) release, then please upgrade it by using the upgrade script, [`migrate_change_form_1_r1_to_r2.sql`](https://github.com/snowplow/iglu-central/blob/master/sql/com.snowplowanalytics.snowplow/migrate_change_form_1_r1_to_r2.sql).
-
-Also, make sure to deploy Redshift tables for any webhooks you plan on ingesting into Snowplow. You can find the Redshift table deployment instructions on the corresponding webhook setup wiki pages:
-
-- [MailChimp webhook Redshift setup](https://github.com/snowplow/snowplow/wiki/MailChimp-webhook-setup#22-redshift)
-- [CallRail webhook Redshift setup](https://github.com/snowplow/snowplow/wiki/CallRail-webhook-setup#22-redshift)
-- [Iglu webhook Redshift setup](https://github.com/snowplow/snowplow/wiki/Iglu-webhook-setup#22-redshift)
-
-### Read more
-
-* [v0.9.11 Blog Post](http://snowplowanalytics.com/blog/2014/11/10/snowplow-0.9.11-released-with-webhook-support/)
-* [v0.9.11 Release Notes](https://github.com/snowplow/snowplow/releases/tag/0.9.11)
-
-<a name="v0.9.10" />
-
-## Snowplow 0.9.10
-
-This is a minimalistic release designed to support the new events and context of the Snowplow JavaScript Tracker v2.1.1.
-
-This release is primarily targeted at Snowplow users of Amazon Redshift who are upgrading to the Snowplow JavaScript Tracker (v2.1.0+).
-
-### Upgrade steps
-
-You will need to deploy the tables for any new events/context you want to support into your Amazon Redshift database. Make sure to deploy these into the same schema as your `events` table resides in.
-
-You can find all Redshift table definitions in our GitHub repository under [`4-storage/redshift-storage/sql`](https://github.com/snowplow/iglu-central/tree/master/sql).
-
-The StorageLoader will automatically pick up the new JSON Paths files - you do not have need to deploy these.
-
-### Read more
-
-* [v0.9.10 Blog Post](http://snowplowanalytics.com/blog/2014/11/06/snowplow-0.9.10-released-for-js-tracker-2.1.0-support/)
-* [v0.9.10 Release Notes](https://github.com/snowplow/snowplow/releases/tag/0.9.10)
-
-<a name="v0.9.9" />
-
-## Snowplow 0.9.9
-
-This is primarily a comprehensive bug fix release, although it also adds the new `campaign_attribution` enrichment to our enrichment registry.
-
-### Upgrade steps
-
-#### EmrEtlRunner and StorageLoader
-
-You need to update EmrEtlRunner and StorageLoader to the code 0.9.2 and 0.3.3 respectively on GitHub:
-
-```sh
-$ git clone git://github.com/snowplow/snowplow.git
-$ git checkout 0.9.9
-$ cd snowplow/3-enrich/emr-etl-runner
-$ bundle install --deployment
-$ cd ../../4-storage/storage-loader
-$ bundle install --deployment
-```
-
-#### Configuration file
-
-This release bumps the Hadoop Enrichment process to version 0.8.0.
-
-In your EmrEtlRunner's `config.yml` file, update your Hadoop enrich job’s version to 0.8.0, like so:
-
-```
-  :versions:
-    :hadoop_enrich: 0.8.0 # WAS 0.7.0
-```
-
-For a complete example, see our sample [`config.yml`](https://github.com/snowplow/snowplow/blob/0.9.9/3-enrich/emr-etl-runner/config/config.yml.sample) template.
-
-#### Campaign attribution
-
-*If you upgrade Hadoop Enrich to version 0.8.0 as above, you **must** also follow these steps, or else campaign attribution will be disabled.*
-
-To use the new enrichment, add a "campaign_attribution.json" file containing a `campaign_attribution` enrichment JSON to your enrichments directory. Note that the previously automatic behaviour of populating the `mkt_` fields based on the `utm_` querystring fields no longer occurs by default. To reproduce it you **must** use the [Google-like manual tagging configuration](https://github.com/snowplow/snowplow/blob/master/3-enrich/config/enrichments/campaign_attribution.json).
-
-#### Clojure Collector
-
-This release bumps the Clojure Collector to version 0.8.0.
-
-To upgrade to this release:
-
-1. Download the new warfile by right-clicking on [this link](http://s3-eu-west-1.amazonaws.com/snowplow-hosted-assets/2-collectors/clojure-collector/clojure-collector-0.8.0-standalone.war) and selecting "Save As…"
-2. Log in to your Amazon Elastic Beanstalk console
-3. Browse to your Clojure Collector's application
-4. Click the "Upload New Version" and upload your warfile
-
-### Read more
-
-* [v0.9.9 Blog Post](http://snowplowanalytics.com/blog/2014/10/27/snowplow-0.9.9-released-with-campaign-attribution-enrichment/)
-* [v0.9.9 Release Notes](https://github.com/snowplow/snowplow/releases/tag/0.9.9)
-
-<a name="v0.9.8" />
-
-## Snowplow 0.9.8
-
-With this release, we are adding event analytics support for iOS and Android applications. Mobile event analytics is a major step in Snowplow’s journey from a web analytics tool to a general-purpose event analytics platform.
-
-Adding mobile support for Snowplow is really a few different releases:
-
-- Snowplow 0.9.8, which adds POST support to our Clojure Collector and upgrades our Enrichment process to support POST payloads containing multiple events
-- A new event tracker for iOS, see today’s accompanying [iOS Tracker blog post](http://snowplowanalytics.com/blog/2014/09/17/snowplow-ios-tracker-0.1.1-released/)
-- A new event tracker for Android, see today’s accompanying [Android Tracker blog post](http://snowplowanalytics.com/blog/2014/09/17/snowplow-android-tracker-0.1.1-released/)
-- New mobile-specific JSON Schemas available in Iglu Central, [mobile_context](http://www.iglucentral.com/schemas/com.snowplowanalytics.snowplow/mobile_context/jsonschema/1-0-0) and [geolocation_context](http://www.iglucentral.com/schemas/com.snowplowanalytics.snowplow/geolocation_context/jsonschema/1-0-0)
-
-### Upgrade steps
-
-#### Configuration file
-
-This release bumps the Hadoop Enrichment process to version 0.7.0.
-
-In your EmrEtlRunner's `config.yml` file, update your Hadoop enrich job's version to 0.7.0, like so:
-
-```
-  :versions:
-    :hadoop_enrich: 0.7.0 # WAS 0.6.0
-```
-
-For a complete example, see our sample [`config.yml`](https://github.com/snowplow/snowplow/blob/0.9.8/3-enrich/emr-etl-runner/config/config.yml.sample) template.
-
-#### Clojure Collector
-
-***Please make sure that you upgrade the Hadoop Enrichment process to 0.7.0 before upgrading your collector.***
-
-This release bumps the Clojure Collector to version 0.7.0.
-
-To upgrade to this release:
-
-1. Download the new warfile by right-clicking on [this link](http://s3-eu-west-1.amazonaws.com/snowplow-hosted-assets/2-collectors/clojure-collector/clojure-collector-0.7.0-standalone.war) and selecting "Save As…"
-2. Log in to your Amazon Elastic Beanstalk console
-3. Browse to your Clojure Collector's application
-4. Click the "Upload New Version" and upload your warfile
-
-#### Redshift
-
-Both of the new trackers send mobile-related context conforming to the [mobile_context](http://www.iglucentral.com/schemas/com.snowplowanalytics.snowplow/mobile_context/jsonschema/1-0-0) JSON Schema, as a custom context automatically attached to each event.
-
-If you are running Redshift, you can deploy the `mobile_context` table into your database using this [this script](https://github.com/snowplow/iglu-central/blob/master/sql/com.snowplowanalytics.snowplow/mobile_context_1.sql).
-
-The Android Tracker also optionally sends a geolocation-related context relating to the [geolocation_context](http://www.iglucentral.com/schemas/com.snowplowanalytics.snowplow/geolocation_context/jsonschema/1-0-0) JSON Schema; support for this in the iOS Tracker is planned soon.
-
-### Read more
-
-* [v0.9.8 Blog Post](http://snowplowanalytics.com/blog/2014/09/18/snowplow-0.9.8-released-for-mobile-analytics/)
-* [v0.9.8 Release Notes](https://github.com/snowplow/snowplow/releases/tag/0.9.8)
-
-<a name="v0.9.7" />
-
-## Snowplow 0.9.7
-
-This release is a "tidy-up" release which fixes some important bugs, particularly:
-
-1. A bug in v0.9.5 onwards which was preventing events containing multiple JSONs from being shredded successfully
-2. Our Hive table definition falling behind Snowplow 0.9.6’s enriched event format updates
-3. A bug in EmrEtlRunner causing issues running Snowplow inside some VPC environments
-
-As well as these important fixes, 0.9.7 comes with a set of smaller bug fixes plus two new features:
-
-- The ability to perform shredding without prior enrichment (i.e. shred an existing folder of enriched events)
-- The ability to load Redshift from an S3 bucket in a region different to Redshift's own region
-
-### Upgrade steps
-
-#### EmrEtlRunner and StorageLoader
-
-You need to update EmrEtlRunner and StorageLoader to the  0.9.7 code release on GitHub:
-
-```sh
-$ git clone git://github.com/snowplow/snowplow.git
-$ git checkout 0.9.7
-$ cd snowplow/3-enrich/emr-etl-runner
-$ bundle install --deployment
-$ cd ../../4-storage/storage-loader
-$ bundle install --deployment
-```
-
-#### Configuration file
-
-In your EmrEtlRunner's `config.yml` file, update your Hadoop shred job's version to 0.2.1, like so:
-
-```
-  :versions:
-    ...
-    :hadoop_shred: 0.2.1 # WAS 0.2.0
-```
-
-For a complete example, see our sample [`config.yml`](https://github.com/snowplow/snowplow/blob/0.9.7/3-enrich/emr-etl-runner/config/config.yml.sample) template.
-
-#### Hive
-
-Hive users can find the updated Hive file in our repository as [4-storage/hive-storage/hiveql/table-def.q](https://github.com/snowplow/snowplow/blob/0.9.7/4-storage/hive-storage/hiveql/table-def.q).
-
-Note that enriched events generated by pre-0.9.6 Snowplow are not compatible with this updated Hive definition, and will need to be re-generated.
-
-### Read more
-
-* [v0.9.7 Blog Post](http://snowplowanalytics.com/blog/2014/09/02/snowplow-0.9.7-released-with-important-bug-fixes/)
-* [v0.9.7 Release Notes](https://github.com/snowplow/snowplow/releases/tag/0.9.7)
-
-<a name="v0.9.6" />
-
-## Snowplow 0.9.6
-
-This release does four things:
-
-1. It fixes some important bugs discovered in Snowplow [0.9.5](#v0.9.5), related to our new shredding functionality
-2. It introduces new JSON-based configurations for Snowplow's existing enrichments
-3. It extends our geo-IP lookup enrichment to support all five of [MaxMind](https://www.maxmind.com/en/geolocation_landing?rld=snowplow)'s commercial databases
-4. It extends our referer-parsing enrichment to support a user-configurable list of internal domains
-
-### Upgrade steps
-
-#### EmrEtlRunner and StorageLoader
-
-You need to update EmrEtlRunner and StorageLoader to the 0.9.6 code release on GitHub:
-
-```sh
-$ git clone git://github.com/snowplow/snowplow.git
-$ git checkout 0.9.6
-$ cd snowplow/3-enrich/emr-etl-runner
-$ bundle install --deployment
-$ cd ../../4-storage/storage-loader
-$ bundle install --deployment
-```
-
-#### Configuration file
-
-Update your EmrEtlRunner's `config.yml` file. First update both of your Hadoop job versions to, respectively:
-
-```
-  :versions:
-    :hadoop_enrich: 0.6.0 # WAS 0.5.0
-    :hadoop_shred: 0.2.0 # WAS 0.1.0
-```
-
-Next, completely delete the `:enrichments:` section at the bottom:
-
-```
-:enrichments:
-  :anon_ip:
-    :enabled: true
-    :anon_octets: 2
-```
-
-For a complete example, see our sample [`config.yml`](https://github.com/snowplow/snowplow/blob/0.9.6/3-enrich/emr-etl-runner/config/config.yml.sample) template.
-
-#### Enrichments
-
-Finally, if you wish to use any of the configurable enrichments, you need to create a directory of configuration JSONs and pass that directory to the EmrEtlRunner using the new `--enrichments` option.
-
-For help on this, please read our [release blog](http://snowplowanalytics.com/blog/2014/07/26/snowplow-0.9.6-released-with-configurable-enrichments/); also check out the example [enrichments directory](https://github.com/snowplow/snowplow/tree/master/3-enrich/config/enrichments), and review the [configuration guide](https://github.com/snowplow/snowplow/wiki/configurable-enrichments) for the new JSON-based enrichments.
-
-**Important**: don’t forget to update any Bash script that you use to run your EmrEtlRunner job, to include the `--enrichments` argument. If you forget to do this, then all of your enrichments will be switched off. You can see updated versions of these Bash files here:
-
-- [snowplow-emr-etl-runner.sh](https://github.com/snowplow/snowplow/blob/0.9.6/3-enrich/emr-etl-runner/bin/snowplow-emr-etl-runner.sh)
--[snowplow-runner-and-loader.sh](https://github.com/snowplow/snowplow/blob/0.9.6/4-storage/storage-loader/bin/snowplow-runner-and-loader.sh)
-
-#### Database
-
-You need to use the appropriate migration script to update to the new table definition:
-
-- [The Redshift migration script](https://github.com/snowplow/snowplow/blob/master/4-storage/redshift-storage/sql/migrate_0.3.0_to_0.4.0.sql)
-- [The PostgreSQL migration script](https://github.com/snowplow/snowplow/blob/master/4-storage/postgres-storage/sql/migrate_0.2.0_to_0.3.0.sql)
-
-### Read more
-
-* [v0.9.6 Blog Post](http://snowplowanalytics.com/blog/2014/07/26/snowplow-0.9.6-released-with-configurable-enrichments/)
-* [v0.9.6 Release Notes](https://github.com/snowplow/snowplow/releases/tag/0.9.6)
-
-<a name="v0.9.5" />
-
-## Snowplow 0.9.5
-
-This release makes Snowplow the first event analytics system to validate incoming event and context JSONs (using JSON Schema), and then automatically shred those JSONs into dedicated tables in Amazon Redshift.
-
-### Upgrade steps
-
-#### EmrEtlRunner
-
-You need to update EmrEtlRunner to the code release 0.9.5 on GitHub:
-
-```sh
-$ git clone git://github.com/snowplow/snowplow.git
-$ git checkout 0.9.5
-$ cd snowplow/3-enrich/emr-etl-runner
-$ bundle install --deployment
-```
-
-You also need to update the [`config.yml`](https://github.com/snowplow/snowplow/blob/0.9.5/3-enrich/emr-etl-runner/config/config.yml.sample) file for EmrEtlRunner.  For more information on how to populate the new configuration file correctly, see the [Configuration section of the EmrEtlRunner setup guide](https://github.com/snowplow/snowplow/wiki/1-Installing-EmrEtlRunner#4-configuration).
-
-#### StorageLoader
-
-You need to upgrade your StorageLoader installation to the  code 0.9.5 on Github:
-
-```sh
-$ git clone git://github.com/snowplow/snowplow.git
-$ git checkout 0.9.5
-$ cd snowplow/4-storage/storage-loader
-$ bundle install --deployment
-```
-
-You also need to update the `config.yml` file for StorageLoader.
-
-#### New Snowplow-authored events
-
-If you want to add support for the new Snowplow-authored events e.g. link clicks to your Snowplow installation, this is a two-step process:
-
-1. Deploy the Redshift table definition available in the Snowplow repo into your Redshift database (same schema as `atomic.events`)
-2. (If using Looker) deploy the LookML model available in the Snowplow repo into your Looker instance
-
-#### Custom events and contexts
-
-Snowplow 0.9.5 lets you define your own custom unstructured events and contexts, and configure Snowplow to processing these from collection through into Redshift and even Looker.
-
-Setting this up is outside of the scope of this release blog post. We have documented the process on our wiki, split into two pages:
-
-1. [Configuring shredding in EmrEtlRunner](https://github.com/snowplow/snowplow/wiki/6-Configuring-shredding)
-2. [Loading shredded types using StorageLoader](https://github.com/snowplow/snowplow/wiki/4-Loading-shredded-types)
-
-### Read more
-
-* [v0.9.5 Blog Post](http://snowplowanalytics.com/blog/2014/07/09/snowplow-0.9.5-released-with-json-validation-shredding/)
-* [v0.9.5 Release Notes](https://github.com/snowplow/snowplow/releases/tag/0.9.5)
-
-<a name="v0.9.4" />
-
-## Snowplow 0.9.4
-
-This release includes a new base LookML data model and dashboard to get Snowplow users started with [Looker](http://looker.com/).
-
-The new base model has some significant improvements over the old one:
-
-- Querying the data is much faster. When new Snowplow event data is loaded into Redshift, Looker automatically detects it and generates the relevant session-level and visitor-level derived tables, so that they are ready to be queried directly. We’ve tuned the derived tables with the relevant dist keys and sort keys to make sure any underlying table joins in Redshift are performant
-- New visualizations are now supported including geographic plots
-- Looker's new functionality around global filters: this makes it possible to drill into subsets of visitors by a range of dimensions, and see a wide range of different visualizations for that subset of users on the same screen, opening up new creative ways of exploring your Snowplow data
-- Metrics and dimensions have been renamed to make it easier for a new user unfamiliar with Snowplow to explore the data through Looker
-
-### Upgrade steps
-
-To make use of the new models, you'll need to have a Looker license or be on a Looker trial.
-
-First, you will need to load a new country codes dataset into Redshift / Postgres: this maps two character ISO country codes (outputted by our Maxmind enrichment) to three-character ISO country codes (used by Looker for geographic visualizations) and country names.
-
-Clone the Snowplow repo:
-
-```
-$ git clone https://github.com/snowplow/snowplow.git
-```
-
-You need to run the contents of `snowplow/5-data-modeling/reference-data/redshift/iso-country-codes.sql` in our Redshift database. This can be done using PSQL e.g.
-
-```
-psql -U $username -p $port -h $host -d $database -f snowplow/5-data-modeling/reference-data/redshift/iso-country-codes.sql
-```
-
-Alternatively, you can copy and paste the [content](https://github.com/snowplow/snowplow/blob/master/5-data-modeling/reference-data/redshift/iso-country-codes.sql) of the file into your favorite SQL editor.
-
-You then need to make sure that our Looker user has access to the new data. In PSQL, execute:
-
-```sql
-GRANT USAGE ON SCHEMA reference_data TO looker;
-GRANT SELECT ON TABLE reference_data.country_codes TO looker;
-```
-
-Assuming that the user credentials you share with Looker have username "looker".
-
-Next, you need to transfer our [LookML files from the Snowplow repo into the repo](https://github.com/snowplow/snowplow/tree/master/5-data-modeling/looker/lookml) you use for Looker, either directly (via Git) or by creating the files in the Looker UI (in the models section), and then copying and pasting the contents. Note that may need to update the [`snowplow.model.lookml`](https://github.com/snowplow/snowplow/blob/0.9.4/5-analytics/looker-analytics/lookml/snowplow.model.lookml) so that it references your connection in Redshift to your Snowplow dataset: the example file assumes that your connection is called "snowplow", which may not be the case.
-
-Once copied over, you should be able to start exploring the "events", "sessions" and "visitors" views, and playing around directly with the "Traffic Pulse" dashboard.
-
-### Read more
-
-* [v0.9.4 Blog Post](http://snowplowanalytics.com/blog/2014/05/30/snowplow-0.9.4-released-with-updated-looker-models-and-dashboard/)
-* [v0.9.4 Release Notes](https://github.com/snowplow/snowplow/releases/tag/0.9.4)
-
-<a name="v0.9.3" />
-
-## Snowplow 0.9.3
-
-These release deals with incremental improvements to EmrEtlRunner, plus two important bug fixes for Clojure Collector users.
-
-The first Clojure Collector issue was a problem in the file move functionality in EmrEtlRunner, which was preventing Clojure Collector users from scaling beyond a single instance without data loss.
-
-The second Clojure Collector issue involved the Elastic Beanstalk's Apache proxy's IP address(es) showing up in the `atomic.events` table in place of the expected end-user's IPs. We were unable to reproduce this issue when running multiple instances, so we do not believe this problem is as widespread.
-
-### Upgrade steps
-
-Upgrading is a two-step process:
-
-1. Update EmrEtlRunner
-2. Update Clojure Collector [optional]
-
-#### EmrEtlRunner
-
-You need to update EmrEtlRunner to the code 0.7.0 on GitHub:
-
-```sh
-$ git clone git://github.com/snowplow/snowplow.git
-$ git checkout 0.9.3
-$ cd snowplow/3-enrich/emr-etl-runner
-$ bundle install --deployment
-```
-
-You also need to update your EmrEtlRunner's `config.yml` file in a few places. First add a logging section at the top:
-
-```
-:logging:
-  :level: DEBUG # You can optionally switch to INFO for production
-```
-
-Next you need to replace this:
-
-```
-:emr:
-  :hadoop_version: 1.0.3
-```
-
-with this:
-
-```
-:emr:
-  :ami_version: 2.4.2
-```
-
-If you need to use a different Hadoop version, check out [this handy table](http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-plan-hadoop-version.html) to determine the correct AMI version.
-
-Finally, add the region in:
-
-```
-:emr:
-  :ami_version: 2.4.2
-  :region: us-east-1 # Or your region
-```
-
-Your `:region:` will be your existing `:placement:` without the character on the end. Note that if you are running your EMR job in an EC2 subnet, you no longer need to set the `:placement:` field.
-
-Once you have made these changes, do check your final version against the updated [`config.yml`](https://github.com/snowplow/snowplow/blob/0.9.3/3-enrich/emr-etl-runner/config/config.yml.sample) template.
-
-#### Clojure Collector
-
-This release bumps the Clojure Collector to version **0.6.0**. Upgrading to this release is only necessary if you have been encountering the issue with proxy IPs appearing in `atomic.events`, as discussed in [this email thread](https://groups.google.com/forum/#!topic/snowplow-user/rCSrtBwpcac) (issue [#719](https://github.com/snowplow/snowplow/issues/719)).
-
-To upgrade to this release:
-
-1. Download the new warfile by right-clicking on [this link](http://s3-eu-west-1.amazonaws.com/snowplow-hosted-assets/2-collectors/clojure-collector/clojure-collector-0.6.0-standalone.war) and selecting “Save As…”
-2. Log in to your Amazon Elastic Beanstalk console
-3. Browse to your Clojure Collector's application
-4. Click the “Upload New Version” and upload your warfile
-
-### Read more
-
-* [v0.9.3 Blog Post](http://snowplowanalytics.com/blog/2014/05/21/snowplow-0.9.3-released-with-clojure-collector-fixes/)
-* [v0.9.3 Release Notes](https://github.com/snowplow/snowplow/releases/tag/0.9.3)
-
-<a name="v0.9.2" />
-
-## Snowplow 0.9.2
-
-This release adds Snowplow support for the updated [CloudFront access log file format](http://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html) introduced by Amazon on the morning of 29th April 2014.
-
-If you currently use the Snowplow CloudFront-based event collector, you are recommended to upgrade to this release as soon as possible.
-
-As well as support for the new log file format, this release also features a new standalone Scalding job to make re-processing “bad” rows easier, and also some Hive script updates to bring our Hive support in step with our Postgres and Redshift schemas.
-
-### Upgrade steps
-
-Before upgrading, please ensure that you are on [Snowplow 0.9.1](#v0.9.1) version, which introduced changes to the Snowplow enriched event format.
-
-*If you attempt to jump straight to 0.9.2 (from versions before 0.9.1), your enriched events will not load into your legacy Redshift or Postgres schema*.
-
-#### Configuration file
-
-Upgrading is super simple: simply update the `config.yml` file for EmrEtlRunner to use the version 0.5.0 of the Hadoop ETL:
-
-```
-:snowplow:
-  :hadoop_etl_version: 0.5.0
-```
-
-#### Recover missing data
-
-***Important**: since releasing this version of Snowplow, we have learnt that the suggested upgrade process listed below has the unfortunate side effect of URL-encoding all string columns in the recovered data. For that reason, we recommend updating to [Snowplow 0.9.3](#v0.9.3), where this bug is addressed.*
-
-Any Snowplow batch runs *after* the CloudFront change but *before* your upgrade to 0.9.2 will have resulted in valid events ending up in your `bad` rows bucket. Happily, we can use the [Snowplow Hadoop Bad Rows](https://github.com/snowplow/snowplow/tree/master/3-enrich/scala-hadoop-bad-rows) job to recover them.
-
-For every run to recover data from, you can run the Hadoop Bad Rows job using the [Amazon Ruby EMR client](http://aws.amazon.com/developertools/2264):
-
-```
-$ elastic-mapreduce --create --name "Extract raw events from Snowplow bad row JSONs" \
-  --instance-type m1.xlarge --instance-count 3 \
-  --jar s3://snowplow-hosted-assets/3-enrich/scala-bad-rows/snowplow-bad-rows-0.1.0.jar \
-  --arg com.snowplowanalytics.hadoop.scalding.SnowplowBadRowsJob \
-  --arg --hdfs \
-  --arg --input --arg s3n://[[PATH_TO_YOUR_FIXABLE_BAD_ROWS]] \
-  --arg --output --arg s3n://[[PATH_WILL_BE_STAGING_FOR_EMRETLRUNNER]]
-```
-
-Replace the `[[...]]` placeholders above with the appropriate bucket paths. ***Please note***: if you have multiple runs to fix, then we suggest running the above multiple times, one per run to fix, rather than running it against your whole bad rows bucket - it should be much faster.
-
-Now you are ready to process the recovered raw events with Snowplow. Unfortunately, the filenames generated by the Bad Rows job are not compatible with the EmrEtlRunner currently (we will fix this in a future release). In the meantime, here is a workaround:
-
-1. Edit `config.yml` and change `:collector_format: cloudfront` to `:collector_format: clj-tomcat`
-2. Edit `config.yml` and point the `:processing:` bucket setting to wherever your extracted bad rows are located
-3. Run EmrEtlRunner with `--skip staging`
-
-If you are a Qubole and/or Hive user, you can find an alternative approach to recovering the bad rows in our blog post, [Reprocessing bad rows of Snowplow data using Hive, the JSON Serde and Qubole](http://snowplowanalytics.com/blog/2013/09/11/reprocessing-bad-data-using-hive-the-json-serde-and-qubole/).
-
-### Read more
-
-* [v0.9.2 Blog Post](http://snowplowanalytics.com/blog/2014/04/30/snowplow-0.9.2-released-for-new-cloudfront-log-format/)
-* [v0.9.2 Release Notes](https://github.com/snowplow/snowplow/releases/tag/0.9.2)
-
-<a name="v0.9.1" />
-
-## Snowplow 0.9.1
-
-This release introduces initial support for JSON-based custom unstructured events and custom contexts in the Snowplow Enrichment and Storage processes; this is the most-requested feature from our community and a key building block for mobile and app event tracking in Snowplow.
-
-Snowplow’s event trackers have supported custom [unstructured events](https://github.com/snowplow/snowplow/wiki/2-Specific-event-tracking-with-the-Javascript-tracker#381-trackunstructevent) and [custom contexts](http://snowplowanalytics.com/blog/2014/01/27/snowplow-custom-contexts-guide/) for some time, but prior to 0.9.1 there had been no way of working with these JSON-based objects “downstream” in the rest of the Snowplow data pipeline. This release adds preliminary support like this:
-
-1. Parse incoming custom unstructured events and contexts to ensure that they are valid JSON
-2. Where possible, clean up the JSON (e.g. remove whitespace)
-3. Store the JSON as `json`-type fields in Postgres, and in large `varchar` fields in Redshift
-
-As well as this new JSON-based functionality, 0.9.1 also includes a host of additional features and updates.
-
-### Upgrade steps
-
-#### EmrEtlRunner
-
-You need to update EmrEtlRunner to the code 0.9.1 on Github:
-
-```sh
-$ git clone git://github.com/snowplow/snowplow.git
-$ git checkout 0.9.1
-$ cd snowplow/3-enrich/emr-etl-runner
-$ bundle install --deployment
-```
-
-You also need to update the `config.yml` file for EmrEtlRunner to use the Hadoop ETL version 0.4.0:
-
-```
-:snowplow:
-  :hadoop_etl_version: 0.4.0
-```
-
-Don't forget to add in the new subnet (VPC) argument too:
-
-```
-:emr:
-  ...
-  :ec2_subnet_id: ADD HERE # Leave blank if not running in VPC
-```
-
-See a complete example of the EmrEtlRunner [`config.yml`](https://github.com/snowplow/snowplow/blob/0.9.1/3-enrich/emr-etl-runner/config/config.yml.sample) file on Github repo.
-
-#### StorageLoader
-
-You need to upgrade your StorageLoader installation to the  code 0.9.1 on Github:
-
-```
-$ git clone git://github.com/snowplow/snowplow.git
-$ git checkout 0.9.1
-$ cd snowplow/4-storage/storage-loader
-$ bundle install --deployment
-```
-
-#### Database
-
-We have updated the Redshift and Postgres table definitions for `atomic.events`. You can find the latest versions in the GitHub repository, along with migration scripts to handle the upgrade from recent prior versions. *Please review any migration script carefully before running and check that you are happy with how it handles the upgrade*.
-
-Database | Table definition | Migration script
----|:---:|:---:
-Redshift | [0.3.0](https://github.com/snowplow/snowplow/blob/0.9.1/4-storage/redshift-storage/sql/atomic-def.sql) | [Migrate from 0.2.2 to 0.3.0](https://github.com/snowplow/snowplow/blob/master/4-storage/redshift-storage/sql/migrate_0.2.2_to_0.3.0.sql)
-Postgres | [0.2.0](https://github.com/snowplow/snowplow/blob/0.9.1/4-storage/postgres-storage/sql/atomic-def.sql) | [Migrate from 0.1.x to 0.2.0](https://github.com/snowplow/snowplow/blob/master/4-storage/postgres-storage/sql/migrate_0.1.x_to_0.2.0.sql)
-
-### Read more
-
-* [v0.9.1 Blog Post](http://snowplowanalytics.com/blog/2014/04/11/snowplow-0.9.1-released-with-initial-json-support/)
-* [v0.9.1 Release Notes](https://github.com/snowplow/snowplow/releases/tag/0.9.1)
-
-<a name="v0.9.0" />
-
-## Snowplow 0.9.0
-
-This release introduces our initial beta support for [Amazon Kinesis](http://aws.amazon.com/kinesis/) in the Snowplow Collector and Enrichment components.
-
-At Snowplow we are hugely excited about Kinesis's potential, not just to enable near-real-time event analytics, but more fundamentally to serve as a business’s unified log, aka its “digital nervous system”. This is a concept we introduced recently in our blog post [The three eras of business data processing](http://snowplowanalytics.com/blog/2014/01/20/the-three-eras-of-business-data-processing/), and further explored at the [Inaugural Kinesis London meetup](http://snowplowanalytics.com/blog/2014/01/30/inaugural-amazon-kinesis-meetup/).
-
-### Upgrade steps
-
-No upgrade steps as the release introduces the whole "new" concept. If you want to take it onboard you would need to set up a new environment.
-
-### Read more
-
-* [v0.9.0 Blog Post](http://snowplowanalytics.com/blog/2014/02/04/snowplow-0.9.0-released-with-beta-kinesis-support/)
-* [v0.9.0 Release Notes](https://github.com/snowplow/snowplow/releases/tag/0.9.0)
-
 
 [config-yml]: https://github.com/snowplow/snowplow/blob/master/3-enrich/emr-etl-runner/config/config.yml.sample
 [stream-config-yml]: https://github.com/snowplow/snowplow/blob/master/3-enrich/emr-etl-runner/config/stream_config.yml.sample

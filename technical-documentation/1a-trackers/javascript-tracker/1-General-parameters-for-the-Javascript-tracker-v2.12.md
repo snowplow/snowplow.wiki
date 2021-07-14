@@ -1,28 +1,17 @@
 <a name="top" />
 
-[**HOME**](Home) » [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) » [**Trackers**](trackers) » [**JavaScript Tracker**](Javascript-Tracker) » General parameters
+___
 
-*This page refers to version 2.8.2 of the Snowplow JavaScript Tracker.*
+## This documentation is for an old version of this tracker!
+:construction: The documentation for the latest version can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/collecting-data/collecting-from-own-applications/javascript-tracker/).
 
-*Click [here][general-parameters-v1] for the corresponding documentation for version 1.*
+___
 
-*Click [here][general-parameters-v2.0] for the corresponding documentation for version 2.1.1.*
+*This page refers to version 2.12.x of the Snowplow JavaScript Tracker*
 
-*Click [here][general-parameters-v2.2] for the corresponding documentation for version 2.2.2.*
+<a name="general" />
 
-*Click [here][general-parameters-v2.3] for the corresponding documentation for version 2.3.0.*
-
-*Click [here][general-parameters-v2.4] for the corresponding documentation for version 2.4.3.*
-
-*Click [here][general-parameters-v2.5] for the corresponding documentation for version 2.5.3.*
-
-*Click [here][general-parameters-v2.6] for the corresponding documentation for version 2.6.2.*
-
-*Click [here][general-parameters-v2.7] for the corresponding documentation for version 2.7.2.*
-
-<a name="general"></a>
-
-## 2. General parameters
+## 2 General parameters
 
   - 2.1 [Loading Snowplow.js](#loading)
   - 2.2 [Initialising a tracker](#initialisation)
@@ -56,13 +45,16 @@
       - 2.2.15.13 [optimizelyXSummary context](#optimizelyXSummary)
       - 2.2.15.14 [parrable context](#parrable)
     - 2.2.16 [POST support](#post)
+      - 2.2.16.1 [Beacon API support](#beacon-support)
+      - 2.2.16.2 [POST path](#post-path)
     - 2.2.17 [Configuring cross-domain tracking](#cross-domain)
     - 2.2.18 [Configuring the maximum payload size in bytes](#maxPostBytes)
     - 2.2.19 [Automatically discover and set the root domain](#discoverRootDomain)
-    - 2.2.20 [Configuring the cookie lifetime](#visitorCookieDuration)
+    - 2.2.20 [Configuring the cookies lifetime](#visitorCookieDuration)
     - 2.2.21 [Tracking prerendered pages](#prerenderedTracking)
+    - 2.2.22 [Limiting Local Storage queue size](#localStorageQueueSize)
   - 2.3 [Other parameters](#other-methods)
-    - 2.3.1 [Setting the user id](#user-id)
+    - 2.3.1 [Setting the user ID](#user-id)
       - 2.3.1.1 [`setUserId`](#set-user-id)
       - 2.3.1.2 [`setUserIdFromLocation`](#set-user-id-from-location)
       - 2.3.1.3 [`setUserIdFromReferrer`](#set-user-id-from-referrer)
@@ -71,7 +63,7 @@
   - 2.4 [Setting onload callbacks](#callback)
   - 2.5 [Managing multiple trackers](#multiple-trackers)
   - 2.6 [How the Tracker stores state](#state)
-  - 2.7 [Getting the user ID from the first-party cookie](#get-id)
+  - 2.7 [Getting the user ID from the Snowplow cookie](#get-id)
   - 2.8 [Optional timestamp argument](#timestamp)
   - 2.9 [Preserving pageViewId](#preservePageViewId)
 
@@ -86,11 +78,13 @@ Use the following tag to your page to load Snowplow.js:
 ;(function(p,l,o,w,i,n,g){if(!p[i]){p.GlobalSnowplowNamespace=p.GlobalSnowplowNamespace||[];
 p.GlobalSnowplowNamespace.push(i);p[i]=function(){(p[i].q=p[i].q||[]).push(arguments)
 };p[i].q=p[i].q||[];n=l.createElement(o);g=l.getElementsByTagName(o)[0];n.async=1;
-n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//d1fc8wv8zag5ca.cloudfront.net/2.8.2/sp.js","snowplow_name_here"));
+n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.10.2/sp.js","snowplow_name_here"));
 </script>
 ```
 
-*Important note regarding testing:* `"//d1fc8wv8zag5ca.cloudfront.net/2.8.2/sp.js"` is the protocol-relative URL used to fetch `sp.js`. It will work if the your web page is using the "http" or "https" protocol. But if you are testing locally and loading your page from your filesystem using the "file" protocol (so its URI looks something like "file:///home/joe/snowplow_test.html"), the protocol-relative URL will also use that protocol, preventing the script from loading. To avoid this, change the URL to `"http://d1fc8wv8zag5ca.cloudfront.net/2.8.2/sp.js"` when testing locally.
+**Note:** The above snippet references a Snowplow Analytics hosted version of the Snowplow JavaScript tracker v2.10.2 (//cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.10.2/sp.js). Snowplow Analytics no longer hosts the latest versions of the Snowplow JavaScript tracker. We recommend self hosting sp.js by following our Self hosting snowplow js guide [here](self-hosting-snowplow-js). The latest versions are currently available at [GitHub](https://github.com/snowplow/snowplow-javascript-tracker/releases).
+
+*Important note regarding testing:* `"//cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.10.2/sp.js"` is the protocol-relative URL used to fetch `sp.js`. It will work if the your web page is using the "http" or "https" protocol. But if you are testing locally and loading your page from your filesystem using the "file" protocol (so its URI looks something like "file:///home/joe/snowplow_test.html"), the protocol-relative URL will also use that protocol, preventing the script from loading. To avoid this, change the URL to `"http://cdn.jsdelivr.net/gh/snowplow/sp-js-assets@2.10.2/sp.js"` when testing locally.
 
 As well as loading Snowplow, this tag creates a global function called "snowplow_name_here" which you use to access the Tracker. You can replace the string "snowplow_name_here" with the function name of your choice. This is encouraged: if there are two Snowplow users on the same page, there won't be any conflict between them as long as they have chosen different function names. The rest of the documentation will assume that the function is called "snowplow_name_here".
 
@@ -130,18 +124,18 @@ Tracker initialization is indicated with the `"newTracker"` string and takes thr
 Here is a simple example of how to initialise a tracker:
 
 ```javascript
-snowplow_name_here("newTracker", "cf", "d3rkrsqld9gmqf.cloudfront.net", {
+snowplow_name_here("newTracker", "cf", "my-collector.cloudfront.net", {
   appId: "cfe23a",
   platform: "mob"
 });
 ```
 
-The tracker will be named "cf" and will send events to d3rkrsqld9gmqf.cloudfront.net, the cloudfront collector specified. The final argument is called the argmap. Here it is just used to set the app ID and platform for the tracker. Each event the tracker sends will have an app ID field set to "cfe23a" and a platform field set to "mob".
+The tracker will be named "cf" and will send events to my-collector.cloudfront.net, the cloudfront collector specified. The final argument is called the argmap. Here it is just used to set the app ID and platform for the tracker. Each event the tracker sends will have an app ID field set to "cfe23a" and a platform field set to "mob".
 
 Here is a longer example in which every tracker configuration parameter is set:
 
 ```javascript
-snowplow_name_here("newTracker", "cf", "d3rkrsqld9gmqf.cloudfront.net", {
+snowplow_name_here("newTracker", "cf", "my-collector.cloudfront.net", {
   appId: "cfe23a",
   platform: "mob"
   cookieDomain: null,
@@ -153,7 +147,7 @@ snowplow_name_here("newTracker", "cf", "d3rkrsqld9gmqf.cloudfront.net", {
   userFingerprintSeed: 6385926734,
   pageUnloadTimer: 0,
   forceSecureTracker: true,
-  post: true,
+  eventMethod: "post",
   bufferSize: 5,
   maxPostBytes: 45000,
   crossDomainLinker: function (linkElement) {
@@ -195,7 +189,7 @@ If your website spans multiple subdomains e.g.
 
 You will want to track user behaviour across all those subdomains, rather than within each individually. As a result, it is important that the domain for your first party cookies is set to '.mysite.com' rather than 'www.mysite.com'. By doing so, any values that are stored on the cookie on one of subdomain will be accessible on all the others.
 
-It is recommended that you [enable automatic discovery and setting of the root domain](#discoverRootDomain). 
+It is recommended that you [enable automatic discovery and setting of the root domain](#discoverRootDomain).
 
 Otherwise, set the cookie domain for the tracker instance using the `cookieDomain` field of the argmap. If this field is not set, the cookies will not be given a domain.
 
@@ -212,7 +206,7 @@ method where basename is id or ses for the domain and session cookie
 respectively. As an example, you can retrieve the complete name of the domain
 cookie with `getCookieName('id')`.
 
-<a name="base-64">
+<a name="base-64" />
 
 #### 2.2.5 Configuring base 64 encoding
 By default, self-describing events and custom contexts are encoded into Base64 to ensure that no data is lost or corrupted. You can turn encoding on or off using the `encodeBase64` field of the argmap.
@@ -227,9 +221,7 @@ Most browsers have a Do Not Track option which allows users to express a prefere
 
 #### 2.2.7 Opt-out cookie
 
-It is possible to set an opt-out cookie in order not to track anything similarly
-to Do Not Track through `setOptOutCookie(cookieName)`. If this cookie is set,
-cookies won't be stored and events won't be fired.
+It is possible to set an opt-out cookie in order not to track anything similarly to Do Not Track through `window.snowplow_name_here('setOptOutCookie', 'opt-out');` where ‘opt-out’ is the name of your opt-out cookie. If this cookie is set, cookies won't be stored and events won't be fired.
 
 <a name="user-fingerprint" />
 
@@ -405,8 +397,8 @@ We highly recommend to use this context instead of previous ones because it is h
 ##### 2.2.15.13 optimizelyXSummary context
 
 Support for OptimizelyX has been introduced in the tracker, you can have a look
-at the JsonSchema in [com.optimizely/optimizelyx_summary/jsonschema/1-0-0](
-https://raw.githubusercontent.com/snowplow/iglu-central/blob/master/schemas/com.optimizely/optimizelyx_summary/jsonschema/1-0-0)
+at the JsonSchema in [com.optimizely.optimizelyx/summary/jsonschema/1-0-0](
+https://github.com/snowplow/iglu-central/blob/master/schemas/com.optimizely.optimizelyx/summary/jsonschema/1-0-0)
 to see what is being captured.
 
 If you're planning on leveraging the context's variation names, you'll have
@@ -430,23 +422,49 @@ https://raw.githubusercontent.com/snowplow/iglu-central/master/schemas/com.parra
 
 #### 2.2.16 POST support
 
-If you set the `post` field of the argmap to `true`, the tracker will send events using POST requests rather than GET requests. In browsers such as Internet Explorer 9 which do not support cross-origin XMLHttpRequests, the tracker will fall back to using GET.
+If you set the `eventMethod` field of the argmap to `post`, the tracker will send events using POST requests rather than GET requests. In browsers such as Internet Explorer 9 which do not support cross-origin XMLHttpRequests, the tracker will fall back to using GET.
+
+`eventMethod` defaults to `post`, other options available are `get` for GET requests and `beacon` for using the Beacon API.
 
 The main advantage of POST requests is that they circumvent Internet Explorer's maximum URL length of 2083 characters by storing the event data in the body of the request rather than the querystring.
 
-The [Clojure Collector][clojure-collector] and [Scala Stream Collector][ssc] accept events sent by POST; the [Cloudfront Collector][cloudfront-collector] does not..
+The [Clojure Collector][clojure-collector] and [Scala Stream Collector][ssc] accept events sent by POST; the [Cloudfront Collector][cloudfront-collector] does not.
 
 You can also batch events sent by POST by setting a numeric `bufferSize` field in the argmap. This is the number of events to buffer before sending them all in a single POST. If the user navigates away from the page while the buffer is only partially full, the tracker will attempt to send all stored events immediately, but this often doesn't happen before the page unloads. Normally the tracker will store unsent events in `localStorage`, meaning that unsent events will be resent when the user next visits a page on the same domain. The `bufferSize` defaults to 1, meaning events are sent as soon as they are created.
 
 If you have set `bufferSize` to greater than 1, you can flush the buffer using the `flushBuffer` method:
 
 ```
-snowplow("flushBuffer");
+snowplow_name_here("flushBuffer");
 ```
 
 For instance, if you wish to send several events at once, you might make the API calls to create the events and store them and then and call `flushBuffer` afterwards to ensure they are all sent before the user leaves the page.
 
 Note that if `localStorage` is inaccessible or you are not using it to store data, the buffer size will always be 1 to prevent losing events when the user leaves the page.
+
+<a name="beacon-support" />
+
+##### 2.2.16.1 Beacon API support
+
+The Beacon interface is used to schedule asynchronous and non-blocking requests to a web server. This will allow events to be sent even after a webpage is closed. This browser interface can be used to send events by setting the `eventMethod` field in the argmap to `beacon`.
+
+Note: the Beacon API makes POST requests.
+
+More information and documentation about the Beacon API can be found [here][beacon-api].
+
+<a name="post-path" />
+
+##### 2.2.16.1 POST path
+
+The POST path that is used to send POST requests to a collector can be change with the argmap value `postPath`.
+
+`postPath` defaults to the standard path: `/com.snowplowanalytics.snowplow/tp2`
+
+Note: changing `postPath` is non-standard behavior that does not conform to well-defined collector protocol.
+
+Care must be taken to ensure that requests are redirected to the collector at the correct endpoint (normally this is `/com.snowplowanalytics.snowplow/tp2`).
+
+<a name="cross-domain" />
 
 #### 2.2.17 Configuring cross-domain tracking
 
@@ -485,7 +503,7 @@ If you want to decorate every link, regardless of its destination:
 Note that the above will decorate "links" which are actually just JavaScript actions (with an `href` of `"javascript:void(0)"`). To exclude these links:
 
 ```javascript
-window.snowplow('crossDomainLinker', function(linkElement) {
+window.snowplow_name_here('crossDomainLinker', function(linkElement) {
   return linkElement.href.indexOf('javascript:') < 0;
 });
 ```
@@ -529,7 +547,7 @@ By default, these cookies will be active for 2 years.
 You can change this duration using `cookieLifetime` argmap parameter or `setVisitorCookieTimeout` method.
 
 ```javascript
-snowplow_name_here("newTracker", "cf", "d3rkrsqld9gmqf.cloudfront.net", {
+snowplow_name_here("newTracker", "cf", "my-collector.cloudfront.net", {
   cookieLifetime: 86400 * 31,
 });
 
@@ -555,6 +573,12 @@ To explicitly enable tracking for prerendered pages you can use `setCountPreRend
 ```javascript
 snowplow_name_here("setCountPreRendered", true);
 ```
+
+<a name="localStorageQueueSize" />
+
+#### 2.2.22 Limiting Local Storage queue size
+
+Because most browsers limit Local Storage to around 5mb per site, you may want to limit the number of events the tracker will queue in local storage if they fail to send. The default is a max queue size of 1000, but you may wish to reduce this if your web application also makes use local storage. To do so, you should set the optional `maxLocalStorageQueueSize` field of the argmap is set to your desired value (e.g. 500).
 
 
 [Back to top](#top)
@@ -586,9 +610,11 @@ Note: this will only set the user ID on further events fired while the user is o
 snowplow_name_here('setUserId', 'joe.blogs@email.com');
 ```
 
+Note: `setUserId` can also be called using the alias `identifyUser`.
+
 <a name="set-user-id-from-location" />
 
-##### 2.3.1.1 `setUserIdFromLocation`
+##### 2.3.1.2 `setUserIdFromLocation`
 
 `setUserIdFromLocation` lets you set the user ID based on a querystring field of your choice. For example, if the URL is `http://www.mysite.com/home?id=user345`, then the following code would set the user ID to "user345":
 
@@ -598,7 +624,7 @@ snowplow_name_here('setUserIdFromLocation', 'id');
 
 <a name="set-user-id-from-referrer" />
 
-##### 2.3.1.1 `setUserIdFromReferrer`
+##### 2.3.1.3 `setUserIdFromReferrer`
 
 `setUserIdFromReferrer` functions in the same way as `setUserIdFromLocation`, except that it uses the referrer querystring rather than the querystring of the current page.
 
@@ -608,7 +634,7 @@ snowplow_name_here('setUserIdFromReferrer', 'id');
 
 <a name="set-user-id-from-cookie" />
 
-##### 2.3.1.1 `setUserIdFromCookie`
+##### 2.3.1.4 `setUserIdFromCookie`
 
 Use `setUserIdFromCookie` to set the value of a cookie as the user ID. For example, if you have a cookie called "cookieid" whose value is "user123", the following code would set the user ID to "user123":
 
@@ -689,7 +715,7 @@ snowplow_name_here(console.log.bind(console), "sp.js has loaded");
 You have more than one tracker instance running on the same page at once. This may be useful if you want to log events to different collectors. By default, any Snowplow method you call will be executed by every tracker you have created so far:
 
 ```javascript
-snowplow_name_here("newTracker", "cf1", "d3rkrsqld9gmqf.cloudfront.net", {
+snowplow_name_here("newTracker", "cf1", "my-collector.cloudfront.net", {
   appId: "cfe23a",
   platform: "mob"
 });
@@ -752,6 +778,8 @@ Called _sp_ses.{{DOMAIN HASH}} by default, the only purpose of this cookie is to
 
 If no session cookie is already present when an event fires, the tracker treats this as an indication that long enough has passed since the user last visited that this session should be treated as a new session rather than a continuation of the previous session. The `visitCount` (how many times the user has visited) is increased by one and the `lastVisitTs` (the timestamp for the last session) is updated.
 
+Note: A new session can be started at any time by calling the function `newSession`.
+
 #### The ID cookie
 
 This cookie is called _sp_id.{{DOMAIN HASH}} by default. It is used to persist information about a user's activity on the domain between sessions. It contains the following information:
@@ -800,7 +828,7 @@ If you set a custom `cookieName` field in the argmap, pass that name into the fu
 
 <a name="timestamp" />
 
-### 2.9 Optional timestamp argument
+### 2.8 Optional timestamp argument
 
 Since 2.7.0 each `track...()` method supports an optional timestamp as its final argument; this allows you to manually override the timestamp attached to this event.
 The timestamp should be in milliseconds since the Unix epoch.
@@ -826,7 +854,7 @@ You can also use, plain number or `{type: 'dtm', value: stamp}` to send `device_
 
 <a name="preservePageViewId" />
 
-### 2.10 Preserving pageViewId
+### 2.9 Preserving pageViewId
 
 As explained in [webPage section](#webPage), JS tracker regenerates `webPage` context each time `trackPageView` was called.
 However, before 2.7.0 this was not always the case - `webPage` context was regenerating only when whole HTML page loaded, initialising the tracker.
@@ -847,12 +875,17 @@ snowplow_name_here("preservePageViewId")
 [general-parameters-v2.5]: https://github.com/snowplow/snowplow/wiki/1-General-parameters-for-the-Javascript-tracker-v2.5
 [general-parameters-v2.6]: https://github.com/snowplow/snowplow/wiki/1-General-parameters-for-the-Javascript-tracker-v2.6
 [general-parameters-v2.7]: https://github.com/snowplow/snowplow/wiki/1-General-parameters-for-the-Javascript-tracker-v2.7
+[general-parameters-v2.8]: https://github.com/snowplow/snowplow/wiki/1-General-parameters-for-the-Javascript-tracker-v2.8
+[general-parameters-v2.9]: https://github.com/snowplow/snowplow/wiki/1-General-parameters-for-the-Javascript-tracker-v2.9
+[general-parameters-v2.10]: https://github.com/snowplow/snowplow/wiki/1-General-parameters-for-the-Javascript-tracker-v2.10
+[general-parameters-v2.11]: https://github.com/snowplow/snowplow/wiki/1-General-parameters-for-the-Javascript-tracker-v2.11
 [snowplow-tracker-protocol]: https://github.com/snowplow/snowplow/wiki/SnowPlow-Tracker-Protocol
 [contexts]: https://github.com/snowplow/snowplow/wiki/2-Specific-event-tracking-with-the-Javascript-tracker-v1#custom-contexts
 [clojure-collector]: https://github.com/snowplow/snowplow/wiki/Clojure-collector
 [ssc]: https://github.com/snowplow/snowplow/wiki/scala-stream-collector
 [cloudfront-collector]: https://github.com/snowplow/snowplow/wiki/Setting-up-the-Cloudfront-collector
 [performancetiming]: https://github.com/snowplow/iglu-central/blob/master/schemas/org.w3/PerformanceTiming/jsonschema/1-0-0
+[beacon-api]: https://developer.mozilla.org/en-US/docs/Web/API/Beacon_API
 [performance-spec]: http://www.w3.org/TR/2012/REC-navigation-timing-20121217/#sec-window.performance-attribute
 [geolocation-spec]: http://dev.w3.org/geo/api/spec-source.html
 [optimizely-export]: https://developers.optimizely.com/classic/events/export/index.html

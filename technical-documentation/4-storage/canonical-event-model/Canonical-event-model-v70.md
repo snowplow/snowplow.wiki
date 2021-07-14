@@ -1,4 +1,10 @@
-[**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) > [**Storage**](storage-documentation) > Canonical Event Model
+___
+
+## This documentation is outdated!
+:construction: The latest canonical model for Snowplow can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/understanding-your-pipeline/canonical-event/).
+
+___
+
 
 <a name="top" />
 

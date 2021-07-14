@@ -1,5 +1,2 @@
-<a name="top" />
-
-[**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) > [Step 3: Setting up Enrich](Setting-up-enrich) > [**Step 3.2: setting up Scala Kinesis Enrich**](Setting-up-Scala-Kinesis-Enrich)
-
-Following the renaming of Scala Kinesis Enrich to Stream Enrich, this page has moved. See [[Setting Up Stream Enrich]].
+## Our documentation has moved!
+:construction: Scala Kinesis Enrich has been renamed Stream Enrich. The latest documentation can now be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/enrichment-components/stream-enrich/).

@@ -1,13 +1,14 @@
 <a name="top" />
 
-[**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow-technical-documentation) > [**Trackers**](trackers) > Ruby Tracker
+___
 
-*This page refers to version 0.2.0 of the Snowplow Ruby Tracker. Documentation for the latest version, 0.6.0, is available:*
+## This documentation is for an old version of this tracker!
+:construction: The documentation for the latest version can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/collecting-data/collecting-from-own-applications/ruby-tracker/).
 
-*[Version 0.3][ruby-0.3]*
-*[Version 0.4][ruby-0.4]*
-*[Version 0.5][ruby-0.5]*
-*[Version 0.6][ruby-latest]*
+___
+
+**This page refers to version 0.2.0 of the Snowplow Ruby Tracker.**
+
 
 ## Contents
 
@@ -71,10 +72,10 @@ You can now initialize tracker instances.
 Initialize a tracker instance like this:
 
 ```ruby
-tracker = SnowplowTracker::Tracker.new('d3rkrsqld9gmqf.cloudfront.net')
+tracker = SnowplowTracker::Tracker.new('my-collector.cloudfront.net')
 ```
 
-This tracker will log events to http://d3rkrsqld9gmqf.cloudfront.net/i. There are three other optional parameters:
+This tracker will log events to http://my-collector.cloudfront.net/i. There are three other optional parameters:
 
 ```ruby
 def initialize(endpoint, namespace=nil, app_id=nil, encode_base64=true)
@@ -85,7 +86,7 @@ def initialize(endpoint, namespace=nil, app_id=nil, encode_base64=true)
 So a more complete tracker initialization example might look like this:
 
 ```ruby
-tracker = SnowplowTracker::Tracker.new('d3rkrsqld9gmqf.cloudfront.net', 'cf', 'ID-ap00035', false)
+tracker = SnowplowTracker::Tracker.new('my-collector.cloudfront.net', 'cf', 'ID-ap00035', false)
 ```
 
 [Back to top](#top)

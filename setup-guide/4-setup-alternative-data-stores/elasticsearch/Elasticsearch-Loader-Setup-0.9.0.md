@@ -1,6 +1,12 @@
 <a name="top" />
 
-[**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) > [**Step 4: setting up alternative data stores**](Setting-up-alternative-data-stores) > [Elasticsearch-Loader-Setup](Elasticsearch-Loader-Setup)
+___
+
+## This documentation is outdated!
+:construction: The latest Elasticsearch Loader documentation can be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/loaders-storage-targets/elasticsearch-loader/).
+
+___
+
 
 This documentation is for version 0.9.0 of the Elasticsearch Loader.  For previous versions, refer
 to:

@@ -1,0 +1,1 @@
+The page has been migrated to [docs.snowplowanalytics.com](https://docs.snowplowanalytics.com/docs/enriching-your-data/available-enrichments/yauaa-enrichment/)

@@ -1,5 +1,9 @@
 [**HOME**](Home) > [**Setting up Amazon Elasticsearch Service**](Setting-up-Amazon-Elasticsearch-Service)
 
+:construction: **This page is outdated and might contain information that does not apply to the latest Amazon Elasticsearch Service.**
+
+:construction: *For setting up Elasticsearch on your own hardware, refer to our [dedicated Elasticsearch Loader documentation page](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/loaders-storage-targets/elasticsearch-loader/).*
+
 #### Overview
 
 If an event fails the Snowplow enrichment process, it wil be written to an S3 bucket for bad rows together with an error message explaining what went wrong. The [EmrEtlRunner](Setting-up-EmrEtlRunner) supports loading these bad events into an Elasticsearch database to be examined more easily.
