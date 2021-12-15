@@ -66,3 +66,9 @@ Failed step | Recovery actions
 ## Dataflow diagram for RDB Loader v1
 
 [[/images/batch_pipeline_steps_with_rdb_loader_v1.png]]
+
+## Dataflow diagram for RDB Loader v2
+
+RDB Loader 2.0.0 adds SNS as a new shredding complete message destination to RDB Shredder. It has a new capability to run two or more loaders in parallel, each processing the same shredded data, and the same shredding complete messages. Admittedly running multiple loaders in parallel has limited benefit for now, but it is on our roadmap to add new alternative destinations to the RDB loader framework. When this is done, it will be possible to run a separate Redshift loader and, say, a Databricks loader from the same data.
+
+[[/images/batch_pipeline_steps_with_rdb_loader_v2.png]]
